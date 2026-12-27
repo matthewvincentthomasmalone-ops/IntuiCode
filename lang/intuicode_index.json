@@ -2061,6 +2061,1564 @@
         {
           "say": "labels",
           "becomes": "label"
+        },
+        {
+          "say": "medium headings",
+          "becomes": "h2"
+        },
+        {
+          "say": "tables",
+          "becomes": "table"
+        },
+        {
+          "say": "table rows",
+          "becomes": "tr"
+        },
+        {
+          "say": "table cells",
+          "becomes": "td"
+        },
+        {
+          "say": "table headings",
+          "becomes": "th"
+        },
+        {
+          "say": "numbered lists",
+          "becomes": "ol"
+        },
+        {
+          "say": "bulleted lists",
+          "becomes": "ul"
+        },
+        {
+          "say": "main area",
+          "becomes": "main"
+        },
+        {
+          "say": "side panel",
+          "becomes": "aside"
+        },
+        {
+          "say": "videos",
+          "becomes": "video"
+        },
+        {
+          "say": "dividing lines",
+          "becomes": "hr"
+        },
+        {
+          "say": "drawings",
+          "becomes": "svg"
+        },
+        {
+          "say": "drawn circles",
+          "becomes": "circle"
+        },
+        {
+          "say": "drawn rectangles",
+          "becomes": "rect"
+        },
+        {
+          "say": "drawn paths",
+          "becomes": "path"
+        },
+        {
+          "say": "drawn lines",
+          "becomes": "line"
+        },
+        {
+          "say": "drawn text",
+          "becomes": "text"
+        },
+        {
+          "say": "drawn sets",
+          "becomes": "g"
+        },
+        {
+          "say": "drawn shapes",
+          "becomes": "polygon"
+        }
+      ],
+      "styles": [
+        {
+          "say": "flexible layout",
+          "becomes": "display: flex"
+        },
+        {
+          "say": "grid layout",
+          "becomes": "display: grid"
+        },
+        {
+          "say": "on lines of its own",
+          "becomes": "display: block"
+        },
+        {
+          "say": "inside the line of text",
+          "becomes": "display: inline"
+        },
+        {
+          "say": "a box inside the line of text",
+          "becomes": "display: inline-block"
+        },
+        {
+          "say": "flexible layout inside the line of text",
+          "becomes": "display: inline-flex"
+        },
+        {
+          "say": "grid layout inside the line of text",
+          "becomes": "display: inline-grid"
+        },
+        {
+          "say": "only its contents count",
+          "becomes": "display: contents"
+        },
+        {
+          "say": "hidden",
+          "becomes": "display: none"
+        },
+        {
+          "say": "things go across",
+          "becomes": "flex-direction: row"
+        },
+        {
+          "say": "things go down",
+          "becomes": "flex-direction: column"
+        },
+        {
+          "say": "things go across backwards",
+          "becomes": "flex-direction: row-reverse"
+        },
+        {
+          "say": "things go down backwards",
+          "becomes": "flex-direction: column-reverse"
+        },
+        {
+          "say": "wraps onto new lines",
+          "becomes": "flex-wrap: wrap"
+        },
+        {
+          "say": "stays on one line",
+          "becomes": "flex-wrap: nowrap"
+        },
+        {
+          "say": "wraps onto new lines above",
+          "becomes": "flex-wrap: wrap-reverse"
+        },
+        {
+          "say": "spread out",
+          "becomes": "justify-content: space-between"
+        },
+        {
+          "say": "things packed at the start",
+          "becomes": "justify-content: flex-start"
+        },
+        {
+          "say": "things packed in the middle",
+          "becomes": "justify-content: center"
+        },
+        {
+          "say": "things packed at the end",
+          "becomes": "justify-content: flex-end"
+        },
+        {
+          "say": "things packed from the start",
+          "becomes": "justify-content: start"
+        },
+        {
+          "say": "things packed from the end",
+          "becomes": "justify-content: end"
+        },
+        {
+          "say": "spread out with room around each",
+          "becomes": "justify-content: space-around"
+        },
+        {
+          "say": "spread out evenly",
+          "becomes": "justify-content: space-evenly"
+        },
+        {
+          "say": "things stretched to fill",
+          "becomes": "justify-content: stretch"
+        },
+        {
+          "say": "lined up in the middle",
+          "becomes": "align-items: center"
+        },
+        {
+          "say": "lined up at the start",
+          "becomes": "align-items: flex-start"
+        },
+        {
+          "say": "lined up at the end",
+          "becomes": "align-items: flex-end"
+        },
+        {
+          "say": "lined up from the start",
+          "becomes": "align-items: start"
+        },
+        {
+          "say": "lined up from the end",
+          "becomes": "align-items: end"
+        },
+        {
+          "say": "stretched to match",
+          "becomes": "align-items: stretch"
+        },
+        {
+          "say": "lined up by their text",
+          "becomes": "align-items: baseline"
+        },
+        {
+          "say": "itself in the middle",
+          "becomes": "align-self: center"
+        },
+        {
+          "say": "itself at the start",
+          "becomes": "align-self: flex-start"
+        },
+        {
+          "say": "itself at the end",
+          "becomes": "align-self: flex-end"
+        },
+        {
+          "say": "itself from the start",
+          "becomes": "align-self: start"
+        },
+        {
+          "say": "itself from the end",
+          "becomes": "align-self: end"
+        },
+        {
+          "say": "itself stretched to match",
+          "becomes": "align-self: stretch"
+        },
+        {
+          "say": "itself lined up like the others",
+          "becomes": "align-self: auto"
+        },
+        {
+          "say": "itself lined up by its text",
+          "becomes": "align-self: baseline"
+        },
+        {
+          "say": "each centred in its column",
+          "becomes": "justify-items: center"
+        },
+        {
+          "say": "each at the start of its column",
+          "becomes": "justify-items: start"
+        },
+        {
+          "say": "each at the end of its column",
+          "becomes": "justify-items: end"
+        },
+        {
+          "say": "each filling its column",
+          "becomes": "justify-items: stretch"
+        },
+        {
+          "say": "itself centred in its column",
+          "becomes": "justify-self: center"
+        },
+        {
+          "say": "itself at the start of its column",
+          "becomes": "justify-self: start"
+        },
+        {
+          "say": "itself at the end of its column",
+          "becomes": "justify-self: end"
+        },
+        {
+          "say": "itself filling its column",
+          "becomes": "justify-self: stretch"
+        },
+        {
+          "say": "lines packed in the middle",
+          "becomes": "align-content: center"
+        },
+        {
+          "say": "lines packed at the start",
+          "becomes": "align-content: flex-start"
+        },
+        {
+          "say": "lines packed at the end",
+          "becomes": "align-content: flex-end"
+        },
+        {
+          "say": "lines packed from the start",
+          "becomes": "align-content: start"
+        },
+        {
+          "say": "lines packed from the end",
+          "becomes": "align-content: end"
+        },
+        {
+          "say": "lines stretched to fill",
+          "becomes": "align-content: stretch"
+        },
+        {
+          "say": "lines spread out",
+          "becomes": "align-content: space-between"
+        },
+        {
+          "say": "everything inside centred",
+          "becomes": "place-items: center"
+        },
+        {
+          "say": "everything inside at the start",
+          "becomes": "place-items: start"
+        },
+        {
+          "say": "everything inside at the end",
+          "becomes": "place-items: end"
+        },
+        {
+          "say": "contents packed in the middle",
+          "becomes": "place-content: center"
+        },
+        {
+          "say": "itself in the very middle",
+          "becomes": "place-self: center"
+        },
+        {
+          "say": "takes the spare room",
+          "becomes": "flex: 1"
+        },
+        {
+          "say": "keeps its own size",
+          "becomes": "flex: none"
+        },
+        {
+          "say": "grows or shrinks from its own size",
+          "becomes": "flex: auto"
+        },
+        {
+          "say": "never grows",
+          "becomes": "flex-grow: 0"
+        },
+        {
+          "say": "can grow",
+          "becomes": "flex-grow: 1"
+        },
+        {
+          "say": "never shrinks",
+          "becomes": "flex-shrink: 0"
+        },
+        {
+          "say": "can shrink",
+          "becomes": "flex-shrink: 1"
+        },
+        {
+          "say": "across every column",
+          "becomes": "grid-column: 1 / -1"
+        },
+        {
+          "say": "right across every column",
+          "becomes": "grid-column: 1/-1"
+        },
+        {
+          "say": "down every row",
+          "becomes": "grid-row: 1 / -1"
+        },
+        {
+          "say": "fills columns first",
+          "becomes": "grid-auto-flow: column"
+        },
+        {
+          "say": "fills rows first",
+          "becomes": "grid-auto-flow: row"
+        },
+        {
+          "say": "fills the gaps",
+          "becomes": "grid-auto-flow: dense"
+        },
+        {
+          "say": "can be nudged from its place",
+          "becomes": "position: relative"
+        },
+        {
+          "say": "placed freely",
+          "becomes": "position: absolute"
+        },
+        {
+          "say": "fixed to the screen",
+          "becomes": "position: fixed"
+        },
+        {
+          "say": "sticks while scrolling",
+          "becomes": "position: sticky"
+        },
+        {
+          "say": "in its normal place",
+          "becomes": "position: static"
+        },
+        {
+          "say": "cuts off what does not fit",
+          "becomes": "overflow: hidden"
+        },
+        {
+          "say": "scrolls when needed",
+          "becomes": "overflow: auto"
+        },
+        {
+          "say": "always scrolls",
+          "becomes": "overflow: scroll"
+        },
+        {
+          "say": "lets things spill out",
+          "becomes": "overflow: visible"
+        },
+        {
+          "say": "clips what does not fit",
+          "becomes": "overflow: clip"
+        },
+        {
+          "say": "cuts off what does not fit sideways",
+          "becomes": "overflow-x: hidden"
+        },
+        {
+          "say": "scrolls sideways when needed",
+          "becomes": "overflow-x: auto"
+        },
+        {
+          "say": "always scrolls sideways",
+          "becomes": "overflow-x: scroll"
+        },
+        {
+          "say": "lets things spill out sideways",
+          "becomes": "overflow-x: visible"
+        },
+        {
+          "say": "cuts off what does not fit downwards",
+          "becomes": "overflow-y: hidden"
+        },
+        {
+          "say": "scrolls down when needed",
+          "becomes": "overflow-y: auto"
+        },
+        {
+          "say": "always scrolls down",
+          "becomes": "overflow-y: scroll"
+        },
+        {
+          "say": "lets things spill out downwards",
+          "becomes": "overflow-y: visible"
+        },
+        {
+          "say": "breaks long words",
+          "becomes": "overflow-wrap: break-word"
+        },
+        {
+          "say": "breaks long words anywhere",
+          "becomes": "overflow-wrap: anywhere"
+        },
+        {
+          "say": "keeps long words whole",
+          "becomes": "overflow-wrap: normal"
+        },
+        {
+          "say": "breaks words that do not fit",
+          "becomes": "word-break: break-word"
+        },
+        {
+          "say": "breaks words at any letter",
+          "becomes": "word-break: break-all"
+        },
+        {
+          "say": "never breaks words",
+          "becomes": "word-break: keep-all"
+        },
+        {
+          "say": "breaks between words as usual",
+          "becomes": "word-break: normal"
+        },
+        {
+          "say": "text on one line",
+          "becomes": "white-space: nowrap"
+        },
+        {
+          "say": "text wraps as usual",
+          "becomes": "white-space: normal"
+        },
+        {
+          "say": "keeps spaces as typed",
+          "becomes": "white-space: pre"
+        },
+        {
+          "say": "keeps spaces as typed but wraps",
+          "becomes": "white-space: pre-wrap"
+        },
+        {
+          "say": "keeps line breaks as typed",
+          "becomes": "white-space: pre-line"
+        },
+        {
+          "say": "cut-off text ends in dots",
+          "becomes": "text-overflow: ellipsis"
+        },
+        {
+          "say": "cut-off text just stops",
+          "becomes": "text-overflow: clip"
+        },
+        {
+          "say": "evenly balanced lines",
+          "becomes": "text-wrap: balance"
+        },
+        {
+          "say": "no lonely last words",
+          "becomes": "text-wrap: pretty"
+        },
+        {
+          "say": "splits words with hyphens",
+          "becomes": "hyphens: auto"
+        },
+        {
+          "say": "never splits words with hyphens",
+          "becomes": "hyphens: none"
+        },
+        {
+          "say": "capitals",
+          "becomes": "text-transform: uppercase"
+        },
+        {
+          "say": "small letters",
+          "becomes": "text-transform: lowercase"
+        },
+        {
+          "say": "a capital on each word",
+          "becomes": "text-transform: capitalize"
+        },
+        {
+          "say": "capitals as typed",
+          "becomes": "text-transform: none"
+        },
+        {
+          "say": "centred text",
+          "becomes": "text-align: center"
+        },
+        {
+          "say": "no underline",
+          "becomes": "text-decoration: none"
+        },
+        {
+          "say": "underlined",
+          "becomes": "text-decoration: underline"
+        },
+        {
+          "say": "struck through",
+          "becomes": "text-decoration: line-through"
+        },
+        {
+          "say": "italic",
+          "becomes": "font-style: italic"
+        },
+        {
+          "say": "not italic",
+          "becomes": "font-style: normal"
+        },
+        {
+          "say": "bold",
+          "becomes": "font-weight: bold"
+        },
+        {
+          "say": "numbers all the same width",
+          "becomes": "font-variant-numeric: tabular-nums"
+        },
+        {
+          "say": "small capitals",
+          "becomes": "font-variant: small-caps"
+        },
+        {
+          "say": "same lettering as around it",
+          "becomes": "font: inherit"
+        },
+        {
+          "say": "same font as around it",
+          "becomes": "font-family: inherit"
+        },
+        {
+          "say": "same text size as around it",
+          "becomes": "font-size: inherit"
+        },
+        {
+          "say": "a stand-in font shows until it loads",
+          "becomes": "font-display: swap"
+        },
+        {
+          "say": "same line height as around it",
+          "becomes": "line-height: inherit"
+        },
+        {
+          "say": "usual line height",
+          "becomes": "line-height: normal"
+        },
+        {
+          "say": "usual letter spacing",
+          "becomes": "letter-spacing: normal"
+        },
+        {
+          "say": "thinner smooth letters",
+          "becomes": "-webkit-font-smoothing: antialiased"
+        },
+        {
+          "say": "thinner smooth letters in Firefox",
+          "becomes": "-moz-osx-font-smoothing: grayscale"
+        },
+        {
+          "say": "text not enlarged on phones",
+          "becomes": "-webkit-text-size-adjust: 100%"
+        },
+        {
+          "say": "no flash when tapped",
+          "becomes": "-webkit-tap-highlight-color: transparent"
+        },
+        {
+          "say": "scrolls smoothly on touch",
+          "becomes": "-webkit-overflow-scrolling: touch"
+        },
+        {
+          "say": "letters drawn for easy reading",
+          "becomes": "text-rendering: optimizeLegibility"
+        },
+        {
+          "say": "no bullets",
+          "becomes": "list-style: none"
+        },
+        {
+          "say": "no bullet shape",
+          "becomes": "list-style-type: none"
+        },
+        {
+          "say": "round bullets",
+          "becomes": "list-style-type: disc"
+        },
+        {
+          "say": "hollow bullets",
+          "becomes": "list-style-type: circle"
+        },
+        {
+          "say": "square bullets",
+          "becomes": "list-style-type: square"
+        },
+        {
+          "say": "numbered bullets",
+          "becomes": "list-style-type: decimal"
+        },
+        {
+          "say": "bullets inside the text",
+          "becomes": "list-style-position: inside"
+        },
+        {
+          "say": "bullets outside the text",
+          "becomes": "list-style-position: outside"
+        },
+        {
+          "say": "hand cursor",
+          "becomes": "cursor: pointer"
+        },
+        {
+          "say": "plain arrow cursor",
+          "becomes": "cursor: default"
+        },
+        {
+          "say": "not-allowed cursor",
+          "becomes": "cursor: not-allowed"
+        },
+        {
+          "say": "text cursor",
+          "becomes": "cursor: text"
+        },
+        {
+          "say": "move cursor",
+          "becomes": "cursor: move"
+        },
+        {
+          "say": "open hand cursor",
+          "becomes": "cursor: grab"
+        },
+        {
+          "say": "closed hand cursor",
+          "becomes": "cursor: grabbing"
+        },
+        {
+          "say": "waiting cursor",
+          "becomes": "cursor: wait"
+        },
+        {
+          "say": "question mark cursor",
+          "becomes": "cursor: help"
+        },
+        {
+          "say": "crosshair cursor",
+          "becomes": "cursor: crosshair"
+        },
+        {
+          "say": "no cursor",
+          "becomes": "cursor: none"
+        },
+        {
+          "say": "zoom in cursor",
+          "becomes": "cursor: zoom-in"
+        },
+        {
+          "say": "sideways resize cursor",
+          "becomes": "cursor: ew-resize"
+        },
+        {
+          "say": "up-down resize cursor",
+          "becomes": "cursor: ns-resize"
+        },
+        {
+          "say": "column resize cursor",
+          "becomes": "cursor: col-resize"
+        },
+        {
+          "say": "row resize cursor",
+          "becomes": "cursor: row-resize"
+        },
+        {
+          "say": "ignores the mouse",
+          "becomes": "pointer-events: none"
+        },
+        {
+          "say": "answers the mouse",
+          "becomes": "pointer-events: auto"
+        },
+        {
+          "say": "text cannot be selected",
+          "becomes": "user-select: none"
+        },
+        {
+          "say": "text selected all at once",
+          "becomes": "user-select: all"
+        },
+        {
+          "say": "text can be selected",
+          "becomes": "user-select: auto"
+        },
+        {
+          "say": "text cannot be selected in Safari",
+          "becomes": "-webkit-user-select: none"
+        },
+        {
+          "say": "ignores touch gestures",
+          "becomes": "touch-action: none"
+        },
+        {
+          "say": "taps without a delay",
+          "becomes": "touch-action: manipulation"
+        },
+        {
+          "say": "invisible but keeps its space",
+          "becomes": "visibility: hidden"
+        },
+        {
+          "say": "visible",
+          "becomes": "visibility: visible"
+        },
+        {
+          "say": "picture fills its box",
+          "becomes": "object-fit: cover"
+        },
+        {
+          "say": "whole picture fits its box",
+          "becomes": "object-fit: contain"
+        },
+        {
+          "say": "picture stretched to its box",
+          "becomes": "object-fit: fill"
+        },
+        {
+          "say": "picture held in the middle",
+          "becomes": "object-position: center"
+        },
+        {
+          "say": "picture held at the top",
+          "becomes": "object-position: top"
+        },
+        {
+          "say": "background picture covers it",
+          "becomes": "background-size: cover"
+        },
+        {
+          "say": "whole background picture fits",
+          "becomes": "background-size: contain"
+        },
+        {
+          "say": "background picture in the middle",
+          "becomes": "background-position: center"
+        },
+        {
+          "say": "background picture shown once",
+          "becomes": "background-repeat: no-repeat"
+        },
+        {
+          "say": "background picture repeats",
+          "becomes": "background-repeat: repeat"
+        },
+        {
+          "say": "background picture stays still",
+          "becomes": "background-attachment: fixed"
+        },
+        {
+          "say": "background shows only through the text",
+          "becomes": "background-clip: text"
+        },
+        {
+          "say": "background stops at the border",
+          "becomes": "background-clip: padding-box"
+        },
+        {
+          "say": "background shows only through the text in Safari",
+          "becomes": "-webkit-background-clip: text"
+        },
+        {
+          "say": "no background",
+          "becomes": "background: none"
+        },
+        {
+          "say": "see-through background",
+          "becomes": "background: transparent"
+        },
+        {
+          "say": "see-through fill",
+          "becomes": "background-color: transparent"
+        },
+        {
+          "say": "border of nothing",
+          "becomes": "border: 0"
+        },
+        {
+          "say": "no border",
+          "becomes": "border: none"
+        },
+        {
+          "say": "top border of nothing",
+          "becomes": "border-top: 0"
+        },
+        {
+          "say": "no top border",
+          "becomes": "border-top: none"
+        },
+        {
+          "say": "bottom border of nothing",
+          "becomes": "border-bottom: 0"
+        },
+        {
+          "say": "no bottom border",
+          "becomes": "border-bottom: none"
+        },
+        {
+          "say": "left border of nothing",
+          "becomes": "border-left: 0"
+        },
+        {
+          "say": "no left border",
+          "becomes": "border-left: none"
+        },
+        {
+          "say": "right border of nothing",
+          "becomes": "border-right: 0"
+        },
+        {
+          "say": "no right border",
+          "becomes": "border-right: none"
+        },
+        {
+          "say": "outline of nothing",
+          "becomes": "outline: 0"
+        },
+        {
+          "say": "no outline",
+          "becomes": "outline: none"
+        },
+        {
+          "say": "borders joined into one",
+          "becomes": "border-collapse: collapse"
+        },
+        {
+          "say": "borders kept apart",
+          "becomes": "border-collapse: separate"
+        },
+        {
+          "say": "round",
+          "becomes": "border-radius: 50%"
+        },
+        {
+          "say": "no shadow",
+          "becomes": "box-shadow: none"
+        },
+        {
+          "say": "no text shadow",
+          "becomes": "text-shadow: none"
+        },
+        {
+          "say": "size includes padding plus border",
+          "becomes": "box-sizing: border-box"
+        },
+        {
+          "say": "size is only the contents",
+          "becomes": "box-sizing: content-box"
+        },
+        {
+          "say": "sized the way its parent is",
+          "becomes": "box-sizing: inherit"
+        },
+        {
+          "say": "centred with no space above or below",
+          "becomes": "margin: 0 auto"
+        },
+        {
+          "say": "pushed to the right",
+          "becomes": "margin-left: auto"
+        },
+        {
+          "say": "pushed to the left",
+          "becomes": "margin-right: auto"
+        },
+        {
+          "say": "pushed to the bottom",
+          "becomes": "margin-top: auto"
+        },
+        {
+          "say": "centred across",
+          "becomes": "margin-inline: auto"
+        },
+        {
+          "say": "full width",
+          "becomes": "width: 100%"
+        },
+        {
+          "say": "natural width",
+          "becomes": "width: auto"
+        },
+        {
+          "say": "full height",
+          "becomes": "height: 100%"
+        },
+        {
+          "say": "natural height",
+          "becomes": "height: auto"
+        },
+        {
+          "say": "no widest limit",
+          "becomes": "max-width: none"
+        },
+        {
+          "say": "no tallest limit",
+          "becomes": "max-height: none"
+        },
+        {
+          "say": "cannot be resized",
+          "becomes": "resize: none"
+        },
+        {
+          "say": "can be resized up or down",
+          "becomes": "resize: vertical"
+        },
+        {
+          "say": "can be resized sideways",
+          "becomes": "resize: horizontal"
+        },
+        {
+          "say": "can be resized",
+          "becomes": "resize: both"
+        },
+        {
+          "say": "without the browser look",
+          "becomes": "appearance: none"
+        },
+        {
+          "say": "without the browser look in Safari",
+          "becomes": "-webkit-appearance: none"
+        },
+        {
+          "say": "glides when it scrolls",
+          "becomes": "scroll-behavior: smooth"
+        },
+        {
+          "say": "floats on the left",
+          "becomes": "float: left"
+        },
+        {
+          "say": "floats on the right",
+          "becomes": "float: right"
+        },
+        {
+          "say": "does not float",
+          "becomes": "float: none"
+        },
+        {
+          "say": "starts below anything floating",
+          "becomes": "clear: both"
+        },
+        {
+          "say": "in the middle of its line",
+          "becomes": "vertical-align: middle"
+        },
+        {
+          "say": "at the top of its line",
+          "becomes": "vertical-align: top"
+        },
+        {
+          "say": "at the bottom of its line",
+          "becomes": "vertical-align: bottom"
+        },
+        {
+          "say": "level with the text",
+          "becomes": "vertical-align: baseline"
+        },
+        {
+          "say": "drawing not filled",
+          "becomes": "fill: none"
+        },
+        {
+          "say": "drawing not outlined",
+          "becomes": "stroke: none"
+        },
+        {
+          "say": "fully see-through",
+          "becomes": "opacity: 0"
+        },
+        {
+          "say": "fully solid",
+          "becomes": "opacity: 1"
+        },
+        {
+          "say": "background starts under the border",
+          "becomes": "background-origin: border-box"
+        },
+        {
+          "say": "underline goes through the letters",
+          "becomes": "text-decoration-skip-ink: none"
+        },
+        {
+          "say": "thin scrollbar",
+          "becomes": "scrollbar-width: thin"
+        },
+        {
+          "say": "no scrollbar",
+          "becomes": "scrollbar-width: none"
+        },
+        {
+          "say": "scrolling stays inside it",
+          "becomes": "overscroll-behavior: contain"
+        },
+        {
+          "say": "letters see-through in Safari",
+          "becomes": "-webkit-text-fill-color: transparent"
+        },
+        {
+          "say": "layers kept to itself",
+          "becomes": "isolation: isolate"
+        },
+        {
+          "say": "not moved or turned",
+          "becomes": "transform: none"
+        },
+        {
+          "say": "changes at once",
+          "becomes": "transition: none"
+        },
+        {
+          "say": "smooth changes",
+          "becomes": "transition: all 0.2s ease"
+        },
+        {
+          "say": "no animation",
+          "becomes": "animation: none"
+        },
+        {
+          "say": "no picture effects",
+          "becomes": "filter: none"
+        },
+        {
+          "say": "dark browser parts",
+          "becomes": "color-scheme: dark"
+        },
+        {
+          "say": "light browser parts",
+          "becomes": "color-scheme: light"
+        },
+        {
+          "say": "light or dark browser parts",
+          "becomes": "color-scheme: light dark"
+        },
+        {
+          "say": "columns keep their widths",
+          "becomes": "table-layout: fixed"
+        },
+        {
+          "say": "dotted underline",
+          "becomes": "text-decoration-style: dotted"
+        },
+        {
+          "say": "dashed underline",
+          "becomes": "text-decoration-style: dashed"
+        },
+        {
+          "say": "wavy underline",
+          "becomes": "text-decoration-style: wavy"
+        },
+        {
+          "say": "text runs downwards",
+          "becomes": "writing-mode: vertical-rl"
+        },
+        {
+          "say": "things inside can go by its width",
+          "becomes": "container-type: inline-size"
+        },
+        {
+          "say": "turns about its middle",
+          "becomes": "transform-origin: center"
+        },
+        {
+          "say": "grows from the left",
+          "becomes": "transform-origin: left"
+        },
+        {
+          "say": "grows from the right",
+          "becomes": "transform-origin: right"
+        },
+        {
+          "say": "grows from the top",
+          "becomes": "transform-origin: top"
+        },
+        {
+          "say": "grows from the bottom",
+          "becomes": "transform-origin: bottom"
+        },
+        {
+          "say": "darkens what is behind",
+          "becomes": "mix-blend-mode: multiply"
+        },
+        {
+          "say": "lightens what is behind",
+          "becomes": "mix-blend-mode: screen"
+        },
+        {
+          "say": "keeps hard pixel edges",
+          "becomes": "image-rendering: pixelated"
+        },
+        {
+          "say": "space above ‹value›",
+          "becomes": "margin-top: …"
+        },
+        {
+          "say": "space below ‹value›",
+          "becomes": "margin-bottom: …"
+        },
+        {
+          "say": "space on the left ‹value›",
+          "becomes": "margin-left: …"
+        },
+        {
+          "say": "space on the right ‹value›",
+          "becomes": "margin-right: …"
+        },
+        {
+          "say": "space at the sides ‹value›",
+          "becomes": "margin-inline: …"
+        },
+        {
+          "say": "space at the top or bottom ‹value›",
+          "becomes": "margin-block: …"
+        },
+        {
+          "say": "space inside at the top ‹value›",
+          "becomes": "padding-top: …"
+        },
+        {
+          "say": "space inside at the bottom ‹value›",
+          "becomes": "padding-bottom: …"
+        },
+        {
+          "say": "space inside on the left ‹value›",
+          "becomes": "padding-left: …"
+        },
+        {
+          "say": "space inside on the right ‹value›",
+          "becomes": "padding-right: …"
+        },
+        {
+          "say": "space inside at the sides ‹value›",
+          "becomes": "padding-inline: …"
+        },
+        {
+          "say": "space inside at the top or bottom ‹value›",
+          "becomes": "padding-block: …"
+        },
+        {
+          "say": "from the top ‹value›",
+          "becomes": "top: …"
+        },
+        {
+          "say": "from the bottom ‹value›",
+          "becomes": "bottom: …"
+        },
+        {
+          "say": "from the left ‹value›",
+          "becomes": "left: …"
+        },
+        {
+          "say": "from the right ‹value›",
+          "becomes": "right: …"
+        },
+        {
+          "say": "from every edge ‹value›",
+          "becomes": "inset: …"
+        },
+        {
+          "say": "layer ‹value›",
+          "becomes": "z-index: …"
+        },
+        {
+          "say": "place in the order ‹value›",
+          "becomes": "order: …"
+        },
+        {
+          "say": "shape ‹value›",
+          "becomes": "aspect-ratio: …"
+        },
+        {
+          "say": "share of the room ‹value›",
+          "becomes": "flex: …"
+        },
+        {
+          "say": "grows by ‹value›",
+          "becomes": "flex-grow: …"
+        },
+        {
+          "say": "shrinks by ‹value›",
+          "becomes": "flex-shrink: …"
+        },
+        {
+          "say": "starting size ‹value›",
+          "becomes": "flex-basis: …"
+        },
+        {
+          "say": "things flow ‹value›",
+          "becomes": "flex-flow: …"
+        },
+        {
+          "say": "gap between rows ‹value›",
+          "becomes": "row-gap: …"
+        },
+        {
+          "say": "gap between columns ‹value›",
+          "becomes": "column-gap: …"
+        },
+        {
+          "say": "columns ‹value›",
+          "becomes": "grid-template-columns: …"
+        },
+        {
+          "say": "rows ‹value›",
+          "becomes": "grid-template-rows: …"
+        },
+        {
+          "say": "every other row ‹value›",
+          "becomes": "grid-auto-rows: …"
+        },
+        {
+          "say": "every other column ‹value›",
+          "becomes": "grid-auto-columns: …"
+        },
+        {
+          "say": "column place ‹value›",
+          "becomes": "grid-column: …"
+        },
+        {
+          "say": "row place ‹value›",
+          "becomes": "grid-row: …"
+        },
+        {
+          "say": "grid area ‹value›",
+          "becomes": "grid-area: …"
+        },
+        {
+          "say": "fill colour ‹value›",
+          "becomes": "background-color: …"
+        },
+        {
+          "say": "background picture at ‹value›",
+          "becomes": "background-position: …"
+        },
+        {
+          "say": "background picture size ‹value›",
+          "becomes": "background-size: …"
+        },
+        {
+          "say": "background picture ‹value›",
+          "becomes": "background-image: …"
+        },
+        {
+          "say": "border colour ‹value›",
+          "becomes": "border-color: …"
+        },
+        {
+          "say": "border width ‹value›",
+          "becomes": "border-width: …"
+        },
+        {
+          "say": "border style ‹value›",
+          "becomes": "border-style: …"
+        },
+        {
+          "say": "top border colour ‹value›",
+          "becomes": "border-top-color: …"
+        },
+        {
+          "say": "top border width ‹value›",
+          "becomes": "border-top-width: …"
+        },
+        {
+          "say": "top border style ‹value›",
+          "becomes": "border-top-style: …"
+        },
+        {
+          "say": "bottom border colour ‹value›",
+          "becomes": "border-bottom-color: …"
+        },
+        {
+          "say": "bottom border width ‹value›",
+          "becomes": "border-bottom-width: …"
+        },
+        {
+          "say": "bottom border style ‹value›",
+          "becomes": "border-bottom-style: …"
+        },
+        {
+          "say": "left border colour ‹value›",
+          "becomes": "border-left-color: …"
+        },
+        {
+          "say": "left border width ‹value›",
+          "becomes": "border-left-width: …"
+        },
+        {
+          "say": "left border style ‹value›",
+          "becomes": "border-left-style: …"
+        },
+        {
+          "say": "right border colour ‹value›",
+          "becomes": "border-right-color: …"
+        },
+        {
+          "say": "right border width ‹value›",
+          "becomes": "border-right-width: …"
+        },
+        {
+          "say": "right border style ‹value›",
+          "becomes": "border-right-style: …"
+        },
+        {
+          "say": "rounded top left corner ‹value›",
+          "becomes": "border-top-left-radius: …"
+        },
+        {
+          "say": "rounded top right corner ‹value›",
+          "becomes": "border-top-right-radius: …"
+        },
+        {
+          "say": "rounded bottom left corner ‹value›",
+          "becomes": "border-bottom-left-radius: …"
+        },
+        {
+          "say": "rounded bottom right corner ‹value›",
+          "becomes": "border-bottom-right-radius: …"
+        },
+        {
+          "say": "space between cells ‹value›",
+          "becomes": "border-spacing: …"
+        },
+        {
+          "say": "gap before the outline ‹value›",
+          "becomes": "outline-offset: …"
+        },
+        {
+          "say": "outline colour ‹value›",
+          "becomes": "outline-color: …"
+        },
+        {
+          "say": "outline width ‹value›",
+          "becomes": "outline-width: …"
+        },
+        {
+          "say": "typing mark colour ‹value›",
+          "becomes": "caret-color: …"
+        },
+        {
+          "say": "tick colour ‹value›",
+          "becomes": "accent-color: …"
+        },
+        {
+          "say": "drawing colour ‹value›",
+          "becomes": "fill: …"
+        },
+        {
+          "say": "drawing outline colour ‹value›",
+          "becomes": "stroke: …"
+        },
+        {
+          "say": "drawing outline width ‹value›",
+          "becomes": "stroke-width: …"
+        },
+        {
+          "say": "line on the text ‹value›",
+          "becomes": "text-decoration: …"
+        },
+        {
+          "say": "underline colour ‹value›",
+          "becomes": "text-decoration-color: …"
+        },
+        {
+          "say": "underline thickness ‹value›",
+          "becomes": "text-decoration-thickness: …"
+        },
+        {
+          "say": "gap before the underline ‹value›",
+          "becomes": "text-underline-offset: …"
+        },
+        {
+          "say": "first line pushed in ‹value›",
+          "becomes": "text-indent: …"
+        },
+        {
+          "say": "word spacing ‹value›",
+          "becomes": "word-spacing: …"
+        },
+        {
+          "say": "tab width ‹value›",
+          "becomes": "tab-size: …"
+        },
+        {
+          "say": "moved in its line ‹value›",
+          "becomes": "vertical-align: …"
+        },
+        {
+          "say": "undefined ‹value›",
+          "becomes": "max-height: …"
+        },
+        {
+          "say": "undefined ‹value›",
+          "becomes": "min-width: …"
+        },
+        {
+          "say": "space above when scrolled to ‹value›",
+          "becomes": "scroll-margin-top: …"
+        },
+        {
+          "say": "scrolling stops short of the top by ‹value›",
+          "becomes": "scroll-padding-top: …"
+        },
+        {
+          "say": "cursor ‹value›",
+          "becomes": "cursor: …"
+        },
+        {
+          "say": "gets ready to change ‹value›",
+          "becomes": "will-change: …"
+        },
+        {
+          "say": "picture held at ‹value›",
+          "becomes": "object-position: …"
+        },
+        {
+          "say": "cut to the shape ‹value›",
+          "becomes": "clip-path: …"
+        },
+        {
+          "say": "showing ‹value›",
+          "becomes": "content: …"
+        },
+        {
+          "say": "bullets ‹value›",
+          "becomes": "list-style: …"
+        },
+        {
+          "say": "bullet shape ‹value›",
+          "becomes": "list-style-type: …"
+        },
+        {
+          "say": "browser parts ‹value›",
+          "becomes": "color-scheme: …"
+        },
+        {
+          "say": "text columns ‹value›",
+          "becomes": "column-count: …"
+        },
+        {
+          "say": "scrollbar colours ‹value›",
+          "becomes": "scrollbar-color: …"
+        },
+        {
+          "say": "starts the count ‹value›",
+          "becomes": "counter-reset: …"
+        },
+        {
+          "say": "adds to the count ‹value›",
+          "becomes": "counter-increment: …"
+        },
+        {
+          "say": "laid out as ‹value›",
+          "becomes": "grid-template-areas: …"
+        },
+        {
+          "say": "last line aligned ‹value›",
+          "becomes": "text-align-last: …"
+        },
+        {
+          "say": "named for its size rules ‹value›",
+          "becomes": "container-name: …"
+        },
+        {
+          "say": "loaded from ‹value›",
+          "becomes": "src: …"
+        },
+        {
+          "say": "while the font loads ‹value›",
+          "becomes": "font-display: …"
+        },
+        {
+          "say": "letter width ‹value›",
+          "becomes": "font-stretch: …"
+        },
+        {
+          "say": "changes take ‹value›",
+          "becomes": "transition-duration: …"
+        },
+        {
+          "say": "changes wait ‹value›",
+          "becomes": "transition-delay: …"
+        },
+        {
+          "say": "smoothly changes ‹value›",
+          "becomes": "transition-property: …"
+        },
+        {
+          "say": "animation takes ‹value›",
+          "becomes": "animation-duration: …"
+        },
+        {
+          "say": "animation waits ‹value›",
+          "becomes": "animation-delay: …"
+        },
+        {
+          "say": "animation called ‹value›",
+          "becomes": "animation-name: …"
+        },
+        {
+          "say": "animation plays ‹value›",
+          "becomes": "animation-iteration-count: …"
+        },
+        {
+          "say": "turns about ‹value›",
+          "becomes": "transform-origin: …"
+        },
+        {
+          "say": "depth ‹value›",
+          "becomes": "perspective: …"
         }
       ]
     },

@@ -82,7 +82,7 @@
   /* In CSS, where the selector ends ("style the page:", "css: p {"): anything before it is not a value. */
   function selectorEnd(t, raw, head) {
     if (raw) { const b = t.indexOf('{', head); return b > 0 && !/@/.test(t.slice(head, b)) ? b + 1 : head; }
-    const m = t.match(/^\s*(?:style|make|give|(?:create|make)\s+(?:a\s+)?group|when)\b[^:]*:/i);
+    const m = t.match(/^\s*(?:style|make|give|(?:create|make)\s+(?:a\s+)?group|when|before|after|at)\b[^:]*:/i);
     return m ? m[0].length : 0;
   }
 
@@ -319,6 +319,14 @@
   const rule = (fn) => RULES.push(fn);
   function spotFor(c) {
     for (const r of RULES) { const s = r(c); if (s) return s; }
+    // a style said in plain words ("space below 8"): the spot its CSS property has
+    const WEB = typeof window !== 'undefined' ? window.IntuiWeb : null;
+    if (c.css && !c.raw && !c.asked && WEB && WEB.cssPropsFor) {
+      const words = (c.line.slice(c.s0 - c.seg.length, c.s0) + c.v.text + c.line.slice(c.e0, c.e0 + c.segAfter.length)).trim();
+      let props = [];
+      try { props = WEB.cssPropsFor(words, { notes: [], warns: [], errs: [] }); } catch (_) { /* not a style */ }
+      if (props.length === 1 && props[0][0] !== c.prop) return spotFor({ ...c, asked: true, prop: props[0][0], pre: `${props[0][0]}: ${c.pre.replace(/^[a-z][a-z -]*/, '')}` });
+    }
     return null;
   }
   const CSS_SIDES = /^(?:-(?:top|right|bottom|left|block|inline)(?:-(?:start|end))?)?$/;

@@ -955,14 +955,18 @@
   /* CSS                                                                 */
   /* ================================================================== */
 
-  const TAG_PHRASE = { button: 'buttons', 'h1, h2, h3': 'headings', h1: 'big headings', a: 'links', p: 'paragraphs', img: 'pictures', 'input, textarea': 'text boxes', 'ul, ol': 'lists', li: 'list items', section: 'sections', body: 'the page', '*': 'everything', header: 'header', footer: 'footer', nav: 'navigation bar', form: 'forms', label: 'labels', input: 'inputs' };
+  const TAG_PHRASE = { button: 'buttons', 'h1, h2, h3': 'headings', h1: 'big headings', a: 'links', p: 'paragraphs', img: 'pictures', 'input, textarea': 'text boxes', 'ul, ol': 'lists', li: 'list items', section: 'sections', body: 'the page', '*': 'everything', header: 'header', footer: 'footer', nav: 'navigation bar', form: 'forms', label: 'labels', input: 'inputs', select: 'drop-downs', div: 'boxes', h2: 'medium headings', h3: 'small headings', table: 'tables', tr: 'table rows', td: 'table cells', th: 'table headings', ol: 'numbered lists', ul: 'bulleted lists', main: 'main area', aside: 'side panel', video: 'videos', hr: 'dividing lines', svg: 'drawings', circle: 'drawn circles', rect: 'drawn rectangles', path: 'drawn paths', line: 'drawn lines', text: 'drawn text', g: 'drawn sets', polygon: 'drawn shapes' };
   const COMBOS = { 'display:flex;align-items:center': 'in a row', 'display:flex;flex-direction:column': 'in a column', 'margin-left:auto;margin-right:auto': 'centred', 'position:sticky;top:0': 'stays in place', 'background-image:url(': null };
   const PSEUDO = { hover: 'hovered', active: 'clicked', focus: 'focused', checked: 'selected', 'focus-visible': 'focused with the keyboard', disabled: 'disabled', visited: 'visited', empty: 'empty' };
   const HTML_TAG = /^(?:a|abbr|address|article|aside|audio|b|blockquote|body|button|canvas|caption|code|dd|details|dialog|div|dl|dt|em|fieldset|figcaption|figure|footer|form|h[1-6]|header|hr|html|i|iframe|img|input|kbd|label|legend|li|main|mark|menu|nav|ol|optgroup|option|output|p|picture|pre|progress|q|s|section|select|small|span|strong|sub|summary|sup|svg|table|tbody|td|textarea|tfoot|th|thead|time|tr|u|ul|video)$/;
 
+  /* A CSS value the way IntuaCode writes it: a space after each comma, 0.5 for .5, colour codes in small letters. */
+  const tidyValue = (v) => String(v).split(/("(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'|url\([^)]*\))/).map((p, i) => (i % 2 ? p : p.replace(/\s*,\s*/g, ', ').replace(/\(\s+/g, '(').replace(/\s+\)/g, ')').replace(/(^|[^\w.)])\.(\d)/g, '$10.$2').replace(/#[0-9a-f]{3,8}\b/gi, (h) => h.toLowerCase()))).join('');
+  const sameValue = (a, b) => tidyValue(a) === tidyValue(b);
+
   /* One declaration as a style phrase that the Styling translator turns back into exactly [prop, value]. */
   function stylePhrase(prop, value, WEB) {
-    const tries = [];
+    const tries = WEB.sayStyles(prop, value);   // the plain words, then the older ways to say it
     const px = value.match(/^(-?\d+(?:\.\d+)?)px$/);
     const short = px ? px[1] : value;
     const P = {
@@ -992,7 +996,7 @@
     for (const t of tries) {
       const inf = { notes: [], warns: [], errs: [] };
       const got = WEB.cssPropsFor(t, inf);
-      if (!inf.errs.length && got.length === 1 && got[0][0] === prop && got[0][1] === value) return t;
+      if (!inf.errs.length && got.length === 1 && got[0][0] === prop && sameValue(got[0][1], value)) return t;
     }
     return null;
   }
@@ -1002,94 +1006,135 @@
     const o = Out();
     const ids = env.ids || {}, groups = new Set(env.groups || []);
     const WEB = env.WEB;
+    const shared = () => ({ ids: Object.fromEntries(Object.entries(ids).map(([k, t]) => [k, { tag: t }])), groups: Object.fromEntries([...groups].map(g => [g, true])), cssGroups: {}, addGroups: {} });
+    /* A tag, a group or an id, as it's said on its own. */
+    const nameOf = (kind, x) => {
+      if (kind === 'group') return simpleName(x) ? `group ${x}` : null;
+      if (kind === 'id') return !simpleName(x) ? null : ids[x] && !TAG_PHRASE[x] && !WEB.TAG_WORDS[x] && !HTML_TAG.test(x) && !/^(?:every|group|element|the)\b/.test(x) ? x : `element ${x}`;
+      const w = TAG_PHRASE[x] || (HTML_TAG.test(x) && !WEB.TAG_WORDS[x] ? x : null);
+      return w && x !== '*' && (ids[x] || ids[w.replace(/ /g, '-')]) ? `every ${w}` : w;
+    };
+    /* What a selector picks, in words that read back as exactly it; as CSS writes it when there are none. */
     const selPhrase = (sel) => {
       const s = collapseCode(sel);
-      let m;
-      if (/:/.test(s)) return null;
-      if ((m = s.match(/^#([\w-]+)$/))) return ids[m[1]] && simpleName(m[1]) && !TAG_PHRASE[m[1]] && !WEB.TAG_WORDS[m[1]] && !HTML_TAG.test(m[1]) && !/^(?:every|group|element|the)\b/.test(m[1]) ? m[1] : s;
-      if ((m = s.match(/^\.([\w-]+)$/))) return simpleName(m[1]) ? `group ${m[1]}` : s;
-      if (TAG_PHRASE[s] && !ids[s]) return TAG_PHRASE[s];
-      if (WEB.TAG_WORDS[s]) return null;
-      if (HTML_TAG.test(s) && !ids[s] && !groups.has(s)) return s;
-      if (/^[a-z0-9]+(?:, [a-z0-9]+)+$/.test(s) && s.split(', ').every(t => HTML_TAG.test(t))) return s;
-      if (/^[.#*\[]/.test(s) || /[>~+\[]/.test(s) || /^[a-z]+[.#]/.test(s)) return s;
+      const tries = [TAG_PHRASE[s] ? nameOf('tag', s) : null, WEB.selectorWords(s, nameOf), s, `what matches ${s}`];
+      for (const t of tries) {
+        if (!t || (t === s && /[:]/.test(s) && !/^[.#:*\[]/.test(s))) continue;
+        const inf = { notes: [], warns: [], errs: [] };
+        if (WEB.selectorFrom(t, shared(), inf) === s && !inf.errs.length) return t;
+      }
       return null;
     };
-    const decls = (blockNode) => {
-      const out = [];
-      for (const d of named(blockNode)) {
-        if (isComment(d)) continue;
-        if (d.type !== 'declaration') return null;
-        const t = d.text.replace(/;\s*$/, '');
-        const i = t.indexOf(':');
-        out.push([t.slice(0, i).trim().toLowerCase(), collapseCode(t.slice(i + 1))]);
+    /* A rule's styles: [{ node, prop, value }], or { node } for a comment or something only CSS can say. */
+    const decls = (blockNode) => named(blockNode).map(d => {
+      if (d.type !== 'declaration') return { node: d };
+      const t = d.text.replace(/;\s*$/, ''), i = t.indexOf(':');
+      const prop = t.slice(0, i).trim();
+      return { node: d, prop: prop.startsWith('--') ? prop : prop.toLowerCase(), value: collapseCode(t.slice(i + 1)) };
+    });
+    /* A rule's styles as phrases, each with the styles it says; text null: only as CSS. */
+    const phrasesOf = (ds) => {
+      const out = [], at = (d) => `${d.prop}:${d.value}`, free = (d) => d && d.prop && !force.has(d.node.startIndex);
+      for (let i = 0; i < ds.length; i++) {
+        const d = ds[i], n = ds[i + 1];
+        if (isComment(d.node)) { out.push({ d, comment: true }); continue; }
+        if (!free(d)) { out.push({ d, text: null }); continue; }
+        const pair = free(n) ? `${at(d)};${at(n)}` : '';   // two that read as one phrase
+        const grid = pair.match(/^display:grid;grid-template-columns:repeat\((\d+), 1fr\)$/);
+        const combo = COMBOS[pair] || (grid ? `in a grid of ${grid[1]} columns` : null);
+        if (combo) { out.push({ d, text: combo }); i++; continue; }
+        const must = d.value.match(/^(.+?)\s*!important$/), t = stylePhrase(d.prop, tidyValue(must ? must[1] : d.value), WEB);
+        out.push({ d, text: t && must ? `${t} no matter what` : t });
       }
       return out;
     };
-    const ruleSentence = (rule) => {
-      const selNode = named(rule).find(x => x.type === 'selectors'), blockNode = named(rule).find(x => x.type === 'block');
-      if (!selNode || !blockNode) return null;
-      const ds = decls(blockNode);
-      if (!ds || !ds.length) return null;
-      const phrases = [];
-      for (let i = 0; i < ds.length; i++) {   // pairs that read as one phrase
-        const pair = i + 1 < ds.length ? `${ds[i][0]}:${ds[i][1]};${ds[i + 1][0]}:${ds[i + 1][1]}` : '';
-        const combo = COMBOS[pair] || (pair.match(/^display:grid;grid-template-columns:repeat\((\d+), 1fr\)$/) ? `in a grid of ${pair.match(/repeat\((\d+)/)[1]} columns` : null);
-        if (combo) { phrases.push(combo); i++; continue; }
-        phrases.push(stylePhrase(ds[i][0], ds[i][1], WEB));
+    /* A rule: its heading with one or two styles after it, or with each style on a line of its own under it. */
+    const sayRule = (depth, head, block) => {
+      const ps = phrasesOf(decls(block));
+      const line = `${head}: ${ps.map(p => p.text).join(', ')}`;
+      for (const p of ps) o.parents.set(p.d.node.startIndex, block.parent.startIndex);
+      if (head !== 'load a font' && ps.length && ps.length <= 2 && line.length <= 110 && ps.every(p => p.text && !/^(?:shared|--)/.test(p.text))) { o.say(depth, line); return; }
+      o.say(depth, head + ':');
+      for (const p of ps) {
+        o.keyStack.push(p.d.node.startIndex);
+        if (p.comment) o.notes(depth + 1, p.d.node);
+        else if (p.text) o.say(depth + 1, p.text);
+        else o.rawLines(depth + 1, 'css:', src, p.d.node, p.d.prop ? p.d.node.text.replace(/\s*;?\s*$/, ';') : null);
+        o.keyStack.pop();
       }
-      if (phrases.some(p => p == null)) return null;
-      const props = phrases.join(', ');
-      const inf = { notes: [], warns: [], errs: [] };
-      const back = WEB.cssPropsFor(props, inf);
-      if (inf.errs.length || JSON.stringify(back) !== JSON.stringify(ds)) return null;
-      const sel = collapseCode(selNode.text);
-      const pm = sel.match(/^([^:\s]+):(hover|active|focus|checked|focus-visible|disabled|visited|empty|focus-within)$/);
-      if (pm) { const who = selPhrase(pm[1]); return who ? pm[2] === 'focus-within' ? `when ${who} has focus inside: ${props}` : `when ${who} is ${PSEUDO[pm[2]]}: ${props}` : null; }
-      const pe = sel.match(/^([^:]+)::(before|after)$/);   // a piece CSS adds at the start or end
-      if (pe) { const who = selPhrase(pe[1]); return who ? `${pe[2]} ${who}: ${props}` : null; }
-      const who = selPhrase(sel);
-      return who ? `style ${who}: ${props}` : null;
     };
+    /* "style group card", "when links are hovered", "before group note": a rule's heading, or null. */
+    const headOf = (sel) => {
+      const s = tidyValue(collapseCode(sel));
+      const pm = s.match(/^([^,]+):(hover|active|focus|checked|focus-visible|disabled|visited|empty|focus-within)$/);
+      if (pm) { const who = selPhrase(pm[1]); if (who && !/^what matches /.test(who)) return pm[2] === 'focus-within' ? `when ${who} has focus inside` : `when ${who} ${WEB.isMany(who) ? 'are' : 'is'} ${PSEUDO[pm[2]]}`; }
+      const pe = s.match(/^([^,]+)::(before|after)$/);   // a piece CSS adds at the start or end
+      if (pe) { const who = selPhrase(pe[1]); if (who && !/^what matches /.test(who)) return `${pe[2]} ${who}`; }
+      const who = selPhrase(s);
+      return who ? `style ${who}` : null;
+    };
+    let begun = false;   // a rule has been said: from there on :root is a rule like any other
     function one(n, depth) {
+      const block = named(n).find(x => x.type === 'block' || x.type === 'keyframe_block_list');
+      if (n.type === 'import_statement') {
+        const m = n.text.match(/^@import\s+(?:url\(\s*)?("[^"]+"|'[^']+')\s*\)?\s*;?$/);
+        if (!m || !/url\(/.test(n.text) || begun) return false;
+        o.say(depth, `bring in styles from ${m[1]}`);
+        return true;
+      }
       if (n.type === 'rule_set') {
         const sel = collapse((named(n).find(x => x.type === 'selectors') || { text: '' }).text);
-        if (sel === ':root' && depth === 0) {
-          const ds = decls(named(n).find(x => x.type === 'block'));
-          if (!ds || !ds.length || !ds.every(([p]) => /^--[a-z][a-z0-9-]*$/.test(p) && simpleName(p.slice(2)))) return false;
-          for (const [p, v] of ds) {
-            const inf = { notes: [], warns: [], errs: [] };
-            if (WEB.colorFor(v, inf) !== v || inf.errs.length) return false;
-            o.say(depth, `shared colour ${p.slice(2)} is ${v}`);
+        if (sel === ':root' && depth === 0 && !begun) {
+          const ds = decls(block).filter(d => !isComment(d.node)), said = [];
+          for (const { node, prop, value } of ds) {
+            const name = prop && (prop.match(/^--([a-z][a-z0-9-]*)$/) || [])[1];
+            if (!name || force.has(node.startIndex)) { said.length = 0; break; }
+            const words = WEB.sayStyles(prop, tidyValue(value)).filter(t => /^shared /.test(t)).map(t => t.replace(/^(shared (?:colour|value) \S+) /, '$1 is '));
+            const t = words.find(w => { const m = w.match(/^shared (colour|value) (\S+) is (.+)$/), inf = { notes: [], warns: [], errs: [] }; const got = m[1] === 'colour' ? WEB.colorFor(m[3], inf) : (WEB.cssPropsFor(`shared value ${m[2]} ${m[3]}`, inf)[0] || [])[1]; return !inf.errs.length && got != null && sameValue(got, value); });
+            if (!t) { said.length = 0; break; }
+            said.push([node, t]);
           }
-          return true;
+          begun = true;
+          if (said.length && said.length === ds.length) {
+            for (const [node, t] of said) { o.parents.set(node.startIndex, n.startIndex); o.keyStack.push(node.startIndex); o.say(depth, t); o.keyStack.pop(); }
+            return true;
+          }
         }
-        const s = ruleSentence(n);
-        if (!s) return false;
-        o.say(depth, s);
+        begun = true;
+        const head = block && headOf(sel);
+        if (!head) return false;
+        sayRule(depth, head, block);
         return true;
       }
-      if (n.type === 'media_statement' && depth === 0) {
-        const q = collapse(src.slice(n.startIndex, named(n).find(x => x.type === 'block').startIndex).replace(/^@media/, ''));
-        let m, head;
-        if ((m = q.match(/^\(max-width: (\d+(?:\.\d+)?(?:px|em|rem))\)$/))) head = `on screens narrower than ${m[1]}`;
-        else if ((m = q.match(/^\(min-width: (\d+(?:\.\d+)?(?:px|em|rem))\)$/))) head = `on screens wider than ${m[1]}`;
-        else if (q === '(prefers-color-scheme: dark)') head = 'in dark mode';
-        else return false;
+      begun = true;
+      if (depth !== 0 || !block) return false;
+      if (n.type === 'keyframe_block') return false;
+      const at = tidyValue(collapse(src.slice(n.startIndex, block.startIndex)));
+      if (at === '@font-face') { sayRule(depth, 'load a font', block); return true; }
+      const head = WEB.atRuleWords(at);
+      if (!head) return false;
+      if (/^@(?:-webkit-)?keyframes/.test(at)) {
+        const steps = named(block).filter(x => !isComment(x)).map(k => { const inner = named(k).find(x => x.type === 'block'); return { k, inner, said: inner && WEB.stepWords(tidyValue(collapse(src.slice(k.startIndex, inner.startIndex)))) }; });
+        if (!steps.length || !steps.every(x => x.said)) return false;
         o.say(depth, head + ':');
-        walkBlock(o, named(named(n).find(x => x.type === 'block')), depth + 1, n.startIndex, force, 'css:', src, one);
+        for (const x of steps) { o.parents.set(x.k.startIndex, n.startIndex); o.keyStack.push(x.k.startIndex); sayRule(depth + 1, x.said, x.inner); o.keyStack.pop(); }
         return true;
       }
-      return false;
+      o.say(depth, head + ':');
+      walkBlock(o, named(block), depth + 1, n.startIndex, force, 'css:', src, one);
+      return true;
     }
     walkBlock(o, named(tree), 0, null, force, 'css:', src, one);
     return o;
   }
 
   const CSS_RULES = {
+    // #FFF is #fff, .5 is 0.5: the same colour and number
+    leaf: (n) => (n.type === 'color_value' ? n.text.toLowerCase() : /^(?:float|integer)_value$/.test(n.type) ? n.text.replace(/^([-+]?)\./, '$10.') : n.text),
+    after: (o, n) => { if (o.v != null && (n.type === 'float_value' || n.type === 'integer_value')) o.v = o.v.replace(/^([-+]?)\./, '$10.'); else if (o.v != null && n.type === 'color_value') o.v = o.v.toLowerCase(); },
     skip: (c) => c.type === ';',
     exactGaps: (n) => n.type === 'string_value',   // "  " is a different string from " "
-    block: (n) => n.type === 'stylesheet' || (n.type === 'block' && n.parent && /media_statement|supports_statement/.test(n.parent.type)),
+    block: (n) => n.type === 'stylesheet' || n.type === 'block' || n.type === 'keyframe_block_list',
   };
 
   /* ================================================================== */
