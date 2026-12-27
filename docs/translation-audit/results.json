@@ -1,0 +1,1456 @@
+{
+ "results": {
+  "audit": {
+   "python": {
+    "files": 5,
+    "lines": 261,
+    "plain": 132,
+    "half": 90,
+    "raw": 39,
+    "codeName": 25,
+    "oldWords": 0,
+    "exact": 5,
+    "notExact": [],
+    "refused": [],
+    "secondRun": 5,
+    "secondSame": 5,
+    "secondDiffers": [],
+    "why": {
+     "call f(x)": 50,
+     "number format in text": 3,
+     "object or dictionary { }": 5,
+     "name=value": 28,
+     "operator": 11,
+     "spread …": 3,
+     "list or index [ ]": 10,
+     "tuple ( , )": 7,
+     "Python type name": 4,
+     "code word": 7
+    },
+    "css": {
+     "plain": 0,
+     "half": 0,
+     "raw": 0
+    }
+   },
+   "arduino": {
+    "files": 3,
+    "lines": 138,
+    "plain": 119,
+    "half": 11,
+    "raw": 8,
+    "codeName": 8,
+    "oldWords": 0,
+    "exact": 3,
+    "notExact": [],
+    "refused": [],
+    "secondRun": 0,
+    "secondSame": 0,
+    "secondDiffers": [],
+    "why": {
+     "call f(x)": 2,
+     "list or index [ ]": 1,
+     "code word": 4,
+     "C++ type name": 4,
+     "condition ? a : b": 3,
+     "operator": 2
+    },
+    "css": {
+     "plain": 0,
+     "half": 0,
+     "raw": 0
+    }
+   },
+   "cpp": {
+    "files": 4,
+    "lines": 191,
+    "plain": 81,
+    "half": 16,
+    "raw": 94,
+    "codeName": 10,
+    "oldWords": 0,
+    "exact": 3,
+    "notExact": [],
+    "refused": [
+     "docs/translation-audit/samples/cpp/word_count.cpp: main takes inputs (argc, argv), which sentences can't say yet."
+    ],
+    "secondRun": 0,
+    "secondSame": 0,
+    "secondDiffers": [],
+    "why": {
+     "operator": 9,
+     "JSX or template type < >": 7,
+     "call f(x)": 1,
+     "list or index [ ]": 2,
+     "condition ? a : b": 1,
+     "C++ type name": 1,
+     "code word": 3,
+     "object or dictionary { }": 1
+    },
+    "css": {
+     "plain": 0,
+     "half": 0,
+     "raw": 0
+    }
+   },
+   "css": {
+    "files": 3,
+    "lines": 87,
+    "plain": 6,
+    "half": 34,
+    "raw": 47,
+    "codeName": 0,
+    "oldWords": 0,
+    "exact": 3,
+    "notExact": [],
+    "refused": [],
+    "secondRun": 3,
+    "secondSame": 3,
+    "secondDiffers": [],
+    "why": {
+     "property: value": 33,
+     "CSS selector": 9,
+     "function value": 5
+    },
+    "css": {
+     "plain": 58,
+     "half": 65,
+     "raw": 31
+    }
+   },
+   "html": {
+    "files": 4,
+    "lines": 221,
+    "plain": 163,
+    "half": 24,
+    "raw": 34,
+    "codeName": 0,
+    "oldWords": 0,
+    "exact": 4,
+    "notExact": [],
+    "refused": [],
+    "secondRun": 0,
+    "secondSame": 0,
+    "secondDiffers": [],
+    "why": {
+     "attribute by its code name": 18,
+     "JavaScript inside onclick=\"…\"": 2,
+     "CSS inside style=\"…\"": 1,
+     "tag by its code name": 4
+    },
+    "css": {
+     "plain": 0,
+     "half": 0,
+     "raw": 0
+    }
+   },
+   "js": {
+    "files": 4,
+    "lines": 202,
+    "plain": 109,
+    "half": 20,
+    "raw": 73,
+    "codeName": 14,
+    "oldWords": 0,
+    "exact": 4,
+    "notExact": [],
+    "refused": [],
+    "secondRun": 4,
+    "secondSame": 3,
+    "secondDiffers": [
+     "docs/translation-audit/samples/js/weather.js"
+    ],
+    "why": {
+     "object or dictionary { }": 9,
+     "list or index [ ]": 6,
+     "arrow function": 4,
+     "operator": 2,
+     "call f(x)": 5,
+     "spread …": 2,
+     "code word": 1,
+     "name=value": 2
+    },
+    "css": {
+     "plain": 0,
+     "half": 0,
+     "raw": 0
+    }
+   },
+   "ts": {
+    "files": 3,
+    "lines": 120,
+    "plain": 39,
+    "half": 4,
+    "raw": 77,
+    "codeName": 5,
+    "oldWords": 0,
+    "exact": 3,
+    "notExact": [],
+    "refused": [],
+    "secondRun": 3,
+    "secondSame": 3,
+    "secondDiffers": [],
+    "why": {
+     "code word": 1,
+     "call f(x)": 3
+    },
+    "css": {
+     "plain": 0,
+     "half": 0,
+     "raw": 0
+    }
+   },
+   "tsx": {
+    "files": 3,
+    "lines": 167,
+    "plain": 72,
+    "half": 14,
+    "raw": 81,
+    "codeName": 1,
+    "oldWords": 0,
+    "exact": 3,
+    "notExact": [],
+    "refused": [],
+    "secondRun": 3,
+    "secondSame": 3,
+    "secondDiffers": [],
+    "why": {
+     "call f(x)": 3,
+     "arrow function": 3,
+     "JSX or template type < >": 4,
+     "name=value": 3,
+     "condition ? a : b": 1,
+     "attribute by its code name": 1,
+     "list or index [ ]": 3,
+     "object or dictionary { }": 3,
+     "spread …": 1,
+     "operator": 1
+    },
+    "css": {
+     "plain": 0,
+     "half": 0,
+     "raw": 0
+    }
+   }
+  },
+  "repo": {
+   "python": {
+    "files": 21,
+    "lines": 465,
+    "plain": 352,
+    "half": 104,
+    "raw": 9,
+    "codeName": 26,
+    "oldWords": 0,
+    "exact": 21,
+    "notExact": [],
+    "refused": [],
+    "secondRun": 21,
+    "secondSame": 21,
+    "secondDiffers": [],
+    "why": {
+     "code word": 5,
+     "name=value": 32,
+     "call f(x)": 39,
+     "Python type name": 14,
+     "object or dictionary { }": 12,
+     "list or index [ ]": 17,
+     "operator": 3,
+     "spread …": 1,
+     "tuple ( , )": 2,
+     "number format in text": 5
+    },
+    "css": {
+     "plain": 0,
+     "half": 0,
+     "raw": 0
+    }
+   },
+   "arduino": {
+    "files": 7,
+    "lines": 256,
+    "plain": 232,
+    "half": 23,
+    "raw": 1,
+    "codeName": 5,
+    "oldWords": 0,
+    "exact": 7,
+    "notExact": [],
+    "refused": [],
+    "secondRun": 0,
+    "secondSame": 0,
+    "secondDiffers": [],
+    "why": {
+     "code word": 5,
+     "C++ type name": 18
+    },
+    "css": {
+     "plain": 0,
+     "half": 0,
+     "raw": 0
+    }
+   },
+   "cpp": {
+    "files": 6,
+    "lines": 186,
+    "plain": 151,
+    "half": 4,
+    "raw": 31,
+    "codeName": 11,
+    "oldWords": 0,
+    "exact": 6,
+    "notExact": [],
+    "refused": [],
+    "secondRun": 0,
+    "secondSame": 0,
+    "secondDiffers": [],
+    "why": {
+     "name=value": 1,
+     "operator": 3,
+     "JSX or template type < >": 1
+    },
+    "css": {
+     "plain": 0,
+     "half": 0,
+     "raw": 0
+    }
+   },
+   "js": {
+    "files": 4,
+    "lines": 134,
+    "plain": 124,
+    "half": 9,
+    "raw": 1,
+    "codeName": 1,
+    "oldWords": 0,
+    "exact": 4,
+    "notExact": [],
+    "refused": [],
+    "secondRun": 4,
+    "secondSame": 3,
+    "secondDiffers": [
+     "samples/taskboard/static/app.js"
+    ],
+    "why": {
+     "object or dictionary { }": 6,
+     "list or index [ ]": 2,
+     "call f(x)": 1,
+     "name=value": 1
+    },
+    "css": {
+     "plain": 0,
+     "half": 0,
+     "raw": 0
+    }
+   },
+   "html": {
+    "files": 6,
+    "lines": 220,
+    "plain": 201,
+    "half": 13,
+    "raw": 6,
+    "codeName": 0,
+    "oldWords": 0,
+    "exact": 6,
+    "notExact": [],
+    "refused": [],
+    "secondRun": 0,
+    "secondSame": 0,
+    "secondDiffers": [],
+    "why": {
+     "JavaScript inside onclick=\"…\"": 1,
+     "attribute by its code name": 12,
+     "CSS inside style=\"…\"": 1
+    },
+    "css": {
+     "plain": 0,
+     "half": 0,
+     "raw": 0
+    }
+   },
+   "css": {
+    "files": 4,
+    "lines": 59,
+    "plain": 33,
+    "half": 13,
+    "raw": 13,
+    "codeName": 0,
+    "oldWords": 0,
+    "exact": 4,
+    "notExact": [],
+    "refused": [],
+    "secondRun": 4,
+    "secondSame": 4,
+    "secondDiffers": [],
+    "why": {
+     "property: value": 9,
+     "CSS selector": 5
+    },
+    "css": {
+     "plain": 75,
+     "half": 10,
+     "raw": 9
+    }
+   },
+   "tsx": {
+    "files": 16,
+    "lines": 407,
+    "plain": 361,
+    "half": 24,
+    "raw": 22,
+    "codeName": 11,
+    "oldWords": 0,
+    "exact": 16,
+    "notExact": [],
+    "refused": [],
+    "secondRun": 16,
+    "secondSame": 16,
+    "secondDiffers": [],
+    "why": {
+     "name=value": 4,
+     "object or dictionary { }": 9,
+     "attribute by its code name": 6,
+     "call f(x)": 4,
+     "arrow function": 5,
+     "operator": 4,
+     "list or index [ ]": 3,
+     "spread …": 2
+    },
+    "css": {
+     "plain": 0,
+     "half": 0,
+     "raw": 0
+    }
+   },
+   "ts": {
+    "files": 7,
+    "lines": 129,
+    "plain": 92,
+    "half": 13,
+    "raw": 24,
+    "codeName": 11,
+    "oldWords": 0,
+    "exact": 7,
+    "notExact": [],
+    "refused": [],
+    "secondRun": 7,
+    "secondSame": 7,
+    "secondDiffers": [],
+    "why": {
+     "list or index [ ]": 5,
+     "call f(x)": 5,
+     "arrow function": 3,
+     "object or dictionary { }": 6,
+     "spread …": 1
+    },
+    "css": {
+     "plain": 0,
+     "half": 0,
+     "raw": 0
+    }
+   }
+  }
+ },
+ "files": [
+  {
+   "set": "audit",
+   "file": "docs/translation-audit/samples/python/downloader.py",
+   "lang": "python",
+   "lines": 58,
+   "plain": 34,
+   "half": 21,
+   "raw": 45,
+   "exact": true
+  },
+  {
+   "set": "audit",
+   "file": "docs/translation-audit/samples/python/expense_tracker.py",
+   "lang": "python",
+   "lines": 54,
+   "plain": 44,
+   "half": 48,
+   "raw": 7,
+   "exact": true
+  },
+  {
+   "set": "audit",
+   "file": "docs/translation-audit/samples/python/flask_shop.py",
+   "lang": "python",
+   "lines": 47,
+   "plain": 66,
+   "half": 34,
+   "raw": 0,
+   "exact": true
+  },
+  {
+   "set": "audit",
+   "file": "docs/translation-audit/samples/python/shapes_game.py",
+   "lang": "python",
+   "lines": 52,
+   "plain": 65,
+   "half": 29,
+   "raw": 6,
+   "exact": true
+  },
+  {
+   "set": "audit",
+   "file": "docs/translation-audit/samples/python/text_stats.py",
+   "lang": "python",
+   "lines": 50,
+   "plain": 46,
+   "half": 42,
+   "raw": 12,
+   "exact": true
+  },
+  {
+   "set": "audit",
+   "file": "docs/translation-audit/samples/arduino/button_menu.ino",
+   "lang": "arduino",
+   "lines": 44,
+   "plain": 86,
+   "half": 5,
+   "raw": 9,
+   "exact": true
+  },
+  {
+   "set": "audit",
+   "file": "docs/translation-audit/samples/arduino/plant_monitor.ino",
+   "lang": "arduino",
+   "lines": 39,
+   "plain": 87,
+   "half": 10,
+   "raw": 3,
+   "exact": true
+  },
+  {
+   "set": "audit",
+   "file": "docs/translation-audit/samples/arduino/robot_car.ino",
+   "lang": "arduino",
+   "lines": 55,
+   "plain": 85,
+   "half": 9,
+   "raw": 5,
+   "exact": true
+  },
+  {
+   "set": "audit",
+   "file": "docs/translation-audit/samples/cpp/bank.cpp",
+   "lang": "cpp",
+   "lines": 51,
+   "plain": 24,
+   "half": 12,
+   "raw": 65,
+   "exact": true
+  },
+  {
+   "set": "audit",
+   "file": "docs/translation-audit/samples/cpp/basics.cpp",
+   "lang": "cpp",
+   "lines": 73,
+   "plain": 37,
+   "half": 8,
+   "raw": 55,
+   "exact": true
+  },
+  {
+   "set": "audit",
+   "file": "docs/translation-audit/samples/cpp/student_grades.cpp",
+   "lang": "cpp",
+   "lines": 56,
+   "plain": 75,
+   "half": 7,
+   "raw": 18,
+   "exact": true
+  },
+  {
+   "set": "audit",
+   "file": "docs/translation-audit/samples/cpp/word_count.cpp",
+   "lang": "cpp",
+   "lines": 11,
+   "plain": 0,
+   "half": 0,
+   "raw": 100,
+   "exact": "refused"
+  },
+  {
+   "set": "audit",
+   "file": "docs/translation-audit/samples/css/app_layout.css",
+   "lang": "css",
+   "lines": 23,
+   "plain": 9,
+   "half": 52,
+   "raw": 39,
+   "exact": true
+  },
+  {
+   "set": "audit",
+   "file": "docs/translation-audit/samples/css/form.css",
+   "lang": "css",
+   "lines": 21,
+   "plain": 10,
+   "half": 48,
+   "raw": 43,
+   "exact": true
+  },
+  {
+   "set": "audit",
+   "file": "docs/translation-audit/samples/css/landing.css",
+   "lang": "css",
+   "lines": 43,
+   "plain": 5,
+   "half": 28,
+   "raw": 67,
+   "exact": true
+  },
+  {
+   "set": "audit",
+   "file": "docs/translation-audit/samples/html/bakery.html",
+   "lang": "html",
+   "lines": 62,
+   "plain": 84,
+   "half": 5,
+   "raw": 11,
+   "exact": true
+  },
+  {
+   "set": "audit",
+   "file": "docs/translation-audit/samples/html/bootstrap_dashboard.html",
+   "lang": "html",
+   "lines": 36,
+   "plain": 92,
+   "half": 6,
+   "raw": 3,
+   "exact": true
+  },
+  {
+   "set": "audit",
+   "file": "docs/translation-audit/samples/html/report.html",
+   "lang": "html",
+   "lines": 74,
+   "plain": 55,
+   "half": 15,
+   "raw": 30,
+   "exact": true
+  },
+  {
+   "set": "audit",
+   "file": "docs/translation-audit/samples/html/signup_form.html",
+   "lang": "html",
+   "lines": 49,
+   "plain": 76,
+   "half": 16,
+   "raw": 8,
+   "exact": true
+  },
+  {
+   "set": "audit",
+   "file": "docs/translation-audit/samples/js/shop_utils.js",
+   "lang": "js",
+   "lines": 46,
+   "plain": 39,
+   "half": 26,
+   "raw": 35,
+   "exact": true
+  },
+  {
+   "set": "audit",
+   "file": "docs/translation-audit/samples/js/snake.js",
+   "lang": "js",
+   "lines": 62,
+   "plain": 50,
+   "half": 8,
+   "raw": 42,
+   "exact": true
+  },
+  {
+   "set": "audit",
+   "file": "docs/translation-audit/samples/js/todo.js",
+   "lang": "js",
+   "lines": 49,
+   "plain": 76,
+   "half": 4,
+   "raw": 20,
+   "exact": true
+  },
+  {
+   "set": "audit",
+   "file": "docs/translation-audit/samples/js/weather.js",
+   "lang": "js",
+   "lines": 45,
+   "plain": 51,
+   "half": 2,
+   "raw": 47,
+   "exact": true
+  },
+  {
+   "set": "audit",
+   "file": "docs/translation-audit/samples/ts/api.ts",
+   "lang": "ts",
+   "lines": 34,
+   "plain": 44,
+   "half": 3,
+   "raw": 53,
+   "exact": true
+  },
+  {
+   "set": "audit",
+   "file": "docs/translation-audit/samples/ts/models.ts",
+   "lang": "ts",
+   "lines": 50,
+   "plain": 30,
+   "half": 0,
+   "raw": 70,
+   "exact": true
+  },
+  {
+   "set": "audit",
+   "file": "docs/translation-audit/samples/ts/server.ts",
+   "lang": "ts",
+   "lines": 36,
+   "plain": 25,
+   "half": 8,
+   "raw": 67,
+   "exact": true
+  },
+  {
+   "set": "audit",
+   "file": "docs/translation-audit/samples/tsx/Auth.tsx",
+   "lang": "tsx",
+   "lines": 50,
+   "plain": 52,
+   "half": 16,
+   "raw": 32,
+   "exact": true
+  },
+  {
+   "set": "audit",
+   "file": "docs/translation-audit/samples/tsx/ContactForm.tsx",
+   "lang": "tsx",
+   "lines": 50,
+   "plain": 8,
+   "half": 2,
+   "raw": 90,
+   "exact": true
+  },
+  {
+   "set": "audit",
+   "file": "docs/translation-audit/samples/tsx/Shop.tsx",
+   "lang": "tsx",
+   "lines": 67,
+   "plain": 63,
+   "half": 7,
+   "raw": 30,
+   "exact": true
+  },
+  {
+   "set": "repo",
+   "file": "samples/taskboard/app.py",
+   "lang": "python",
+   "lines": 10,
+   "plain": 70,
+   "half": 30,
+   "raw": 0,
+   "exact": true
+  },
+  {
+   "set": "repo",
+   "file": "samples/taskboard/config.py",
+   "lang": "python",
+   "lines": 5,
+   "plain": 100,
+   "half": 0,
+   "raw": 0,
+   "exact": true
+  },
+  {
+   "set": "repo",
+   "file": "samples/taskboard/db.py",
+   "lang": "python",
+   "lines": 12,
+   "plain": 83,
+   "half": 17,
+   "raw": 0,
+   "exact": true
+  },
+  {
+   "set": "repo",
+   "file": "samples/taskboard/models.py",
+   "lang": "python",
+   "lines": 11,
+   "plain": 45,
+   "half": 55,
+   "raw": 0,
+   "exact": true
+  },
+  {
+   "set": "repo",
+   "file": "samples/taskboard/routes/tasks.py",
+   "lang": "python",
+   "lines": 23,
+   "plain": 74,
+   "half": 26,
+   "raw": 0,
+   "exact": true
+  },
+  {
+   "set": "repo",
+   "file": "samples/taskboard/services/notify.py",
+   "lang": "python",
+   "lines": 5,
+   "plain": 80,
+   "half": 20,
+   "raw": 0,
+   "exact": true
+  },
+  {
+   "set": "repo",
+   "file": "samples/taskboard/tests/test_text.py",
+   "lang": "python",
+   "lines": 4,
+   "plain": 50,
+   "half": 50,
+   "raw": 0,
+   "exact": true
+  },
+  {
+   "set": "repo",
+   "file": "samples/taskboard/utils/text.py",
+   "lang": "python",
+   "lines": 11,
+   "plain": 91,
+   "half": 9,
+   "raw": 0,
+   "exact": true
+  },
+  {
+   "set": "repo",
+   "file": "samples/todo_app.py",
+   "lang": "python",
+   "lines": 49,
+   "plain": 80,
+   "half": 20,
+   "raw": 0,
+   "exact": true
+  },
+  {
+   "set": "repo",
+   "file": "tests/corpus/async_scraper.py",
+   "lang": "python",
+   "lines": 15,
+   "plain": 53,
+   "half": 47,
+   "raw": 0,
+   "exact": true
+  },
+  {
+   "set": "repo",
+   "file": "tests/corpus/bank_account.py",
+   "lang": "python",
+   "lines": 39,
+   "plain": 82,
+   "half": 18,
+   "raw": 0,
+   "exact": true
+  },
+  {
+   "set": "repo",
+   "file": "tests/corpus/grades_report.py",
+   "lang": "python",
+   "lines": 28,
+   "plain": 68,
+   "half": 32,
+   "raw": 0,
+   "exact": true
+  },
+  {
+   "set": "repo",
+   "file": "tests/corpus/inventory_cli.py",
+   "lang": "python",
+   "lines": 49,
+   "plain": 84,
+   "half": 16,
+   "raw": 0,
+   "exact": true
+  },
+  {
+   "set": "repo",
+   "file": "tests/corpus/number_game.py",
+   "lang": "python",
+   "lines": 17,
+   "plain": 100,
+   "half": 0,
+   "raw": 0,
+   "exact": true
+  },
+  {
+   "set": "repo",
+   "file": "tests/corpus/weather_fetch.py",
+   "lang": "python",
+   "lines": 26,
+   "plain": 81,
+   "half": 19,
+   "raw": 0,
+   "exact": true
+  },
+  {
+   "set": "repo",
+   "file": "tests/heldout/dice_bot.py",
+   "lang": "python",
+   "lines": 24,
+   "plain": 79,
+   "half": 21,
+   "raw": 0,
+   "exact": true
+  },
+  {
+   "set": "repo",
+   "file": "tests/heldout/notes_api.py",
+   "lang": "python",
+   "lines": 26,
+   "plain": 62,
+   "half": 38,
+   "raw": 0,
+   "exact": true
+  },
+  {
+   "set": "repo",
+   "file": "tests/heldout/sales_analysis.py",
+   "lang": "python",
+   "lines": 11,
+   "plain": 55,
+   "half": 45,
+   "raw": 0,
+   "exact": true
+  },
+  {
+   "set": "repo",
+   "file": "tests/heldout/todo_gui.py",
+   "lang": "python",
+   "lines": 29,
+   "plain": 76,
+   "half": 24,
+   "raw": 0,
+   "exact": true
+  },
+  {
+   "set": "repo",
+   "file": "tests/heldout/word_game.py",
+   "lang": "python",
+   "lines": 34,
+   "plain": 91,
+   "half": 9,
+   "raw": 0,
+   "exact": true
+  },
+  {
+   "set": "repo",
+   "file": "tests/corpus_langs/inventory.py",
+   "lang": "python",
+   "lines": 37,
+   "plain": 57,
+   "half": 19,
+   "raw": 24,
+   "exact": true
+  },
+  {
+   "set": "repo",
+   "file": "samples/cpp/blink/blink.ino",
+   "lang": "arduino",
+   "lines": 13,
+   "plain": 100,
+   "half": 0,
+   "raw": 0,
+   "exact": true
+  },
+  {
+   "set": "repo",
+   "file": "samples/cpp/inventory/item.cpp",
+   "lang": "cpp",
+   "lines": 4,
+   "plain": 0,
+   "half": 0,
+   "raw": 100,
+   "exact": true
+  },
+  {
+   "set": "repo",
+   "file": "samples/cpp/inventory/main.cpp",
+   "lang": "cpp",
+   "lines": 13,
+   "plain": 77,
+   "half": 0,
+   "raw": 23,
+   "exact": true
+  },
+  {
+   "set": "repo",
+   "file": "samples/taskboard/static/app.js",
+   "lang": "js",
+   "lines": 26,
+   "plain": 92,
+   "half": 8,
+   "raw": 0,
+   "exact": true
+  },
+  {
+   "set": "repo",
+   "file": "samples/taskboard/static/index.html",
+   "lang": "html",
+   "lines": 15,
+   "plain": 93,
+   "half": 7,
+   "raw": 0,
+   "exact": true
+  },
+  {
+   "set": "repo",
+   "file": "samples/taskboard/static/style.css",
+   "lang": "css",
+   "lines": 9,
+   "plain": 78,
+   "half": 22,
+   "raw": 0,
+   "exact": true
+  },
+  {
+   "set": "repo",
+   "file": "tests/corpus_web/app.js",
+   "lang": "js",
+   "lines": 35,
+   "plain": 94,
+   "half": 6,
+   "raw": 0,
+   "exact": true
+  },
+  {
+   "set": "repo",
+   "file": "tests/corpus_web/button_led.ino",
+   "lang": "arduino",
+   "lines": 21,
+   "plain": 100,
+   "half": 0,
+   "raw": 0,
+   "exact": true
+  },
+  {
+   "set": "repo",
+   "file": "tests/corpus_web/fader.ino",
+   "lang": "arduino",
+   "lines": 27,
+   "plain": 96,
+   "half": 0,
+   "raw": 4,
+   "exact": true
+  },
+  {
+   "set": "repo",
+   "file": "tests/corpus_web/gadget.ino",
+   "lang": "arduino",
+   "lines": 79,
+   "plain": 95,
+   "half": 5,
+   "raw": 0,
+   "exact": true
+  },
+  {
+   "set": "repo",
+   "file": "tests/corpus_web/grades.cpp",
+   "lang": "cpp",
+   "lines": 54,
+   "plain": 100,
+   "half": 0,
+   "raw": 0,
+   "exact": true
+  },
+  {
+   "set": "repo",
+   "file": "tests/corpus_web/instrument.html",
+   "lang": "html",
+   "lines": 51,
+   "plain": 90,
+   "half": 10,
+   "raw": 0,
+   "exact": true
+  },
+  {
+   "set": "repo",
+   "file": "tests/corpus_web/landing.html",
+   "lang": "html",
+   "lines": 31,
+   "plain": 97,
+   "half": 0,
+   "raw": 3,
+   "exact": true
+  },
+  {
+   "set": "repo",
+   "file": "tests/corpus_web/order.html",
+   "lang": "html",
+   "lines": 51,
+   "plain": 90,
+   "half": 10,
+   "raw": 0,
+   "exact": true
+  },
+  {
+   "set": "repo",
+   "file": "tests/corpus_web/scores.cpp",
+   "lang": "cpp",
+   "lines": 34,
+   "plain": 97,
+   "half": 3,
+   "raw": 0,
+   "exact": true
+  },
+  {
+   "set": "repo",
+   "file": "tests/corpus_web/styles.css",
+   "lang": "css",
+   "lines": 17,
+   "plain": 82,
+   "half": 18,
+   "raw": 0,
+   "exact": true
+  },
+  {
+   "set": "repo",
+   "file": "tests/corpus_web/weather.ino",
+   "lang": "arduino",
+   "lines": 55,
+   "plain": 85,
+   "half": 15,
+   "raw": 0,
+   "exact": true
+  },
+  {
+   "set": "repo",
+   "file": "tests/heldout_web/dashboard.css",
+   "lang": "css",
+   "lines": 15,
+   "plain": 33,
+   "half": 33,
+   "raw": 33,
+   "exact": true
+  },
+  {
+   "set": "repo",
+   "file": "tests/heldout_web/dashboard.html",
+   "lang": "html",
+   "lines": 37,
+   "plain": 81,
+   "half": 5,
+   "raw": 14,
+   "exact": true
+  },
+  {
+   "set": "repo",
+   "file": "tests/heldout_web/main.js",
+   "lang": "js",
+   "lines": 39,
+   "plain": 95,
+   "half": 3,
+   "raw": 3,
+   "exact": true
+  },
+  {
+   "set": "repo",
+   "file": "tests/heldout_web/shapes.cpp",
+   "lang": "cpp",
+   "lines": 43,
+   "plain": 67,
+   "half": 5,
+   "raw": 28,
+   "exact": true
+  },
+  {
+   "set": "repo",
+   "file": "tests/heldout_web/thermostat.ino",
+   "lang": "arduino",
+   "lines": 31,
+   "plain": 84,
+   "half": 16,
+   "raw": 0,
+   "exact": true
+  },
+  {
+   "set": "repo",
+   "file": "tests/corpus_react/src/App.tsx",
+   "lang": "tsx",
+   "lines": 12,
+   "plain": 100,
+   "half": 0,
+   "raw": 0,
+   "exact": true
+  },
+  {
+   "set": "repo",
+   "file": "tests/corpus_react/src/components/NoteCard.tsx",
+   "lang": "tsx",
+   "lines": 19,
+   "plain": 100,
+   "half": 0,
+   "raw": 0,
+   "exact": true
+  },
+  {
+   "set": "repo",
+   "file": "tests/corpus_react/src/components/NoteForm.tsx",
+   "lang": "tsx",
+   "lines": 33,
+   "plain": 85,
+   "half": 15,
+   "raw": 0,
+   "exact": true
+  },
+  {
+   "set": "repo",
+   "file": "tests/corpus_react/src/components/NoteList.tsx",
+   "lang": "tsx",
+   "lines": 15,
+   "plain": 100,
+   "half": 0,
+   "raw": 0,
+   "exact": true
+  },
+  {
+   "set": "repo",
+   "file": "tests/corpus_react/src/hooks/use-notes.ts",
+   "lang": "ts",
+   "lines": 17,
+   "plain": 65,
+   "half": 35,
+   "raw": 0,
+   "exact": true
+  },
+  {
+   "set": "repo",
+   "file": "tests/corpus_react/src/integrations/supabase/client.ts",
+   "lang": "ts",
+   "lines": 3,
+   "plain": 67,
+   "half": 0,
+   "raw": 33,
+   "exact": true
+  },
+  {
+   "set": "repo",
+   "file": "tests/corpus_react/src/lib/notes.ts",
+   "lang": "ts",
+   "lines": 15,
+   "plain": 93,
+   "half": 7,
+   "raw": 0,
+   "exact": true
+  },
+  {
+   "set": "repo",
+   "file": "tests/corpus_react/src/lib/utils.ts",
+   "lang": "ts",
+   "lines": 17,
+   "plain": 88,
+   "half": 12,
+   "raw": 0,
+   "exact": true
+  },
+  {
+   "set": "repo",
+   "file": "tests/corpus_react/src/main.tsx",
+   "lang": "tsx",
+   "lines": 1,
+   "plain": 100,
+   "half": 0,
+   "raw": 0,
+   "exact": true
+  },
+  {
+   "set": "repo",
+   "file": "tests/corpus_react/src/pages/About.tsx",
+   "lang": "tsx",
+   "lines": 22,
+   "plain": 86,
+   "half": 9,
+   "raw": 5,
+   "exact": true
+  },
+  {
+   "set": "repo",
+   "file": "tests/corpus_react/src/pages/Index.tsx",
+   "lang": "tsx",
+   "lines": 32,
+   "plain": 91,
+   "half": 9,
+   "raw": 0,
+   "exact": true
+  },
+  {
+   "set": "repo",
+   "file": "tests/corpus_react/src/pages/NotFound.tsx",
+   "lang": "tsx",
+   "lines": 14,
+   "plain": 100,
+   "half": 0,
+   "raw": 0,
+   "exact": true
+  },
+  {
+   "set": "repo",
+   "file": "tests/corpus_react/src/types/note.ts",
+   "lang": "ts",
+   "lines": 18,
+   "plain": 100,
+   "half": 0,
+   "raw": 0,
+   "exact": true
+  },
+  {
+   "set": "repo",
+   "file": "tests/heldout_react/src/components/ConfirmDialog.tsx",
+   "lang": "tsx",
+   "lines": 18,
+   "plain": 94,
+   "half": 6,
+   "raw": 0,
+   "exact": true
+  },
+  {
+   "set": "repo",
+   "file": "tests/heldout_react/src/components/SearchList.tsx",
+   "lang": "tsx",
+   "lines": 32,
+   "plain": 84,
+   "half": 3,
+   "raw": 13,
+   "exact": true
+  },
+  {
+   "set": "repo",
+   "file": "tests/heldout_react/src/components/SettingsForm.tsx",
+   "lang": "tsx",
+   "lines": 33,
+   "plain": 88,
+   "half": 12,
+   "raw": 0,
+   "exact": true
+  },
+  {
+   "set": "repo",
+   "file": "tests/heldout_react/src/contexts/ThemeContext.tsx",
+   "lang": "tsx",
+   "lines": 18,
+   "plain": 50,
+   "half": 0,
+   "raw": 50,
+   "exact": true
+  },
+  {
+   "set": "repo",
+   "file": "tests/heldout_react/src/hooks/use-projects.ts",
+   "lang": "ts",
+   "lines": 23,
+   "plain": 57,
+   "half": 13,
+   "raw": 30,
+   "exact": true
+  },
+  {
+   "set": "repo",
+   "file": "tests/heldout_react/src/pages/Dashboard.tsx",
+   "lang": "tsx",
+   "lines": 63,
+   "plain": 98,
+   "half": 2,
+   "raw": 0,
+   "exact": true
+  },
+  {
+   "set": "repo",
+   "file": "tests/heldout_react/src/pages/Login.tsx",
+   "lang": "tsx",
+   "lines": 34,
+   "plain": 88,
+   "half": 12,
+   "raw": 0,
+   "exact": true
+  },
+  {
+   "set": "repo",
+   "file": "tests/heldout_react/src/pages/ProjectDetail.tsx",
+   "lang": "tsx",
+   "lines": 26,
+   "plain": 100,
+   "half": 0,
+   "raw": 0,
+   "exact": true
+  },
+  {
+   "set": "repo",
+   "file": "tests/corpus_langs/api_client.ts",
+   "lang": "ts",
+   "lines": 36,
+   "plain": 53,
+   "half": 3,
+   "raw": 44,
+   "exact": true
+  },
+  {
+   "set": "repo",
+   "file": "tests/corpus_langs/cart.js",
+   "lang": "js",
+   "lines": 34,
+   "plain": 88,
+   "half": 12,
+   "raw": 0,
+   "exact": true
+  },
+  {
+   "set": "repo",
+   "file": "tests/corpus_langs/index.html",
+   "lang": "html",
+   "lines": 35,
+   "plain": 100,
+   "half": 0,
+   "raw": 0,
+   "exact": true
+  },
+  {
+   "set": "repo",
+   "file": "tests/corpus_langs/matrix.cpp",
+   "lang": "cpp",
+   "lines": 38,
+   "plain": 66,
+   "half": 3,
+   "raw": 32,
+   "exact": true
+  },
+  {
+   "set": "repo",
+   "file": "tests/corpus_langs/theme.css",
+   "lang": "css",
+   "lines": 18,
+   "plain": 39,
+   "half": 17,
+   "raw": 44,
+   "exact": true
+  },
+  {
+   "set": "repo",
+   "file": "tests/corpus_langs/thermostat.ino",
+   "lang": "arduino",
+   "lines": 30,
+   "plain": 80,
+   "half": 20,
+   "raw": 0,
+   "exact": true
+  },
+  {
+   "set": "repo",
+   "file": "tests/corpus_langs/TodoList.tsx",
+   "lang": "tsx",
+   "lines": 35,
+   "plain": 69,
+   "half": 9,
+   "raw": 23,
+   "exact": true
+  }
+ ]
+}
