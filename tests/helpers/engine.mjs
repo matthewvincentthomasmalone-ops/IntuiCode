@@ -137,6 +137,7 @@ export function loadLibrary() {
 /* A tree-sitter runtime of its own, for checking code in any language lang/languages.js has a grammar for:
  * parse(grammar, source) gives the tree (grammar as in languages.js, e.g. 'rust', 'c_sharp'). */
 export async function loadTreeSitter() {
+  (await import('node:v8')).setFlagsFromString('--liftoff-only');   // the grammars start much faster unoptimised, and read the same
   const { createRequire } = await import('node:module');
   const require = createRequire(import.meta.url);
   vm.runInThisContext(readFileSync(path.join(ROOT, 'lang/ts_patch.js'), 'utf8'), { filename: 'lang/ts_patch.js' });

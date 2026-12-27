@@ -80,6 +80,9 @@ export function buildIndex() {
         sentences: sentences(WEB.TEMPLATES, ['styling']),
         words: words(WEB.WORDS.styling),
         selectors: Object.entries(plain(WEB.TAG_WORDS)).map(([say, becomes]) => ({ say, becomes })),
+        // every style with words of its own, then the ones said by name with a value after it
+        styles: Object.entries(plain(WEB.CSS_SAY)).flatMap(([prop, vs]) => Object.entries(vs).map(([v, say]) => ({ say, becomes: `${prop}: ${v}` })))
+          .concat(plain(WEB.CSS_NAMES).map(n => ({ say: `${n.name || n.say} ‹value›`, becomes: `${n.prop}: …` }))),
       },
       {
         id: 'js', name: 'JavaScript', writer: 'lang/web_write.js',
@@ -147,6 +150,7 @@ export function renderIndex(index) {
     });
     out.push(`#### ${lang.name} sentences`, '', table(['Topic', 'Say', 'Becomes', ...(many ? ['Folders'] : []), 'Note'], rows), '');
     if (lang.words.length) out.push(`#### ${lang.name} words inside sentences`, '', table(['Say', 'Becomes'], lang.words.map(w => [ic(w.say), ic(w.becomes)])), '');
+    if (lang.styles) out.push(`#### ${lang.name}: styles in plain words`, '', table(['Say', 'CSS'], lang.styles.map(w => [ic(w.say), ic(w.becomes)])), '');
     if (lang.selectors) out.push(`#### ${lang.name}: words for what to style`, '', table(['Say', 'Selector'], lang.selectors.map(w => [ic(w.say), ic(w.becomes)])), '');
     if (lang.examples) {
       out.push(`#### ${lang.name} examples (the Index's how-tos)`, '');

@@ -445,7 +445,16 @@ one is translated before it's shown, and only those that come out with no errors
 changed words marked. **Use this** (or **Fix** in Problems) puts it in; **Ctrl+Z** takes it back. When no
 small change works, nothing is offered rather than a guess (`lang/fixes.js`).
 
-**Drop down:** the **Drop down** button on the sentences puts a small box under every value: numbers (with
+**Insert Section:** the **+ Insert Section** button above the code (in Unity and in Split Mode) lists small
+ready-made things for the open file's language: text boxes and drop-down menus for a page, shadows and layouts for
+its styling, clicks and sounds for its script; for Python, C++ and the other general languages, the building blocks
+and then the kinds of project, each with its parts from the Library. One goes in where the cursor is, in the block
+the cursor is in, as sentences (green in Unity) with the first ‹blank› selected to type over; languages without
+sentences get their own code. Undo takes it out. The lists are plain text in `lang/sections/`, and
+`tests/sections.test.mjs` writes and reads the code of every one.
+
+**Drop down:** the **Drop down** button (on Split Mode's sentences, and in Unity for the green parts and the code)
+puts a small box under every value: numbers (with
 or without units), colour codes, colour names and CSS words like `center` or `bold`. **−** and **+** nudge it
 (hold for more; for a colour they make it darker or lighter), and **▾** lists the values usually chosen in
 that spot, each with what it means: line height says that 1.5 reads comfortably and headings sit tighter;
@@ -784,6 +793,7 @@ npm install && npm run vendor
 | `lang/languages.js` | Every language a project's file can be in: its endings, its tree-sitter grammar, and whether it's written in sentences, as code or as text |
 | `lang/project.js` | A project as a tree of files: paths checked, each engine compiling its own files, Markdown/CSV/JSON shown as what they are |
 | `lang/library.js`, `lang/library/` | The Library: kinds of project and the parts they're made of, in plain-text packs |
+| `lang/sections.js`, `lang/sections/` | Insert Section: the small things listed for each language, in plain-text packs, and where each goes in a file |
 | `lang/promises.js` | INTENT.md: promises in plain sentences, each checked against the code; the names code defines; each step's checks |
 | `lang/changelog.js` | What changed: the lines between two versions of the code, the parts they fall in, counts, and each entry checked when read back |
 | `lang/openspec.js` | Hand to my AI: the project map as an OpenSpec change (`proposal.md`, `tasks.md`), and the `.zip` the browser offers |
