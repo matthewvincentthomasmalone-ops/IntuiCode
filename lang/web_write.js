@@ -1483,7 +1483,8 @@
   /* Effects on a picture, or on what's behind: "blurred 8", "brightness 1.1 then blurred 2", "behind it blurred 8". */
   const effectSay = (v) => { const all = splitOut(v, ' ').map(f => { const d = f.match(/^drop-shadow\((.+)\)$/), sh = d && shadowSay('box-shadow', d[1]); if (d) return sh ? 'cast ' + sh : null; const m = f.match(/^(blur|brightness|contrast|saturate|grayscale|sepia|invert|hue-rotate|opacity)\(([^(),]+)\)$/); return m ? (m[1] === 'blur' ? `blurred ${pxOff(m[2])}` : `${EFFECTS[m[1]]} ${m[2]}`) : null; }); return all.length && all.every(Boolean) ? all.join(' then ') : null; };
   const EFFECTS = { brightness: 'brightness', contrast: 'contrast', saturate: 'colour strength', grayscale: 'greyness', sepia: 'old photo look', invert: 'colours swapped', 'hue-rotate': 'colours turned', opacity: 'solidness' };
-  const effectCss = (part, inf) => { const all = part.split(/\s+then\s+/i).map(f => { if (/^cast shadow /i.test(f)) { const d = shadowCss(f.replace(/^cast /i, ''), inf); return d && `drop-shadow(${d[1]})`; } let m = f.match(/^blurred (\S+)$/i); if (m) return `blur(${unit(m[1], inf)})`; for (const [fn, w] of Object.entries(EFFECTS)) if ((m = f.match(new RegExp(`^${w} (\\S+)$`, 'i')))) return `${fn}(${m[1]})`; return null; }); return all.every(Boolean) ? all.join(' ') : null; };
+  const EFFECT_WORDS = Object.entries(EFFECTS).map(([fn, w]) => [fn, new RegExp(`^${w} (\\S+)$`, 'i')]);
+  const effectCss = (part, inf) => { const all = part.split(/\s+then\s+/i).map(f => { if (/^cast shadow /i.test(f)) { const d = shadowCss(f.replace(/^cast /i, ''), inf); return d && `drop-shadow(${d[1]})`; } let m = f.match(/^blurred (\S+)$/i); if (m) return `blur(${unit(m[1], inf)})`; for (const [fn, re] of EFFECT_WORDS) if ((m = f.match(re))) return `${fn}(${m[1]})`; return null; }); return all.every(Boolean) ? all.join(' ') : null; };
 
   /* Changes over time: "animates background over 0.2s gently along with text colour over 0.2s"; "plays spin over 1s steadily forever". */
   const PACE = { ease: 'gently', linear: 'steadily', 'ease-in': 'starting slowly', 'ease-out': 'ending slowly', 'ease-in-out': 'slow at both ends' };
@@ -1531,7 +1532,14 @@
   }
 
   /* One phrase of the vocabulary -> [[property, value]], or null when it isn't one. */
+  const NOT_PLAIN = new Set();   // phrases already known not to be in it: a page is compiled again at every pause in typing
   function plainStyle(part, inf) {
+    if (NOT_PLAIN.has(part)) return null;
+    const got = readStyle(part, inf);
+    if (!got) { if (NOT_PLAIN.size > 5000) NOT_PLAIN.clear(); NOT_PLAIN.add(part); }
+    return got;
+  }
+  function readStyle(part, inf) {
     const must = part.match(/^(.+?)\s+no matter what$/i);
     if (must) { note(inf, '`!important` makes this win over other rules for the same thing.'); return cssProps(must[1], inf).map(([p, v]) => [p, v + ' !important']); }
     const known = CSS_PHRASES.get(part.toLowerCase().replace(/\s+/g, ' '));
