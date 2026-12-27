@@ -5398,6 +5398,7 @@ ${key}</div>${wins}${notes}</body></html>`;
     renderUnity();
     if (line != null) uGoTo(line);
     fixSoon();   // the fixes for Problems, in Unity's terms
+    uResayShown();
   }
   function uGoTo(line) {
     const p = uPosOf(line) + (uLines()[line] || '').length;
@@ -5416,10 +5417,61 @@ ${key}</div>${wins}${notes}</body></html>`;
   const splitTried = {};   // file id -> its text after the last try (so it isn't read again until it changes)
   const splitTold = {};    // file id -> what was said about lines that stay as code (said once)
   let splitBusy = false;
+  /* Parts said in sentences before (by an earlier version of IntuaCode, say) with lines left as exact code, and not
+     edited since: said again from the code they came from, and kept when more of it has words now. Only what the
+     reader wrote (it has a check), never sentences someone typed. In Unity and Split Mode, once for each text. */
+  const resaid = {};   // file id -> the text after the last try
+  const exactIn = (lines) => lines.filter(l => UNITY.EXACT[unity.lang].test(l)).length;
+  const uStale = () => { const lines = unity.text.split('\n'); return unity.regions.filter(r => r.check && r.original && UNITY.unchanged(r, lines) && exactIn(lines.slice(r.from, r.to + 1))); };
+  async function uResay() {   // for the view in `unity` -> true when it changed
+    if (!UNITY || splitBusy || !unity.lang || resaid[unity.id] === unity.text) return false;
+    const stale = uStale();
+    if (!stale.length) return false;
+    const id = unity.id, was = unity.text, inMode = mode;
+    let lines = was.split('\n'), regions = JSON.parse(JSON.stringify(unity.regions)), better = false;
+    splitBusy = true;
+    if (inMode === 'write') ta.readOnly = true;
+    try {
+      for (const old of stale.slice().sort((a, b) => b.from - a.from)) {   // from the bottom up, so the parts above stay where they are
+        const at = regions.findIndex(r => r.from === old.from), r = regions[at], grew = r.original.length - (r.to - r.from + 1);
+        const asCode = lines.slice(0, r.from).concat(r.original, lines.slice(r.to + 1));
+        const rest = regions.filter((x, i) => i !== at).map(x => (x.from > r.to ? { ...x, from: x.from + grew, to: x.to + grew, was: true } : { ...x, was: true }));
+        const d = await UNITY.deRegex(unity.lang, asCode, rest, r.from, r.from + r.original.length - 1, uConvert, { body: unity.lang === 'cpp' });
+        if (!d.done.length || d.failed.length || d.blocked.length || d.done.some(p => p.absorbed || !p.exact) || exactIn(d.lines) >= exactIn(lines)) continue;
+        lines = d.lines;
+        regions = d.regions.map(({ was: kept, ...x }) => (r.auto && !kept ? { ...x, auto: true } : x));
+        better = true;
+      }
+    } catch (e) { console.error(e); better = false; }
+    finally { splitBusy = false; ta.readOnly = false; }
+    if (mode !== inMode || unity.id !== id || unity.text !== was || activeSec().id !== id) {   // something else is open by now, or it was edited: that has its turn
+      if (mode === 'write') splitPlain(); else if (unity.id !== id) uResayShown();
+      return false;
+    }
+    if (better) { unity.regions = regions; uSetText(lines.join('\n')); }
+    resaid[id] = unity.text;
+    return better;
+  }
+  function uResayShown() {
+    const top = uTa.scrollTop, caret = uTa.selectionStart;
+    uResay().then((changed) => {
+      if (!changed || mode !== 'unity') return;
+      uTa.setSelectionRange(Math.min(caret, uTa.value.length), Math.min(caret, uTa.value.length));
+      renderUnity(); uTa.scrollTop = top; fixSoon();
+    });
+  }
+
   async function splitPlain() {
     if (!UNITY || mode !== 'write' || splitBusy) return;
     const sec = activeSec();
     sec.text = ta.value;
+    if (uCan(sec) && splitTried[sec.id] !== sec.text && sec.text.split('\n').some(l => UNITY.EXACT[sec.lang].test(l))) {
+      const top = ta.scrollTop;
+      uLoad();
+      if (await uResay()) { ta.setSelectionRange(0, 0); refreshAll(); measure(); ta.scrollTop = top; syncScroll(); }
+      if (mode !== 'write' || activeSec().id !== sec.id || splitBusy) return;
+      sec.text = ta.value;
+    }
     if (!uCan(sec) || splitTried[sec.id] === sec.text || !sec.text.split('\n').some(l => UNITY.EXACT[sec.lang].test(l))) return;
     const id = sec.id, fileText = sec.text;
     uLoad();
@@ -5511,6 +5563,10 @@ ${key}</div>${wins}${notes}</body></html>`;
       env.groups = Object.keys({ ...web.groups, ...web.cssGroups });
     }
     const r = window.IntuiConvert.toSentences(kind, source, env);
+    if (r.unclosed) {
+      const head = source.split('\n')[r.unclosed - 1].trim();
+      tLine(`${sec ? fileName(sec) + ': t' : 'T'}he block that starts "${head}" is never closed: its } is missing. A browser takes everything after it as part of it, and so do the sentences${/^@media/.test(head) ? ', so those styles only work on the screens it names' : ''}.`, 't-err');
+    }
     return r.ok ? r : { ok: false, reason: r.error || r.reason };
   }
 
