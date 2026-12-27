@@ -17,6 +17,7 @@ function serveApp(req) {
   if (!file.startsWith(ROOT + path.sep) || !existsSync(file) || !statSync(file).isFile()) return { status: 404, body: '' };
   return { type: TYPES[path.extname(file)] || 'application/octet-stream', body: readFileSync(file) };
 }
+const VENDOR = existsSync(path.join(ROOT, 'vendor/tree-sitter/tree-sitter.js'));   // (the page's parsers, which npm run vendor fetches)
 const sleep = (ms) => new Promise(r => setTimeout(r, ms));
 
 const CSS = ':root {\n  --brand: #d9822b;\n}\nbody {\n  font-family: "Inter", sans-serif;\n  margin: 0;\n}\n.top {\n  background: var(--brand);\n  color: white;\n}'.split('\n');
@@ -24,7 +25,7 @@ const JS = 'let total = 0;\ntotal = total + 1;'.split('\n');
 // what an older translator left: every line as exact code, in one part
 const old = (prefix, code) => ({ words: code.map(l => prefix + l), region: { from: 0, to: code.length - 1, original: code, words: code.map(l => prefix + l), base: '', check: { exact: true, reason: null } } });
 
-test('a part an older translator left as code is said again when its file is opened, unless it was edited', { skip: !findChrome() && 'no Chrome or Edge' }, async () => {
+test('a part an older translator left as code is said again when its file is opened, unless it was edited', { skip: (!findChrome() && 'no Chrome or Edge') || (!VENDOR && 'no vendor/tree-sitter (npm run vendor)') }, async () => {
   const browser = await openBrowser();
   try {
     const tab = await browser.tab();
