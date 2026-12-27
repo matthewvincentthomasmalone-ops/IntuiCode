@@ -130,11 +130,11 @@ test('TypeScript: code -> sentences, checked exact', () => {
 });
 
 test('TypeScript: what can\'t be said yet stays exact code, and says so', () => {
-  const r = exact('ts', 'function id<T>(x: T): T {\n  return x;\n}\nenum Dir { Up, Down }\nlet v = x satisfies T;\n');
-  assert.match(r.text, /^ts: function id<T>\(x: T\): T \{$/m);
-  assert.match(r.text, /^ts: enum Dir \{ Up, Down \}$/m);
+  const r = exact('ts', 'type C<T> = T extends string ? 1 : 2;\nabstract class Q { abstract go(): void; }\nlet v = x + f<T>(y);\n');
+  assert.match(r.text, /^ts: type C<T> = T extends string \? 1 : 2;$/m);
+  assert.match(r.text, /^ts: abstract class Q \{ abstract go\(\): void; \}$/m);
   // (a value with no words, like JavaScript's, is kept as its code inside the sentence, and checked like the rest)
-  assert.match(r.text, /^set v to x satisfies T$/m);
+  assert.match(r.text, /^set v to x \+ f<T>\(y\)$/m);
   // x! (TypeScript: it is there, not null or undefined) is "x for sure"
   exact('ts', 'let v = el!;\nrender(document.getElementById("root")!);\n', /^set v to \(el for sure\)\nrun render with \(the element called "root" for sure\)$/m);
 });

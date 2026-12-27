@@ -42,7 +42,12 @@
      but "a is 1 and b is 2" is one test. */
   function splitAnd(s) {
     const parts = splitItems(s);
-    const more = parts.flatMap(p => outsideQuotes(p, (t) => t.replace(/\s+and\s+/gi, '\u0002')).split('\u0002').map(t => t.trim()).filter(Boolean));
+    const more = parts.flatMap(p => {   // (an "and" in brackets is part of what they hold)
+      const out = [];
+      let last = 0;
+      for (const m of topMask(p).matchAll(/\s+and\s+/gi)) { out.push(p.slice(last, m.index)); last = m.index + m[0].length; }
+      return [...out, p.slice(last)].map(t => t.trim()).filter(Boolean);
+    });
     return more.length > parts.length && more.every(plainValue) ? more : parts;
   }
 
@@ -2278,7 +2283,7 @@
   }
   /* Brackets the sentence needed but the code doesn't (as Prettier writes it): !(a.b()) is !a.b(), and (a.b()).c is
      a.b().c, when what's inside is a chain (see chainCode). */
-  function dropBrackets(code) {
+  function dropBrackets(code, each) {
     let out = '';
     for (let k = 0; k < code.length; k++) {
       const c = code[k];
@@ -2288,7 +2293,9 @@
         // (a ! right after a name or a bracket is TypeScript's, and the bracket after it a call: x!(…))
         const not = before === '!' && !/[\w$)\]]/.test(out.slice(-2, -1));
         const grouping = !before || /[\s(,[{?:=&|]/.test(before) || not;
-        if (e > 0 && grouping && chainCode(inner) && (not || /^[.[]/.test(code.slice(e)))) { out += dropBrackets(inner); k = e - 1; continue; }
+        if (e > 0 && grouping && chainCode(inner) && (not || /^[.[]/.test(code.slice(e)))) { out += dropBrackets(inner, each); k = e - 1; continue; }
+        // (each: brackets round the whole of an input, an item or a part's value: f((a ? b : c), 1), { a: (b && c) })
+        if (each && e > 0 && /[(,[:]\s*$/.test(out) && !/\?[^:]*:\s*$/.test(out) && /^\s*[,)\]}]/.test(code.slice(e)) && inner.trim() && !topMask(inner).includes(',')) { out += dropBrackets(inner, each); k = e - 1; continue; }
       }
       out += c;
     }
@@ -2452,7 +2459,7 @@
           const inner = q.slice(i + 1, end).replace(/⟦(\d+)⟧/g, (mm, n) => strs[+n]);
           const js = /\s/.test(inner.trim()) ? jsWhole(inner, x, inf) : null;
           // (a call needs no brackets of its own: f(x) + 1, new Date().getTime(); nor does a chain, notes.filter(…).length)
-          if (js != null) { strs.push(/^(?:the\s+)?(?:result|answer) of\s|^an? new\s/i.test(inner.trim()) || chainCode(js) ? js : `(${js})`); out += ` ⟦${strs.length - 1}⟧` + (/^(?:\.[A-Za-z_$]|\[)/.test(q.slice(end + 1)) ? '' : ' '); i = end; continue; }
+          if (js != null) { strs.push(/^(?:the\s+)?(?:result|answer) of\s|^an? new\s/i.test(inner.trim()) || chainCode(js) || (!/^(?:\.|\[|\()/.test(q.slice(end + 1)) && chainCode(js.replace(/\?\.(?=[([])/g, '').replace(/\?\./g, '.'))) ? js : `(${js})`); out += ` ⟦${strs.length - 1}⟧` + (/^(?:\.[A-Za-z_$]|\[)/.test(q.slice(end + 1)) ? '' : ' '); i = end; continue; }
         }
       }
       out += q[i];
@@ -2702,7 +2709,7 @@
       }
       return '`' + body + '`';
     });
-    return dropBrackets(q);
+    return dropBrackets(q, x.ext && x.ext.parens);
   }
 
   /* "left", "space", "a" -> the key names the browser uses ("ArrowLeft", " ", "a"). */
@@ -2984,8 +2991,8 @@
         const jInd = lines[j].match(/^ */)[0].length;
         if (jInd <= baseInd) break;
         if (inner != null && jInd > inner) continue;
-        inner = /^\s*(?:when |every |after |define |do this for each |(?:constant|set) [A-Za-z_$][\w$]* (?:is|to) a tool\b)/i.test(lines[j]) ? jInd : null;
-        if (inner != null) continue;
+        inner = /^\s*(?:when |every |after |define |do this for each |(?:constant|set) [A-Za-z_$][\w$]* (?:is|to) a tool\b)/i.test(lines[j]) || (ext && ext.ownBlock && ext.ownBlock.test(lines[j])) ? jInd : null;
+        if (inner != null && !(ext && /\bwait for\b.* a tool\b/i.test(lines[j].split(/\ba tool\b/i)[0] + ' a tool'))) continue;   // ("wait for a new Promise with a tool using resolve" waits itself; its steps don't count)
         if (/\b(fetch|send .+ to)\b/i.test(lines[j])) return true;
         if (/^\s*(?:note|comment)\s*:/i.test(lines[j])) continue;
         if (/\bwait for\b|\breply from\b|\b(?:JSON|text) read from\b/i.test(lines[j].replace(/"(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'/g, '""'))) return true;
@@ -3558,7 +3565,7 @@
         } },
         { said: "if …", re: /^if\s+(.+)$/i, body: (m) => {
           // "if n is 1 then show 1": Mechanics takes one step per line
-          if (/\s+then\s+\S/i.test(outsideQuotes(m[1], t => t))) inf.errs.push('In Mechanics, the step goes on its own line, indented under the "if" (not after "then").');
+          if (/\s+then\s+\S/i.test(topMask(m[1]))) inf.errs.push('In Mechanics, the step goes on its own line, indented under the "if" (not after "then").');
           return open(`if (${E(m[1], inf, true)}) {`, '}', 'if');
           return NEXT;
         } },

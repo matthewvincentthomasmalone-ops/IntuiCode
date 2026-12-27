@@ -263,7 +263,8 @@
     const tight = (s) => (s != null && (whole.has(s) || phrase.has(s)) ? `(${s})` : s);           // as a part of a sum or a test
     const opx = (s) => (s == null ? null : simple(s) || grouped(s) ? s : `(${s})`);                  // before or after the newer phrases
     const opd = (s) => (s == null ? null : simple(s) ? s : whole.has(s) ? `(${s})` : grouped(s) && whole.has(s.slice(1, -1)) ? s : null);   // … and the older ones ("length of x")
-    const item = (s) => (s != null && /,|\sand\s/.test(topOf(s)) ? `(${s})` : s);   // one of several, split at commas and "and"
+    const item = (s) => (s != null && /,|\sand\s|\s(?:assumed to be|that fits)\s|\sif it is there$/.test(topOf(s)) ? `(${s})` : s);   // one of several, split at commas and "and"
+    const test = (s) => (s != null && /,\s+then\s/.test(topOf(s)) ? `(${s})` : s);                        // an if's test: "then" would read as its step
     const inList = (s) => (s != null && whole.has(s) ? `(${s})` : s);                                    // inside [ … ] or { … }
     // a little function given to .map, .filter and the like: x => …, (x) => …, of one value
     const little = (fnNode) => {
@@ -679,7 +680,7 @@
           return e != null && say(`set ${name} to ${e}`);
         }
         case 'if_statement': {
-          const c = ex(named(F(n, 'condition'))[0]);
+          const c = test(ex(named(F(n, 'condition'))[0]));
           if (c == null) return false;
           say(`if ${c}`);
           block(bodyOf(F(n, 'consequence')), depth + 1, n.startIndex);
@@ -687,7 +688,7 @@
           while (alt) {
             const inner = named(alt).filter(x => !isComment(x))[0];
             if (inner && inner.type === 'if_statement') {
-              const c2 = ex(named(F(inner, 'condition'))[0]);
+              const c2 = test(ex(named(F(inner, 'condition'))[0]));
               if (c2 == null) return false;
               say(`otherwise if ${c2}`);
               o.parents.set(inner.startIndex, n.startIndex);
@@ -822,7 +823,7 @@
     }
     // what a dialect's sentences (D.ext) can use: the output, these values and statements, and the helpers
     const C = { o, src, force, prefix: D.prefix, kind: D.kind, ids, fileFns, asyncFns, ex, val, one, exprStmt, block, inside, args, bodyOf, paramList, handler, little,
-      W, P, whole, phrase, topOf, simple, grouped, tight, opx, opd, item, inList, rest, long, lined, isChain, plainString, holder,
+      W, P, whole, phrase, topOf, simple, grouped, tight, opx, opd, item, inList, test, rest, long, lined, isChain, plainString, holder,
       breakIn: () => breakIn, walk: (nodes, depth, key, sayOne) => walkBlock(o, nodes, depth, key, force, D.prefix, src, sayOne),
       WEB: env.WEB, TS: env.TS, quote, jsxChildren, srcLines };
     walkBlock(o, named(tree), 0, null, force, D.prefix, src, one);
@@ -837,7 +838,7 @@
   const JS_RULES = {
     skip: (c) => c.type === ';' || c.type === '{' || c.type === '}',
     rewrite: (n) => {
-      if (n.type === 'parenthesized_expression' && n.namedChildCount === 1 && !n.namedChild(0).descendantsOfType('optional_chain').length) return { node: n.namedChild(0) };
+      if (n.type === 'parenthesized_expression' && n.namedChildCount === 1 && !(n.parent && /^(?:member_expression|subscript_expression|call_expression|non_null_expression)$/.test(n.parent.type) && n.namedChild(0).descendantsOfType('optional_chain').length)) return { node: n.namedChild(0) };   // ((a?.b).c isn't a?.b.c)
       // 'click' and "click" are the same text (as Python's check counts them); one with quotes or \ inside is compared as written
       if (n.type === 'string' && !/[\\'"]/.test(n.text.slice(1, -1))) return { t: 'string', k: n.startIndex, v: n.text.slice(1, -1) };
       if (n.type === 'expression_statement' && n.namedChild(0) && n.namedChild(0).type === 'update_expression') {
@@ -938,6 +939,8 @@
       }
       // the text in an attribute's quotes, as JSX reads it
       if (n.type === 'string' && n.parent && n.parent.type === 'jsx_attribute') return { t: 'string', k: n.startIndex, v: decode(n.text.slice(1, -1), true) };
+      // a union written with a | before its first type too is the same type
+      if (n.type === 'union_type' && kids(n)[0].type === '|' && named(n).length === 1) return { node: named(n)[0] };
       return JS_RULES.rewrite(n);
     },
     block: JS_RULES.block,

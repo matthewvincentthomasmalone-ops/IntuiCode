@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Fresh bread every morning">
+  <meta property="og:title" content="Crumb Bakery">
+  <title>Crumb Bakery</title>
+  <link rel="icon" href="favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a href="/" class="logo"><img src="images/logo.svg" alt="Crumb" width="120" height="40"></a>
+    <nav aria-label="Main">
+      <ul class="nav-list">
+        <li><a href="#menu" class="active" aria-current="page">Menu</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="https://instagram.com/crumb" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+      </ul>
+    </nav>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav">&#9776;</button>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="home">
+      <h1>Bread worth <em>waking up</em> for</h1>
+      <p>Baked at <strong>5am</strong>, sold out by <time datetime="11:00">eleven</time>.</p>
+      <a href="#order" class="btn btn-primary">Order now</a>
+    </section>
+
+    <!-- What we sell -->
+    <section id="menu" class="menu">
+      <h2>Menu</h2>
+      <div class="grid">
+        <article class="card" data-id="1">
+          <img src="images/sourdough.jpg" alt="A sourdough loaf" loading="lazy">
+          <h3>Sourdough</h3>
+          <p>Slow fermented for 24&nbsp;hours.</p>
+          <span class="price">&pound;4.50</span>
+        </article>
+        <article class="card" data-id="2">
+          <figure>
+            <img src="images/bun.jpg" alt="Cinnamon buns" loading="lazy">
+            <figcaption>Cinnamon buns</figcaption>
+          </figure>
+          <span class="price">&pound;2.80</span>
+        </article>
+      </div>
+    </section>
+
+    <section id="faq">
+      <details open>
+        <summary>Do you deliver?</summary>
+        <p>Yes, within 5&nbsp;miles.<br>Call us on <a href="tel:+441234567890">01234 567890</a>.</p>
+      </details>
+      <blockquote cite="https://example.com/review">
+        <p>&ldquo;Best loaf in town.&rdquo;</p>
+        <cite>The Gazette</cite>
+      </blockquote>
+    </section>
+  </main>
+
+  <footer>
+    <p><small>&copy; 2026 Crumb Bakery</small></p>
+    <address>12 High Street</address>
+  </footer>
+  <script src="app.js" defer></script>
+</body>
+</html>

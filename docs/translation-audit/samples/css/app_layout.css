@@ -1,0 +1,102 @@
+.app {
+  display: grid;
+  grid-template-areas:
+    "sidebar header"
+    "sidebar main";
+  grid-template-columns: 240px 1fr;
+  grid-template-rows: 60px 1fr;
+  height: 100vh;
+}
+
+.sidebar {
+  grid-area: sidebar;
+  overflow-y: auto;
+  border-right: 1px solid #e5e7eb;
+}
+
+.main {
+  grid-area: main;
+  padding: 2rem;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  flex-direction: row;
+  gap: 8px;
+}
+
+.toolbar .spacer {
+  flex: 1;
+}
+
+.modal {
+  position: fixed;
+  inset: 0;
+  display: none;
+  background: rgba(0, 0, 0, 0.5);
+}
+
+.modal.open {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-content {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(90%, 500px);
+  max-height: 80vh;
+}
+
+.spinner {
+  width: 32px;
+  height: 32px;
+  border: 3px solid #eee;
+  border-top-color: #333;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.avatar {
+  width: 48px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: url("avatar.png") center / cover no-repeat;
+  filter: grayscale(100%);
+}
+
+#logo {
+  float: left;
+  margin-right: 12px;
+}
+
+@media (min-width: 640px) and (max-width: 1024px) {
+  .app { grid-template-columns: 1fr; }
+}
+
+@media (prefers-color-scheme: dark) {
+  body { background: #111; color: #eee; }
+}
+
+@supports (display: grid) {
+  .fallback { display: none; }
+}
+
+@font-face {
+  font-family: "Brand";
+  src: url("brand.woff2") format("woff2");
+}

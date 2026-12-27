@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Sign up</title>
+  <link rel="stylesheet" href="form.css">
+</head>
+<body class="page page--form">
+  <form id="signup" action="/signup" method="post" enctype="multipart/form-data" novalidate>
+    <fieldset>
+      <legend>Your details</legend>
+      <div class="field">
+        <label for="name">Full name</label>
+        <input type="text" id="name" name="name" placeholder="Ada Lovelace" required minlength="2" maxlength="60" autocomplete="name">
+      </div>
+      <div class="field">
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" required aria-describedby="email-help">
+        <small id="email-help">We never share it.</small>
+      </div>
+      <div class="field">
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" pattern="(?=.*\d).{8,}" title="8 or more characters">
+      </div>
+      <label>Age <input type="number" name="age" min="18" max="120" step="1" value="18"></label>
+    </fieldset>
+    <fieldset>
+      <legend>Preferences</legend>
+      <label><input type="radio" name="plan" value="free" checked> Free</label>
+      <label><input type="radio" name="plan" value="pro"> Pro</label>
+      <label><input type="checkbox" name="news" value="yes"> Send me news</label>
+      <label for="country">Country</label>
+      <select id="country" name="country">
+        <option value="" disabled selected>Choose one</option>
+        <optgroup label="Europe">
+          <option value="gb">United Kingdom</option>
+          <option value="fr">France</option>
+        </optgroup>
+      </select>
+      <label for="bio">About you</label>
+      <textarea id="bio" name="bio" rows="4" cols="40" placeholder="A few words"></textarea>
+      <input type="file" name="photo" accept="image/png, image/jpeg">
+      <input list="browsers" name="browser">
+      <datalist id="browsers">
+        <option value="Firefox">
+        <option value="Chrome">
+      </datalist>
+      <input type="range" id="volume" min="0" max="100" value="50">
+      <output for="volume">50</output>
+      <input type="hidden" name="token" value="abc123">
+    </fieldset>
+    <button type="submit" class="btn" disabled>Create account</button>
+    <button type="reset">Clear</button>
+  </form>
+  <dialog id="done">
+    <p>All set!</p>
+    <button onclick="this.closest('dialog').close()">Close</button>
+  </dialog>
+</body>
+</html>
