@@ -10,6 +10,8 @@
 
 const NOTE = 'define shape Note\n    id is text\n    done is true or false';
 
+const TASK = 'define shape Task\n    id is text\n    name is text\n    done is true or false';
+
 export const TS_TYPES = [
   { lines: 'set total (a number) to 0', accepts: ['total = 5;', 'total = total + 0.5;'], refuses: ['total = "5";', 'total = null;'] },
   { lines: 'constant label (text) is "Total"', accepts: ['const s: string = label;'], refuses: ['const n: number = label;', 'label = "x";'] },
@@ -34,6 +36,41 @@ export const TS_TYPES = [
   { lines: 'set el to the result of document.getElementById with "x"\nset box to (el for sure)', accepts: ['box.textContent = "a";'], refuses: ['el.textContent = "a";'] },
   { lines: 'constant handle is a tool using e (a React.FormEvent)\n    run e.preventDefault', given: 'import type * as React from "react";', accepts: ['handle({} as React.FormEvent);'], refuses: ['handle("a");'] },
   { lines: 'constant double is a tool using n (a number) giving back n times 2', accepts: ['const m: number = double(2);'], refuses: ['double("2");'] },
+  // types put together
+  { lines: 'set a (text or nothing) to nothing', accepts: ['a = "x";', 'a = null;'], refuses: ['a = 1;', 'a = undefined;'] },
+  { lines: `${TASK}\nset x (a Task without "id") to { name: "a", done: no }`, accepts: ['x.name.trim();'], refuses: ['x.id;', 'x = { name: "a" };'] },
+  { lines: `${TASK}\nset x (a Task with only "id" and "name") to { id: "1", name: "a" }`, accepts: ['x.id.trim();'], refuses: ['x.done;', 'x = { id: "1" };'] },
+  { lines: `${TASK}\nset x (a Task with every part optional) to {}`, accepts: ['x = { name: "a" };'], refuses: ['x = { name: 1 };', 'x = { other: 1 };'] },
+  { lines: `${NOTE}\nset k (a part name of a Note) to "id"`, accepts: ['k = "done";'], refuses: ['k = "other";'] },
+  { lines: 'constant config is { port: 1 }\nset c (the type of config) to config', accepts: ['c = { port: 2 };'], refuses: ['c = { port: "2" };'] },
+  { lines: 'define shape Note\n    title is text\nset t (the type of "title" in a Note) to "a"', accepts: ['t = "b";'], refuses: ['t = 1;'] },
+  { lines: 'set pair (a fixed list of text then a number) to ["a", 1]', accepts: ['const n: number = pair[1];'], refuses: ['pair = ["a"];', 'pair = [1, "a"];'] },
+  { lines: 'define shape A\n    a is text\ndefine shape B\n    b is text\nset both (an A and also a B) to { a: "1", b: "2" }', accepts: ['both.a + both.b;'], refuses: ['both = { a: "1" };'] },
+  { lines: 'set p (a shape with name (text) and age (a number, if any)) to { name: "a" }', accepts: ['p = { name: "b", age: 3 };'], refuses: ['p = { age: 3 };', 'p.age.toFixed();'] },
+  { lines: 'define shape User\n    name is text\ndefine isUser using value (something unknown) giving back whether value is a User\n    give back the kind of value is "object"', given: 'declare const u: unknown;', accepts: ['if (isUser(u)) u.name.trim();'], refuses: ['u.name;', 'const s: string = isUser(u);'] },
+  { lines: 'set size to length of name if it is there', given: 'declare const name: string | undefined;', accepts: ['const n: number | undefined = size;'], refuses: ['const n: number = size;'] },
+  { lines: 'define year using value (a Date or text) giving back a number\n    if value is a kind of Date, give back the result of value.getFullYear\n    give back length of value', accepts: ['year(new Date());'], refuses: ['year(1);'] },
+  { lines: 'set was to the kind of value', given: 'declare const value: unknown;', accepts: ['if (typeof value === "string" && was === "string") value.trim();'], refuses: ['was === "text";'] },
+  { lines: 'define idOf using value (an object) giving back something unknown\n    if "id" is a part of value, give back value.id\n    give back nothing', accepts: ['idOf({ id: 1 });'], refuses: ['idOf(1);'] },
+  { lines: 'constant options is { a: 1 }\nset all to { everything in options, b: 2 }', accepts: ['all.a + all.b;'], refuses: ['all.c;'] },
+  { lines: 'constant sizes is [1, 2], never changing', accepts: ['const one: 1 = sizes[0];'], refuses: ['sizes.push(3);', 'const x: 3 = sizes[0];'] },
+  { lines: 'define shape Config\n    port is a number\nconstant config is { port: 1 }\nset c to (config that fits a Config)', accepts: ['c.port.toFixed();'] },
+  { lines: 'set found (a Note or nothing) with no value yet', given: 'type Note = { id: string };', accepts: ['found = null;', 'found = { id: "1" };'], refuses: ['found = 1;', 'found.id;'] },
+  // tools that work for any type
+  { lines: 'define first for any type T using items (a list of T) giving back a T\n    give back first item of items', accepts: ['const n: number = first([1]);', 'const s: string = first(["a"]);'], refuses: ['const n: number = first(["a"]);'] },
+  { lines: 'define shape User\n    name is text\nset user to the result of load (for a User) with "/me"', given: 'declare function load<T>(path: string): T;', accepts: ['user.name.trim();'], refuses: ['user.other;'] },
+  { lines: 'define shared choices Priority\n    Low\n    Medium is 5', accepts: ['const p: Priority = Priority.Low;', 'const m: Priority.Medium = 5;'], refuses: ['Priority.High;', 'const p: Priority = "Low";'] },
+  { lines: 'define type Action as one of these:\n    a shape with type ("add") and item (text)\n    a shape with type ("clear")', accepts: ['const a: Action = { type: "add", item: "x" };', 'const c: Action = { type: "clear" };'], refuses: ['const a: Action = { type: "add" };', 'const b: Action = { type: "other" };'] },
+  // classes
+  { lines: 'define shape Saves\n    save is a method giving back nothing\ndefine class Base\n    when a new Base is made with name (text)\n        show name\ndefine class Store for any type T based on Base following Saves\n    keep private items (a list of T), starting at an empty list\n    keep read-only limit (a number), starting at 3\n    keep total (a number) for the whole class, starting at 0\n    when a new Store is made with name (text), db (text, kept private read-only)\n        set up the base class with name\n    when size is read giving back a number\n        give back length of this.items\n    define save giving back nothing\n        show this.db\n    define private clear giving back nothing\n        set this.items to an empty list',
+    accepts: ['const s = new Store<number>("a", "b"); const n: number = s.size; s.save(); Store.total + s.limit;', 'const v: Saves = new Store<string>("a", "b");'],
+    refuses: ['new Store<number>("a", "b").items;', 'new Store<number>("a", "b").db;', 'new Store<number>("a", "b").clear();', 'new Store<number>("a", "b").limit = 4;', 'new Store<number>("a", "b").size = 4;', 'new Store("a");'] },
+  { lines: `${NOTE}\ndefine class Store\n    keep private items (a list of Note), starting at an empty list\n    define private save using note (a Note) giving back a Promise of nothing\n        wait for note`, accepts: ['new Store();'], refuses: ['new Store().items;', 'new Store().save({ id: "a", done: true });'] },
+  { lines: 'define shape Db\n    url is text\ndefine class Store\n    when a new Store is made with db (a Db, kept private read-only)\n        show this.db', accepts: ['new Store({ url: "a" });'], refuses: ['new Store();', 'new Store({ url: "a" }).db;'] },
+  // calls
+  { lines: 'run app.get with "/notes", a tool using req (a Request), res (a Response)\n    run console.log with req.url, res.status', given: 'declare const app: { get(p: string, f: (a: Request, b: Response) => void): void };' },
+  { lines: 'set done to the result of res.status with 404, then json with note', given: 'declare const res: { status(n: number): { json(v: unknown): string } }; declare const note: unknown;', accepts: ['const s: string = done;'], refuses: ['const n: number = done;'] },
+  { lines: 'set names (a list of text) to an empty list\nfor each [key, value] in the result of Object.entries with counts\n    add key to names\n    run value.toFixed', given: 'declare const counts: Record<string, number>;' },
 ];
 
 /* ---- The parts a file shares, and bring in ---- */
@@ -55,6 +92,10 @@ const R = 'bring in everything from "react" as React\nbring in useState, useEffe
 const app = (body) => `${R}\ndefine main component App\n${body.split('\n').map(l => '    ' + l).join('\n')}`;
 
 export const TS_REACT = [
+  { tsx: true, lines: `bring in useReducer from "react"\ndefine cartReducer using state (a list of text), action (text)\n    give back [everything in state, action]\n` + app('keep cart, starting at an empty list, changed by cartReducer with dispatch\nshow:\n    a block\n        a paragraph saying {cart joined by "-"}, with id "n"\n        a button saying "Add", with id "add", when clicked: run dispatch with "x"'),
+    then: 'await page.click("add"); await page.click("add");', holds: 'page.text("n") === "x-x"' },
+  { tsx: true, lines: 'bring in useCallback from "react"\n' + app('keep notes (a number), starting at 1\nconstant save is a tool, made again whenever notes changes\n    change notes to notes times 3\nshow:\n    a block\n        a paragraph saying {notes}, with id "n"\n        a button saying "Save", with id "save", running save when clicked'),
+    then: 'await page.click("save"); await page.click("save");', holds: 'page.text("n") === "9"' },
   { tsx: true, lines: app('show:\n    a heading saying "Hi"'), holds: 'document.querySelector("#root h2").textContent === "Hi"' },
   { tsx: true, lines: app('keep count, starting at 0\nshow:\n    a block\n        a paragraph saying "Count {count}", with id "n"\n        a button saying "Add", with id "add", when clicked: change count to count plus 1'),
     then: 'await page.click("add"); await page.click("add");', holds: 'page.text("n") === "Count 2"' },

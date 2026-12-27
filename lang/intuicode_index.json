@@ -3041,6 +3041,141 @@
           "tip": "Tells TypeScript the value is there (not null or undefined)."
         },
         {
+          "topic": "Types",
+          "say": "(‹config› that fits ‹a Config›)",
+          "becomes": "config satisfies Config",
+          "folders": [
+            "typescript"
+          ],
+          "tip": "TypeScript checks the value has the right shape, and keeps its own exact type."
+        },
+        {
+          "topic": "Types",
+          "say": "define ‹first› for any type ‹T› using ‹items› (‹a list of T›) giving back ‹a T›",
+          "becomes": "function first<T>(items: T[]): T {",
+          "folders": [
+            "typescript"
+          ],
+          "tip": "Works for any type, which the caller decides. \"for any types ‹T› and ‹K› (a kind of text)\" for several, or one that has to be a kind of something."
+        },
+        {
+          "topic": "Types",
+          "say": "define shared choices ‹Priority›",
+          "becomes": "export enum Priority {",
+          "folders": [
+            "typescript"
+          ],
+          "tip": "Its choices go under it, one per line: ‹Low›, or ‹Medium› is ‹5›. Used as Priority.Low."
+        },
+        {
+          "topic": "Types",
+          "say": "define type ‹Action› as one of these:",
+          "becomes": "type Action = | … | …;",
+          "folders": [
+            "typescript"
+          ],
+          "tip": "What it can be goes under it, one per line: a shape with type (\"add\") and product (a Product)."
+        },
+        {
+          "topic": "Types",
+          "say": "set ‹found› (‹a Note or nothing›) with no value yet",
+          "becomes": "let found: Note | null;",
+          "folders": [
+            "typescript"
+          ],
+          "tip": "Makes the name now; it gets its value later."
+        },
+        {
+          "topic": "Classes",
+          "say": "define class ‹Store› for any type ‹T› based on ‹Base› following ‹Saves›",
+          "becomes": "class Store<T> extends Base implements Saves {",
+          "folders": [
+            "typescript"
+          ],
+          "tip": "\"for any type\", \"based on\" and \"following\" are only there when you need them."
+        },
+        {
+          "topic": "Classes",
+          "say": "keep private ‹items› (‹a list of Note›), starting at ‹an empty list›",
+          "becomes": "private items: Note[] = [];",
+          "folders": [
+            "typescript"
+          ],
+          "tip": "Right under a class. Also: keep read-only …, keep protected …, and \"for the whole class\" before the comma (static)."
+        },
+        {
+          "topic": "Classes",
+          "say": "when a new ‹Store› is made with ‹db› (‹a Db›, kept private read-only)",
+          "becomes": "constructor(private readonly db: Db) {",
+          "folders": [
+            "typescript"
+          ],
+          "tip": "\"kept private\" keeps what it is given in the new object, as this.db."
+        },
+        {
+          "topic": "Classes",
+          "say": "define private ‹save› using ‹note› (‹a Note›) giving back ‹a Promise of nothing›",
+          "becomes": "private async save(note: Note): Promise<void> {",
+          "folders": [
+            "typescript"
+          ],
+          "tip": "Right under a class: a tool only the class itself can use. \"protected\" lets the classes based on it use it too."
+        },
+        {
+          "topic": "Classes",
+          "say": "when ‹size› is read giving back ‹a number›",
+          "becomes": "get size(): number {",
+          "folders": [
+            "typescript"
+          ],
+          "tip": "Right under a class: worked out each time it is read. \"when ‹limit› is set to ‹value› (‹a number›)\" runs when it is given a value."
+        },
+        {
+          "topic": "Classes",
+          "say": "set up the base class with ‹name›",
+          "becomes": "super(name);",
+          "folders": [
+            "typescript"
+          ],
+          "tip": "First in \"when a new … is made\", for a class based on another."
+        },
+        {
+          "topic": "Calls",
+          "say": "run ‹app.get› with ‹\"/notes\"›, a tool using ‹req› (‹a Request›), ‹res› (‹a Response›)",
+          "becomes": "app.get(\"/notes\", (req: Request, res: Response) => {",
+          "folders": [
+            "typescript"
+          ],
+          "tip": "The last thing it is given is a tool, with its steps under this line. \"a tool that finishes later\" for one that waits (async)."
+        },
+        {
+          "topic": "Calls",
+          "say": "the result of ‹res.status› with ‹404›, then ‹json› with ‹note›",
+          "becomes": "res.status(404).json(note)",
+          "folders": [
+            "typescript"
+          ],
+          "tip": "One call on what the one before gave back. For a promise: then when it works with …, then when it fails with …, then either way with …."
+        },
+        {
+          "topic": "Calls",
+          "say": "the result of ‹load› (for ‹a User›) with ‹\"/me\"›",
+          "becomes": "load<User>(\"/me\")",
+          "folders": [
+            "typescript"
+          ],
+          "tip": "Says the type a tool made for any type works with this time."
+        },
+        {
+          "topic": "Calls",
+          "say": "for each [‹key›, ‹value›] in ‹the result of Object.entries with counts›",
+          "becomes": "for (const [key, value] of Object.entries(counts)) {",
+          "folders": [
+            "typescript"
+          ],
+          "tip": "Takes each item apart into names."
+        },
+        {
           "topic": "Files",
           "say": "bring in ‹App› (the main part) from \"‹./App›\"",
           "becomes": "import App from \"./App\";",
@@ -3129,6 +3264,24 @@
             "typescript"
           ],
           "tip": "\"take ‹data› as ‹notes› (or an empty list) and ‹isLoading› from …\" renames a part and gives its value when it is missing."
+        },
+        {
+          "topic": "State",
+          "say": "keep ‹cart›, starting at ‹an empty list›, changed by ‹cartReducer› with ‹dispatch›",
+          "becomes": "const [cart, dispatch] = useReducer(cartReducer, []);",
+          "folders": [
+            "typescript"
+          ],
+          "tip": "The tool cartReducer is given the state and an action, and gives back the new state. Run dispatch with an action to change it."
+        },
+        {
+          "topic": "State",
+          "say": "constant ‹save› is a tool, made again whenever ‹notes› changes",
+          "becomes": "const save = useCallback(() => { … }, [notes]);",
+          "folders": [
+            "typescript"
+          ],
+          "tip": "\", made once\" for one that never changes. Its steps go under it."
         },
         {
           "topic": "Effects",
@@ -3384,6 +3537,74 @@
         {
           "say": "(el for sure)",
           "becomes": "el!"
+        },
+        {
+          "say": "text or nothing",
+          "becomes": "string | null"
+        },
+        {
+          "say": "a Task without \"id\"",
+          "becomes": "Omit<Task, \"id\">"
+        },
+        {
+          "say": "a Task with only \"id\" and \"name\"",
+          "becomes": "Pick<Task, \"id\" | \"name\">"
+        },
+        {
+          "say": "a Task with every part optional",
+          "becomes": "Partial<Task>"
+        },
+        {
+          "say": "a part name of a Note",
+          "becomes": "keyof Note"
+        },
+        {
+          "say": "the type of config",
+          "becomes": "typeof config"
+        },
+        {
+          "say": "the type of \"title\" in a Note",
+          "becomes": "Note[\"title\"]"
+        },
+        {
+          "say": "a fixed list of text then a number",
+          "becomes": "[string, number]"
+        },
+        {
+          "say": "an A and also a B",
+          "becomes": "A & B"
+        },
+        {
+          "say": "a shape with name (text) and age (a number, if any)",
+          "becomes": "{ name: string; age?: number }"
+        },
+        {
+          "say": "whether value is a User",
+          "becomes": "value is User"
+        },
+        {
+          "say": "length of name if it is there",
+          "becomes": "name?.length"
+        },
+        {
+          "say": "value is a kind of Date",
+          "becomes": "value instanceof Date"
+        },
+        {
+          "say": "the kind of value",
+          "becomes": "typeof value"
+        },
+        {
+          "say": "\"id\" is a part of value",
+          "becomes": "\"id\" in value"
+        },
+        {
+          "say": "everything in options",
+          "becomes": "...options"
+        },
+        {
+          "say": "[1, 2], never changing",
+          "becomes": "[1, 2] as const"
         },
         {
           "say": "shared",

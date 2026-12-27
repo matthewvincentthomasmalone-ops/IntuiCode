@@ -22,6 +22,7 @@ const rel = (f) => path.relative(ROOT, f).replace(/\\/g, '/');
 const read = (f) => readFileSync(f, 'utf8').replace(/\r\n/g, '\n');
 const SETS = {
   audit: walk(path.join(HERE, 'samples')),
+  fresh: walk(path.join(HERE, 'fresh')),   // written after the React and TypeScript fix, and measured before anything was changed for them
   repo: ['samples', 'tests/corpus', 'tests/heldout', 'tests/corpus_web', 'tests/heldout_web', 'tests/corpus_react', 'tests/heldout_react', 'tests/corpus_langs'].flatMap(d => walk(path.join(ROOT, d))),
 };
 
@@ -139,7 +140,7 @@ for (const [set, files] of Object.entries(SETS)) {
   }
 }
 for (const [set, by] of Object.entries(results)) {
-  console.log(`\n${set === 'audit' ? 'AUDIT SAMPLES (written for this audit)' : 'REPO CORPORA (samples/, tests/corpus*, tests/heldout*)'}`);
+  console.log(`\n${set === 'audit' ? 'AUDIT SAMPLES (written for this audit)' : set === 'fresh' ? 'FRESH FILES (written after the React and TypeScript fix)' : 'REPO CORPORA (samples/, tests/corpus*, tests/heldout*)'}`);
   console.log('language  files lines  plain  half   raw   not-raw  code-name  exact    second check');
   for (const l of langs) {
     const t = by[l]; if (!t) continue;

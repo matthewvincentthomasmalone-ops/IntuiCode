@@ -1076,7 +1076,7 @@
           : [[a + 'whole number', '3, -7'], [a + 'decimal', '2.5'], ['text', '"hello"'], ['yes/no', 'true or false']]));
     }
     // a name, where the words say a value ("for each ‹key›, ‹value› in …", "self.‹value›")
-    if (/\bself\.$/i.test(before) || (/^\s*for each\b/i.test(before) && /^\s*(?:,|in\b)/i.test(after))) return nameBlank('called ', inner, low, lang, names);
+    if (/\bself\.$/i.test(before) || (/^\s*for each\b/i.test(before) && /^\s*(?:,|\]?\s*in\b)/i.test(after))) return nameBlank('called ', inner, low, lang, names);
     if (/^(?:colou?r)$/.test(low)) return valueIn(line, at, slot, 'navy', lang) || said('A colour', 'A colour by its name, like navy, or a code like #1a2b3c.', pairs(NAME_PALETTE).map(o => ({ ...o, swatch: toHex(o.text) })), true);
     if (/^(?:number|amount|a number|whole number|a whole number|decimal|a decimal)$/.test(low)) {
       const n = asNumber();

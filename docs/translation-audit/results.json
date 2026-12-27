@@ -178,21 +178,25 @@
    },
    "ts": {
     "files": 3,
-    "lines": 120,
-    "plain": 39,
-    "half": 4,
-    "raw": 77,
-    "codeName": 5,
+    "lines": 121,
+    "plain": 105,
+    "half": 13,
+    "raw": 3,
+    "codeName": 27,
     "oldWords": 0,
     "exact": 3,
     "notExact": [],
     "refused": [],
     "secondRun": 3,
-    "secondSame": 3,
-    "secondDiffers": [],
+    "secondSame": 2,
+    "secondDiffers": [
+     "docs/translation-audit/samples/ts/models.ts"
+    ],
     "why": {
-     "code word": 1,
-     "call f(x)": 3
+     "object or dictionary { }": 11,
+     "name=value": 1,
+     "operator": 2,
+     "list or index [ ]": 1
     },
     "css": {
      "plain": 0,
@@ -202,11 +206,11 @@
    },
    "tsx": {
     "files": 3,
-    "lines": 167,
-    "plain": 72,
-    "half": 14,
-    "raw": 81,
-    "codeName": 1,
+    "lines": 166,
+    "plain": 150,
+    "half": 16,
+    "raw": 0,
+    "codeName": 7,
     "oldWords": 0,
     "exact": 3,
     "notExact": [],
@@ -215,16 +219,65 @@
     "secondSame": 3,
     "secondDiffers": [],
     "why": {
-     "call f(x)": 3,
-     "arrow function": 3,
-     "JSX or template type < >": 4,
-     "name=value": 3,
-     "condition ? a : b": 1,
+     "object or dictionary { }": 13,
      "attribute by its code name": 1,
+     "list or index [ ]": 2
+    },
+    "css": {
+     "plain": 0,
+     "half": 0,
+     "raw": 0
+    }
+   }
+  },
+  "fresh": {
+   "ts": {
+    "files": 2,
+    "lines": 81,
+    "plain": 68,
+    "half": 13,
+    "raw": 0,
+    "codeName": 11,
+    "oldWords": 0,
+    "exact": 2,
+    "notExact": [],
+    "refused": [],
+    "secondRun": 2,
+    "secondSame": 2,
+    "secondDiffers": [],
+    "why": {
+     "object or dictionary { }": 6,
+     "name=value": 3,
      "list or index [ ]": 3,
-     "object or dictionary { }": 3,
-     "spread …": 1,
-     "operator": 1
+     "operator": 1,
+     "condition ? a : b": 1
+    },
+    "css": {
+     "plain": 0,
+     "half": 0,
+     "raw": 0
+    }
+   },
+   "tsx": {
+    "files": 2,
+    "lines": 109,
+    "plain": 96,
+    "half": 8,
+    "raw": 5,
+    "codeName": 5,
+    "oldWords": 0,
+    "exact": 2,
+    "notExact": [],
+    "refused": [],
+    "secondRun": 2,
+    "secondSame": 1,
+    "secondDiffers": [
+     "docs/translation-audit/fresh/tsx/Chat.tsx"
+    ],
+    "why": {
+     "list or index [ ]": 3,
+     "object or dictionary { }": 5,
+     "name=value": 1
     },
     "css": {
      "plain": 0,
@@ -394,11 +447,11 @@
    },
    "tsx": {
     "files": 16,
-    "lines": 407,
-    "plain": 361,
-    "half": 24,
-    "raw": 22,
-    "codeName": 11,
+    "lines": 403,
+    "plain": 386,
+    "half": 17,
+    "raw": 0,
+    "codeName": 16,
     "oldWords": 0,
     "exact": 16,
     "notExact": [],
@@ -408,13 +461,10 @@
     "secondDiffers": [],
     "why": {
      "name=value": 4,
-     "object or dictionary { }": 9,
-     "attribute by its code name": 6,
-     "call f(x)": 4,
-     "arrow function": 5,
-     "operator": 4,
-     "list or index [ ]": 3,
-     "spread …": 2
+     "object or dictionary { }": 10,
+     "attribute by its code name": 1,
+     "list or index [ ]": 4,
+     "operator": 1
     },
     "css": {
      "plain": 0,
@@ -424,10 +474,10 @@
    },
    "ts": {
     "files": 7,
-    "lines": 129,
-    "plain": 92,
-    "half": 13,
-    "raw": 24,
+    "lines": 131,
+    "plain": 108,
+    "half": 16,
+    "raw": 7,
     "codeName": 11,
     "oldWords": 0,
     "exact": 7,
@@ -438,10 +488,7 @@
     "secondDiffers": [],
     "why": {
      "list or index [ ]": 5,
-     "call f(x)": 5,
-     "arrow function": 3,
-     "object or dictionary { }": 6,
-     "spread …": 1
+     "object or dictionary { }": 11
     },
     "css": {
      "plain": 0,
@@ -687,19 +734,19 @@
    "file": "docs/translation-audit/samples/ts/api.ts",
    "lang": "ts",
    "lines": 34,
-   "plain": 44,
-   "half": 3,
-   "raw": 53,
+   "plain": 91,
+   "half": 9,
+   "raw": 0,
    "exact": true
   },
   {
    "set": "audit",
    "file": "docs/translation-audit/samples/ts/models.ts",
    "lang": "ts",
-   "lines": 50,
-   "plain": 30,
-   "half": 0,
-   "raw": 70,
+   "lines": 51,
+   "plain": 90,
+   "half": 10,
+   "raw": 0,
    "exact": true
   },
   {
@@ -707,39 +754,79 @@
    "file": "docs/translation-audit/samples/ts/server.ts",
    "lang": "ts",
    "lines": 36,
-   "plain": 25,
-   "half": 8,
-   "raw": 67,
+   "plain": 78,
+   "half": 14,
+   "raw": 8,
    "exact": true
   },
   {
    "set": "audit",
    "file": "docs/translation-audit/samples/tsx/Auth.tsx",
    "lang": "tsx",
-   "lines": 50,
-   "plain": 52,
-   "half": 16,
-   "raw": 32,
+   "lines": 53,
+   "plain": 91,
+   "half": 9,
+   "raw": 0,
    "exact": true
   },
   {
    "set": "audit",
    "file": "docs/translation-audit/samples/tsx/ContactForm.tsx",
    "lang": "tsx",
-   "lines": 50,
-   "plain": 8,
-   "half": 2,
-   "raw": 90,
+   "lines": 48,
+   "plain": 90,
+   "half": 10,
+   "raw": 0,
    "exact": true
   },
   {
    "set": "audit",
    "file": "docs/translation-audit/samples/tsx/Shop.tsx",
    "lang": "tsx",
-   "lines": 67,
-   "plain": 63,
+   "lines": 65,
+   "plain": 91,
+   "half": 9,
+   "raw": 0,
+   "exact": true
+  },
+  {
+   "set": "fresh",
+   "file": "docs/translation-audit/fresh/ts/cart.ts",
+   "lang": "ts",
+   "lines": 39,
+   "plain": 90,
+   "half": 10,
+   "raw": 0,
+   "exact": true
+  },
+  {
+   "set": "fresh",
+   "file": "docs/translation-audit/fresh/ts/queue.ts",
+   "lang": "ts",
+   "lines": 42,
+   "plain": 79,
+   "half": 21,
+   "raw": 0,
+   "exact": true
+  },
+  {
+   "set": "fresh",
+   "file": "docs/translation-audit/fresh/tsx/Chat.tsx",
+   "lang": "tsx",
+   "lines": 59,
+   "plain": 85,
    "half": 7,
-   "raw": 30,
+   "raw": 8,
+   "exact": true
+  },
+  {
+   "set": "fresh",
+   "file": "docs/translation-audit/fresh/tsx/DataTable.tsx",
+   "lang": "tsx",
+   "lines": 50,
+   "plain": 92,
+   "half": 8,
+   "raw": 0,
    "exact": true
   },
   {
@@ -1197,8 +1284,8 @@
    "file": "tests/corpus_react/src/components/NoteForm.tsx",
    "lang": "tsx",
    "lines": 33,
-   "plain": 85,
-   "half": 15,
+   "plain": 91,
+   "half": 9,
    "raw": 0,
    "exact": true
   },
@@ -1217,8 +1304,8 @@
    "file": "tests/corpus_react/src/hooks/use-notes.ts",
    "lang": "ts",
    "lines": 17,
-   "plain": 65,
-   "half": 35,
+   "plain": 71,
+   "half": 29,
    "raw": 0,
    "exact": true
   },
@@ -1227,9 +1314,9 @@
    "file": "tests/corpus_react/src/integrations/supabase/client.ts",
    "lang": "ts",
    "lines": 3,
-   "plain": 67,
+   "plain": 100,
    "half": 0,
-   "raw": 33,
+   "raw": 0,
    "exact": true
   },
   {
@@ -1267,9 +1354,9 @@
    "file": "tests/corpus_react/src/pages/About.tsx",
    "lang": "tsx",
    "lines": 22,
-   "plain": 86,
-   "half": 9,
-   "raw": 5,
+   "plain": 95,
+   "half": 5,
+   "raw": 0,
    "exact": true
   },
   {
@@ -1277,8 +1364,8 @@
    "file": "tests/corpus_react/src/pages/Index.tsx",
    "lang": "tsx",
    "lines": 32,
-   "plain": 91,
-   "half": 9,
+   "plain": 97,
+   "half": 3,
    "raw": 0,
    "exact": true
   },
@@ -1316,10 +1403,10 @@
    "set": "repo",
    "file": "tests/heldout_react/src/components/SearchList.tsx",
    "lang": "tsx",
-   "lines": 32,
-   "plain": 84,
-   "half": 3,
-   "raw": 13,
+   "lines": 31,
+   "plain": 94,
+   "half": 6,
+   "raw": 0,
    "exact": true
   },
   {
@@ -1327,8 +1414,8 @@
    "file": "tests/heldout_react/src/components/SettingsForm.tsx",
    "lang": "tsx",
    "lines": 33,
-   "plain": 88,
-   "half": 12,
+   "plain": 91,
+   "half": 9,
    "raw": 0,
    "exact": true
   },
@@ -1336,10 +1423,10 @@
    "set": "repo",
    "file": "tests/heldout_react/src/contexts/ThemeContext.tsx",
    "lang": "tsx",
-   "lines": 18,
-   "plain": 50,
-   "half": 0,
-   "raw": 50,
+   "lines": 17,
+   "plain": 94,
+   "half": 6,
+   "raw": 0,
    "exact": true
   },
   {
@@ -1347,8 +1434,8 @@
    "file": "tests/heldout_react/src/hooks/use-projects.ts",
    "lang": "ts",
    "lines": 23,
-   "plain": 57,
-   "half": 13,
+   "plain": 61,
+   "half": 9,
    "raw": 30,
    "exact": true
   },
@@ -1357,8 +1444,8 @@
    "file": "tests/heldout_react/src/pages/Dashboard.tsx",
    "lang": "tsx",
    "lines": 63,
-   "plain": 98,
-   "half": 2,
+   "plain": 100,
+   "half": 0,
    "raw": 0,
    "exact": true
   },
@@ -1367,8 +1454,8 @@
    "file": "tests/heldout_react/src/pages/Login.tsx",
    "lang": "tsx",
    "lines": 34,
-   "plain": 88,
-   "half": 12,
+   "plain": 94,
+   "half": 6,
    "raw": 0,
    "exact": true
   },
@@ -1386,10 +1473,10 @@
    "set": "repo",
    "file": "tests/corpus_langs/api_client.ts",
    "lang": "ts",
-   "lines": 36,
-   "plain": 53,
-   "half": 3,
-   "raw": 44,
+   "lines": 38,
+   "plain": 84,
+   "half": 16,
+   "raw": 0,
    "exact": true
   },
   {
@@ -1446,10 +1533,10 @@
    "set": "repo",
    "file": "tests/corpus_langs/TodoList.tsx",
    "lang": "tsx",
-   "lines": 35,
-   "plain": 69,
+   "lines": 33,
+   "plain": 91,
    "half": 9,
-   "raw": 23,
+   "raw": 0,
    "exact": true
   }
  ]

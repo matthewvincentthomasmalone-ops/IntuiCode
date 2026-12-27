@@ -115,10 +115,13 @@ builder is a horizon to aim for, and for the hardest parts, a hallway.
   read, `<X></X>` and `<X />`). Everything else counts: types, generics, `as`, `!`, `?`, `readonly`,
   `import type`, `export`, the order of props, `{" "}` against a space. The must-differ pairs in
   `tests/convert.test.mjs` cover each.
-- Still exact code (said as code inside a sentence, or kept as `ts:`/`tsx:` lines): generic functions, enums,
-  method and index signatures, a props type written inline (`{ children }: { children: ReactNode }`),
-  `createContext<T>(…)`, `useCallback`, a `useMemo` or `useState` with a function, a handler with several steps
-  written in place, an element as a prop's value (other than a Route's), `a?.b()` calls.
+- Added 2026-12-27, after the translation audit (`docs/translation-audit.md`): props typed where they are taken,
+  classes with typed, private and read-only parts, tools and shapes for any type, enums, one-of-these types,
+  utility types, tools with steps given to a call (routes, listeners, `reduce`), promise chains, `useReducer`,
+  `useCallback`, `?.`, spreads, `instanceof`, `satisfies`, `as const`. `tests/typescript-walk.test.mjs` tries
+  every kind of type and value in every place one goes.
+- Still exact code: `declare`, abstract classes, decorators, overloads, `asserts`, conditional and mapped types, a type
+  for what `new` makes, taking a value apart inside another, and a record whose parts are tools with several steps.
 - Corpus (`tests/corpus_react/`, a Lovable-style notes app) and a held-out set (`tests/heldout_react/`, written after
   the rules): see the table below. `tests/react-packs.test.mjs` takes the corpus through Unity as a project: every
   file translated, put back byte for byte, and an edit written in its file's context and checked exact.
@@ -196,8 +199,8 @@ builder is a horizon to aim for, and for the hardest parts, a hallway.
 - In a real browser (Chrome or Edge, through its DevTools protocol, nothing installed): the 161 JavaScript
   examples again, with Chrome's own input, network and dialogs, and 81 Structure and Styling examples checked
   by what Chrome makes of them. Every Structure and Styling entry in the Index has one.
-- TypeScript's own words: 61 examples. Types are checked by TypeScript's own checker, and components are run by
-  React in Chrome. 37 of 38 Index sentences and 25 of 26 words have one; the 2 without need react-router or
+- TypeScript's own words: 92 examples. Types are checked by TypeScript's own checker, and components are run by
+  React in Chrome. 54 of 55 Index sentences and 42 of 43 words have one; the 2 without need react-router or
   shadcn/ui. 7 of 7 wrong type words are caught. The owner approved five development packages for this
   (2026-11-17): `typescript`, `react`, `react-dom`, `@types/react`, `@types/react-dom`. They're for the tests
   only and aren't shipped. A sixth, `@tanstack/react-query`, came with the library packs the same day, so

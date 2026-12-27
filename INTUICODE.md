@@ -854,12 +854,21 @@ so a typed line is never read back as JavaScript. Types count: a sentence that l
 ```ebnf
 (* Types in words. Unions are read first, then the rest, so "a list of numbers or nothing" is (number[]) | null *)
 type        = one { ( "," | "or" ) one } ;                              (* → a | b | c *)
-one         = "a number" | "text" | "true or false" | "anything" | "something unknown" | "an object"
+one         = "a number" | "text" | "true or false" | "anything" | "something unknown" | "an object" | "never"
             | "nothing"                                                 (* → null; void where a tool gives back nothing *)
             | "undefined" | text | number                               (* → "all", 3: a literal type *)
-            | "a list of" ( "numbers" | "text" | "true or false" | "anything" | Name )        (* → number[], Note[] *)
+            | [ "a read-only" | "a" ] "list of" ( "numbers" | "text" | "true or false" | "anything" | Name | "(" type ")" )   (* → number[], Note[], (string | null)[] *)
             | ( "a" | "an" ) Name [ "of" type { "and" type } ]          (* → Note, React.FormEvent, Promise<void>, Record<string, number> *)
-            | "a tool" [ "using" inputs ] "giving back" type ;          (* → (id: string) => void *)
+            | "a tool" [ "using" inputs ] "giving back" type            (* → (id: string) => void *)
+            | "(" type ")"                                              (* one of several, or a part of another *)
+            | type "and also" type                                      (* → A & B *)
+            | "a fixed list of" type { "then" type }                    (* → [string, number] *)
+            | "a shape with" part { ( "," | "and" ) part }              (* → { name: string; age?: number }; part = name "(" type [ ", if any" ] ")" *)
+            | ( "a" | "an" ) Name ( "without" | "with only" ) texts     (* → Omit<Task, "id">, Pick<Task, "id" | "name"> *)
+            | ( "a" | "an" ) Name "with every part" ( "optional" | "required" | "read-only" )   (* → Partial<Task> … *)
+            | "a part name of" type                                     (* → keyof Note *)
+            | "the type of" ( name | text "in" type | "item" number "in" type | "each item in" type ) ;
+                                                                        (* → typeof config, Note["title"], T[0], T[number] *)
 
 (* Names made with a type: the sentence is the Mechanics one, the type in brackets after the name *)
 typed-set   = ( "set" | "let" | "make" ) name "(" type ")" ( "to" | "be" ) value ;   (* → let total: number = 0; *)
@@ -875,7 +884,37 @@ type-shape  = "define" [ "shared" ] "type" Name "as a shape" ;                  
 part        = [ "read-only" ] name "is" type [ ", if any" ] ;                        (* → readonly id: string; / email?: string; *)
 type-name   = "define" [ "shared" ] "type" Name "as" type ;                          (* → type Filter = "all" | "done"; *)
 
+(* Tools, shapes and classes that work for any type; "for any types T and K (a kind of text)" → <T, K extends string> *)
+any         = "for any type" [ "s" ] Name [ "(" [ "a kind of" type ] [ "usually" type ] ")" ] { … } ;
+                                                     (* after the name: define first for any type T using items (a list of T) … *)
+later       = "that finishes later" ;                (* → async, where nothing under it waits: define load that finishes later *)
+guard       = "giving back whether" name "is" type ; (* → value is User *)
+choices     = "define" [ "shared" ] "choices" Name ; (* → enum Priority {; under it: Low, or Medium is 5 *)
+one-of      = "define" [ "shared" ] "type" Name "as one of these:" ;                 (* → type Action = | … | …; one type per line under it *)
+no-value    = "set" name [ "(" type ")" ] "with no value yet" ;                       (* → let found: Note | null; *)
+
+(* Classes: what goes right under "define class Store [any] [based on Base] [following Saves]" *)
+field       = "keep" [ "private" | "protected" | "public" ] [ "read-only" ] name [ "(" type ")" ] [ "for the whole class" ] [ ", starting at" value ] ;
+new         = "when a new" Name "is made" [ "with" inputs ] ;                         (* → constructor(…) {; an input "(a Db, kept private read-only)" → private readonly db: Db *)
+method      = "define" [ "private" | "protected" ] name [ later ] [ "for the whole class" ] [ "using" inputs ] [ "giving back" type ] ;
+getter      = "when" name "is read" [ "giving back" type ] ;                          (* → get size(): number { *)
+setter      = "when" name "is set to" input ;                                         (* → set limit(value: number) { *)
+base        = "set up the base class" [ "with" values ] ;                             (* → super(name); *)
+
+(* Calls *)
+chain-call  = "the result of" name [ "(for" type ")" ] [ "with" values ] { ", then" ( name | "itself" | "when it works" | "when it fails" | "either way" ) [ "with" values ] } ;
+                                                     (* → res.status(404).json(note); "when it works" is .then, "when it fails" .catch, "either way" .finally *)
+last-tool   = … "with" values "," "a tool" [ "using" inputs ] ;                       (* its steps under it → app.get("/", (req, res) => { … }); *)
+mid-tool    = "(a tool" [ "using" inputs ] ", its steps below)" ;                     (* one with more inputs after it: reduce((sum, x) => { … }, 0) *)
+in-place    = "a tool" [ "(giving" type ")" ] [ "using" inputs ] "giving back" value ;  (* → (u): u is User => … *)
+each-apart  = "for each" ( "[" names "]" | "{" names "}" ) "in" value ;               (* → for (const [key, value] of …) { *)
+fails       = "if it fails as" name "(" type ")" ;                                    (* → catch (err: unknown) { *)
+
 (* Values *)
+if-there    = value "if it is there" ;                                                (* → user?.name: "name of user if it is there" *)
+kind-of     = value "is a kind of" Name | "the kind of" value | text "is a part of" value ;   (* → instanceof, typeof, in *)
+spread      = "everything in" value ;                                                 (* → ...options, in a record, a list or a call *)
+fits        = value "that fits" type ;               fixed = value ", never changing" ;   (* → satisfies T;  as const *)
 assumed     = value "assumed to be" type ;                                           (* → value as T *)
 sure        = "(" value "for sure" ")" ;                                             (* → value! *)
 
@@ -933,6 +972,51 @@ export function countDone(notes: Note[], filter: Filter = "all"): number {
 }
 ```
 
+```intuicode ts
+define shared class Store for any type T (a kind of an Item) based on Base following Saves
+    keep private items (a list of T), starting at an empty list
+
+    when a new Store is made with db (a Db, kept private read-only)
+        set up the base class
+
+    when size is read giving back a number
+        give back length of this.items
+
+    define load using id (text) giving back a Promise of (a T or undefined)
+        constant rows is wait for the result of this.db.query (for a list of T) with "items", { id }
+        give back first item of rows
+
+run app.get with "/items/:id", a tool using req (a Request), res (a Response)
+    constant item is wait for the result of store.load with req.params.id
+    if not item, give back the result of res.status with 404, then json with { message: "Not found" }
+    run res.json with item
+```
+
+```typescript
+export class Store<T extends Item> extends Base implements Saves {
+  private items: T[] = [];
+
+  constructor(private readonly db: Db) {
+    super();
+  }
+
+  get size(): number {
+    return this.items.length;
+  }
+
+  async load(id: string): Promise<T | undefined> {
+    const rows = await this.db.query<T[]>("items", { id });
+    return rows[0];
+  }
+}
+
+app.get("/items/:id", async (req: Request, res: Response) => {
+  const item = await store.load(req.params.id);
+  if (!item) return res.status(404).json({ message: "Not found" });
+  res.json(item);
+});
+```
+
 ### Components, state and effects
 
 ```ebnf
@@ -940,11 +1024,16 @@ component   = "define" [ "shared" | "main" ] "component" Name [ "using" props ] 
                                                      (* → function Card({ title, children }: CardProps) { *)
 arrow       = [ "shared" ] "constant" Name "is a component" [ "using" props ] [ "from" Name ] [ ", showing" ] ;
                                                      (* → const Card = (…) => { …   ", showing:" → const Card = (…) => ( JSX ); *)
-props       = prop { ( "," | "and" ) prop } ;        prop = name [ "=" code ] ;      (* a value when it is left out *)
+props       = prop { ( "," | "and" ) prop } ;        prop = name [ "(" type [ ", if any" ] ")" | "(the rest)" ] [ "=" code ] ;
+                                                     (* a value when it is left out; types said here → ({ title }: { title: string }) *)
 show        = "show:" ;                                                              (* → return ( … ); what it shows, under it *)
 state       = "keep" name [ "(" type ")" ] "," ( "starting at" value | "with no starting value" ) [ ", changed with" name ] ;
                                                      (* → const [count, setCount] = useState<number>(0); *)
 change      = "change" name "to" value | "change" name "from" name "to" value ;     (* → setCount(…) / setCount((c) => …) *)
+reducer     = "keep" name ", starting at" value ", changed by" name "with" name ;   (* → const [cart, dispatch] = useReducer(cartReducer, []); *)
+callback    = "constant" name "is a tool" [ "using" inputs ] ( ", made again whenever" value { "or" value } "changes" | ", made once" ) ;
+                                                     (* its steps under it → const save = useCallback(() => { … }, [notes]); *)
+in-order    = "take" name { ( "," | "and" ) name } "in order from" value ;            (* → const [a, b] = value; *)
 reference   = "keep a reference" name [ "(to" type ")" ] [ ", starting at" value ] ;  (* → const box = useRef<T>(null); *)
 first       = "when" ( Name | "this" | "it" ) "first appears" ;                      (* → useEffect(() => { … }, []); *)
 whenever    = "whenever" value { "or" value } "changes" ;                             (* → useEffect(() => { … }, [a, b]); *)
@@ -2266,7 +2355,7 @@ the rule table, so the rules get evidence of their own.
   `tests/corpus_langs/matrix.cpp` and `thermostat.ino` use. `--mutate` gives each word for comparisons and
   maths (`CPP_VALUE_WORDS`) the next one's code: all 16 are caught. The tests do this for three on every run.
   With no compiler, these tests are skipped; with no Chrome or Edge, the browser's are.
-- **TypeScript's own words** (`lang/ts_write.js`): 61 examples (`tests/helpers/meaning_ts_examples.mjs`).
+- **TypeScript's own words** (`lang/ts_write.js`): 92 examples (`tests/helpers/meaning_ts_examples.mjs`).
   - Types are checked by TypeScript's own checker (the `typescript` dev package, strict, with React's types).
     Each example's code must check clean, the lines it `accepts` must check after it, and the lines it
     `refuses` must be errors. So "(a number)" takes 5 and refuses "5"; "(text, if any)" can be left out but
@@ -2281,11 +2370,11 @@ the rule table, so the rules get evidence of their own.
   - TanStack Query's three sentences run in the library itself (`@tanstack/react-query`, loaded into the page
     from its own files): the notes load; a change that marks the query as out of date shows the new list, and
     one that doesn't, still shows the old one.
-  - 37 of 38 Index sentences and 25 of 26 words have one. The 2 without need a library the tests don't have:
+  - 54 of 55 Index sentences and 42 of 43 words have one. The 2 without need a library the tests don't have:
     react-router's Route, a shadcn/ui dialog's `onOpenChange`. Another library's
     sentence that the tests can't run (Supabase's query) is checked by the code it writes and by the checker,
     with a stand-in for the library's types.
-  - `--mutate` gives each word for a type (`BASIC`, `LIST_OF`: "a number" is `number`) another type: all 7 the
+  - `--mutate` gives each word for a type (`BASIC`, `LIST_OF`: "a number" is `number`) another type: all 8 the
     examples use are caught by the checker. The tests do this for two on every run. With the packages missing,
     these tests are skipped.
 
@@ -3123,6 +3212,21 @@ A TypeScript file → `‹name›.ts or ‹name›.tsx`. Writer: `lang/ts_write.
 |  | `define type ‹Filter› as ‹"all" or "done"›` | `type Filter = "all" \| "done";` | "define type ‹Props› as a shape", with its parts under it, names an object type. |
 |  | `‹data› assumed to be ‹a list of Note›` | `data as Note[]` | Tells TypeScript what the value is. Nothing checks it when the program runs. |
 |  | `(‹el› for sure)` | `el!` | Tells TypeScript the value is there (not null or undefined). |
+|  | `(‹config› that fits ‹a Config›)` | `config satisfies Config` | TypeScript checks the value has the right shape, and keeps its own exact type. |
+|  | `define ‹first› for any type ‹T› using ‹items› (‹a list of T›) giving back ‹a T›` | `function first<T>(items: T[]): T {` | Works for any type, which the caller decides. "for any types ‹T› and ‹K› (a kind of text)" for several, or one that has to be a kind of something. |
+|  | `define shared choices ‹Priority›` | `export enum Priority {` | Its choices go under it, one per line: ‹Low›, or ‹Medium› is ‹5›. Used as Priority.Low. |
+|  | `define type ‹Action› as one of these:` | `type Action = \| … \| …;` | What it can be goes under it, one per line: a shape with type ("add") and product (a Product). |
+|  | `set ‹found› (‹a Note or nothing›) with no value yet` | `let found: Note \| null;` | Makes the name now; it gets its value later. |
+| **Classes** | `define class ‹Store› for any type ‹T› based on ‹Base› following ‹Saves›` | `class Store<T> extends Base implements Saves {` | "for any type", "based on" and "following" are only there when you need them. |
+|  | `keep private ‹items› (‹a list of Note›), starting at ‹an empty list›` | `private items: Note[] = [];` | Right under a class. Also: keep read-only …, keep protected …, and "for the whole class" before the comma (static). |
+|  | `when a new ‹Store› is made with ‹db› (‹a Db›, kept private read-only)` | `constructor(private readonly db: Db) {` | "kept private" keeps what it is given in the new object, as this.db. |
+|  | `define private ‹save› using ‹note› (‹a Note›) giving back ‹a Promise of nothing›` | `private async save(note: Note): Promise<void> {` | Right under a class: a tool only the class itself can use. "protected" lets the classes based on it use it too. |
+|  | `when ‹size› is read giving back ‹a number›` | `get size(): number {` | Right under a class: worked out each time it is read. "when ‹limit› is set to ‹value› (‹a number›)" runs when it is given a value. |
+|  | `set up the base class with ‹name›` | `super(name);` | First in "when a new … is made", for a class based on another. |
+| **Calls** | `run ‹app.get› with ‹"/notes"›, a tool using ‹req› (‹a Request›), ‹res› (‹a Response›)` | `app.get("/notes", (req: Request, res: Response) => {` | The last thing it is given is a tool, with its steps under this line. "a tool that finishes later" for one that waits (async). |
+|  | `the result of ‹res.status› with ‹404›, then ‹json› with ‹note›` | `res.status(404).json(note)` | One call on what the one before gave back. For a promise: then when it works with …, then when it fails with …, then either way with …. |
+|  | `the result of ‹load› (for ‹a User›) with ‹"/me"›` | `load<User>("/me")` | Says the type a tool made for any type works with this time. |
+|  | `for each [‹key›, ‹value›] in ‹the result of Object.entries with counts›` | `for (const [key, value] of Object.entries(counts)) {` | Takes each item apart into names. |
 | **Files** | `bring in ‹App› (the main part) from "‹./App›"` | `import App from "./App";` | Also: bring in everything from "‹react›" as ‹React›; bring in ‹Toaster› as ‹Sonner› from …; bring in "‹./index.css›"; bring in the type ‹Note› from …. |
 |  | `define shared ‹formatDate› using ‹iso› (‹text›)` | `export function formatDate(iso: string) {` | "shared" lets other files bring it in; "main" makes it the file's main part (export default). Also: shared constant …, share ‹a› and ‹b›, share ‹App› as the main part. |
 | **Components** | `define component ‹Card› using ‹title› and ‹children› from ‹CardProps›` | `function Card({ title, children }: CardProps) {` | What it shows goes under "show:". "define main component ‹App›" is the file's main part. |
@@ -3133,6 +3237,8 @@ A TypeScript file → `‹name›.ts or ‹name›.tsx`. Writer: `lang/ts_write.
 |  | `keep a reference ‹box› (to ‹an HTMLDivElement›), starting at nothing` | `const box = useRef<HTMLDivElement>(null);` | Give it to an element with: with ref {‹box›}. |
 |  | `constant ‹visible› is ‹…›, worked out again whenever ‹notes› changes` | `const visible = useMemo(() => …, [notes]);` |  |
 |  | `take ‹toast› from the result of ‹useToast›` | `const { toast } = useToast();` | "take ‹data› as ‹notes› (or an empty list) and ‹isLoading› from …" renames a part and gives its value when it is missing. |
+|  | `keep ‹cart›, starting at ‹an empty list›, changed by ‹cartReducer› with ‹dispatch›` | `const [cart, dispatch] = useReducer(cartReducer, []);` | The tool cartReducer is given the state and an action, and gives back the new state. Run dispatch with an action to change it. |
+|  | `constant ‹save› is a tool, made again whenever ‹notes› changes` | `const save = useCallback(() => { … }, [notes]);` | ", made once" for one that never changes. Its steps go under it. |
 | **Effects** | `when ‹Card› first appears` | `useEffect(() => { … }, []);` | The steps under it run once, after the component is first shown. |
 |  | `whenever ‹query› changes` | `useEffect(() => { … }, [query]);` | "whenever ‹a› or ‹b› changes" for several. |
 |  | `when ‹Card› goes away` | `return () => { … };` | Inside an effect: its clean-up. One step can go after a comma. |
@@ -3175,6 +3281,23 @@ A TypeScript file → `‹name›.ts or ‹name›.tsx`. Writer: `lang/ts_write.
 | `read-only id is text` | `readonly id: string;` |
 | `data assumed to be a Note` | `data as Note` |
 | `(el for sure)` | `el!` |
+| `text or nothing` | `string \| null` |
+| `a Task without "id"` | `Omit<Task, "id">` |
+| `a Task with only "id" and "name"` | `Pick<Task, "id" \| "name">` |
+| `a Task with every part optional` | `Partial<Task>` |
+| `a part name of a Note` | `keyof Note` |
+| `the type of config` | `typeof config` |
+| `the type of "title" in a Note` | `Note["title"]` |
+| `a fixed list of text then a number` | `[string, number]` |
+| `an A and also a B` | `A & B` |
+| `a shape with name (text) and age (a number, if any)` | `{ name: string; age?: number }` |
+| `whether value is a User` | `value is User` |
+| `length of name if it is there` | `name?.length` |
+| `value is a kind of Date` | `value instanceof Date` |
+| `the kind of value` | `typeof value` |
+| `"id" is a part of value` | `"id" in value` |
+| `everything in options` | `...options` |
+| `[1, 2], never changing` | `[1, 2] as const` |
 | `shared` | `export` |
 | `main` | `export default` |
 | `styled as …` | `className="…" (Tailwind)` |

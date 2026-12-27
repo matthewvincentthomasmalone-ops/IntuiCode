@@ -211,7 +211,7 @@ export async function runTsExamples(TS, examples, { browser = true } = {}) {
 /* A sentence is matched as a whole line; one that is part of a line (a type, "for sure", a pack's value) anywhere
    in one. A word's note in brackets ("nothing (under if / otherwise)") isn't part of what's said. */
 function tsPattern(e) {
-  if (e.pattern && (e.group === 'Types' || e.group === 'Packs')) {
+  if (e.pattern && (/^(?:Types|Packs|Calls)$/.test(e.group))) {
     const whole = sitePattern(e).source;   // ^\s*…\s*$
     return new RegExp('(?:^|[\\s(,])' + whole.slice(4, -4) + '(?=$|[\\s,);])', 'i');
   }

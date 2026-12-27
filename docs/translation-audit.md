@@ -2,6 +2,25 @@
 
 Measured on 27 December 2026, on `main` at `649fd89`. This audit measures; it changes no translator.
 
+> **Later the same day: React and TypeScript were fixed.** Everything below this box is the audit as it was measured
+> before that. The figures now (`results.json` holds them all):
+>
+> | Files | TypeScript: plain / half / raw | React: plain / half / raw |
+> |---|---|---|
+> | The audit's samples, before | 33% / 3% / 64% | 43% / 8% / 49% |
+> | The audit's samples, now | 87% / 11% / 2% | 90% / 10% / 0% |
+> | The repo's own files, now | 82% / 12% / 5% | 96% / 4% / 0% |
+> | Four files written after the fix ([fresh](translation-audit/fresh)), first measure | 84% / 16% / 0% | 79% / 6% / 15% |
+> | The same four, after fixing what they showed | 84% / 16% / 0% | 88% / 7% / 5% |
+>
+> The first measure of the fresh files is the fair one: the fix was made while looking at the audit's samples. All
+> files are still exact. Comments in an `interface` and at the top of a component are now kept. Most half-plain lines
+> left are records (`{ a: 1 }`) and values for left-out inputs (`page = 1`).
+>
+> Still code: `declare`, abstract classes, decorators, overloads, `asserts`, conditional and mapped types, `"use client"`,
+> `void f()`, taking a value apart inside another, and a record whose parts are tools with several steps (a
+> `useMutation({ mutationFn: async () => { … } })`).
+
 | Language | Truly plain | Half plain | Raw code | Exact | Verdict |
 |---|---|---|---|---|---|
 | Arduino | 86% | 8% | 6% | 3 of 3 | Good. A few type words and `? :` left |
