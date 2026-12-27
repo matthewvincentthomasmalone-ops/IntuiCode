@@ -2574,8 +2574,24 @@
     return r === true ? { same: true } : { same: false, culprits: r === false ? null : r };
   }
 
+  /* CSS with a } missing: browsers end every block still open at the end of the file, so it's read with them closed.
+     -> { src, line: the line of the block that's never closed (from 1), or null } */
+  function closeCss(src) {
+    const open = [];
+    for (const m of src.matchAll(/\/\*[\s\S]*?(?:\*\/|$)|"(?:[^"\\\n]|\\[\s\S])*"|'(?:[^'\\\n]|\\[\s\S])*'|url\((?!\s*["'])[^)]*\)|\\[\s\S]|[{}]/g)) {
+      if (m[0] === '{') open.push(m.index); else if (m[0] === '}') open.pop();
+    }
+    if (!open.length || /\/\*(?:(?!\*\/)[\s\S])*$/.test(src)) return { src, line: null };
+    return { src: src.replace(/\s*$/, '\n') + '}\n'.repeat(open.length), line: src.slice(0, open[open.length - 1]).split('\n').length };
+  }
+
   function toSentences(kind, source, env) {
-    const src = String(source).replace(/\r\n/g, '\n');
+    const whole = String(source).replace(/\r\n/g, '\n');
+    if (kind !== 'css') return readSentences(kind, whole, env);
+    const closed = closeCss(whole), r = readSentences(kind, closed.src, env);
+    return closed.line == null ? r : { ...r, unclosed: closed.line };
+  }
+  function readSentences(kind, src, env) {
     // a C++ file of a program of several: a header (env.path ends .h, or it says #pragma once), or a .cpp file with
     // no main. Its sentences are written back the same way: no main is added to it.
     if (kind === 'cpp') {

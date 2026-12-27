@@ -68,3 +68,14 @@ test('css words: IntuaCode\'s own style sheets come back exact, almost all of th
     assert.ok(left.length / lines.length < 0.05, `${f}: ${left.length} of ${lines.length}`);
   }
 });
+
+test('CSS with a } missing is read as browsers read it, with its blocks closed at the end, and the block is named', () => {
+  const styles = '.a {\n  color: red;\n}\n', groups = { groups: ['a', 'b', 'top'] };
+  const media = convert('css', styles + '@media (max-width: 600px) {\n  .top {\n    color: red;\n  }\n.b {\n  color: blue;\n}\n', groups);
+  assert.equal(media.text, 'style group a: text colour red\non screens narrower than 600px:\n    style group top: text colour red\n    style group b: text colour blue\n');
+  assert.deepEqual([media.exact, media.unclosed], [true, 4]);
+  const rule = convert('css', styles + '.b {\n  color: blue;', groups);
+  assert.deepEqual([rule.text, rule.unclosed], ['style group a: text colour red\nstyle group b: text colour blue\n', 4]);
+  // braces in quotes, comments and addresses aren't blocks
+  for (const css of ['.a::before {\n  content: "{";\n}\n', '/* { */\n.a {\n  color: red;\n}\n', '.a {\n  background: url(a{b.png);\n}\n']) assert.equal(convert('css', css, groups).unclosed, undefined, css);
+});
