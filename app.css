@@ -658,6 +658,21 @@ kbd { border: 0; border-radius: 3px; background: var(--face); color: var(--face-
 .ac-item { border-radius: 3px; }
 .ac-foot { border-top-color: #000; box-shadow: 0 -1px 0 rgba(255, 255, 255, .04); }
 
+/* Insert Section: the list under its button */
+.ins-btn { white-space: nowrap; }
+.ins-btn span { color: var(--rose-hi); font-weight: 700; }
+.ins-menu { width: 420px; }
+.ins-find { width: 100%; box-sizing: border-box; margin: 8px 0 2px; padding: 5px 9px; border: 0; border-radius: 3px; background: var(--field); color: var(--ink); font: 13px var(--f-ui); box-shadow: var(--sunken); }
+.ins-find:focus { outline: 1px solid var(--rose); }
+.ins-g { margin: 9px 0 0; }
+.ins-g > h4, .ins-g > summary { margin: 0 0 5px; font: 700 11px var(--f-ui); letter-spacing: .06em; color: var(--rose); }
+.ins-g > summary { cursor: pointer; }
+.ins-kinds { margin: 13px 0 0; padding-top: 8px; border-top: 1px solid #000; color: var(--ink-2); font-size: 12px; }
+.ins-items { display: flex; flex-wrap: wrap; gap: 5px; }
+.ins-item { border: 0; cursor: pointer; padding: 3px 8px; border-radius: 3px; font: 12.5px var(--f-ui); color: var(--ink); background: var(--card); box-shadow: var(--card-raised); }
+.ins-item:hover, .ins-item:focus-visible { outline: none; background: var(--metal); color: var(--metal-ink); }
+.ins-foot { position: sticky; bottom: -9px; margin: 10px -12px -9px; padding: 7px 12px 8px; min-height: 1.4em; background: #151619; border-top: 1px solid #000; color: var(--ink-2); font-size: 12px; }
+
 /* Sidebar: charcoal, with a fine grille */
 .side { border-right: 0; background: var(--texture), linear-gradient(180deg, #141518, #111214); box-shadow: inset -1px 0 0 #000, inset -2px 0 0 rgba(255, 255, 255, .03); }
 .side-h { color: var(--rose); letter-spacing: .12em; }

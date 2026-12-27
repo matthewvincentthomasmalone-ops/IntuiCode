@@ -1073,8 +1073,8 @@
     bluegreen: 'teal or lightseagreen', greenblue: 'teal or cadetblue', babyblue: 'lightblue or powderblue', babypink: 'pink or lightpink', mintgreen: 'palegreen or mediumaquamarine', mint: 'mintcream or palegreen',
     peach: 'peachpuff or lightsalmon', cream: 'cornsilk or ivory', lilac: 'plum or thistle', mauve: 'plum or thistle', burgundy: 'maroon or darkred', rose: 'mistyrose or palevioletred', sand: 'sandybrown or wheat' };
   const isColourWord = (t) => NAMED.has(String(t).toLowerCase().replace(/[\s-]+/g, ''));
-  const TAG_WORDS = { buttons: 'button', button: 'button', headings: 'h1, h2, h3', heading: 'h1, h2, h3', 'big headings': 'h1', 'big heading': 'h1', 'small headings': 'h3', 'small heading': 'h3', image: 'img', 'text box': 'input, textarea', list: 'ul, ol', 'list item': 'li', blocks: 'div', block: 'div', boxes: 'div', 'drop-downs': 'select', 'drop-down': 'select', links: 'a', link: 'a', paragraphs: 'p', paragraph: 'p', pictures: 'img', images: 'img', 'text boxes': 'input, textarea', inputs: 'input', lists: 'ul, ol', 'list items': 'li', sections: 'section', 'the page': 'body', page: 'body', everything: '*', header: 'header', footer: 'footer', 'navigation bar': 'nav', forms: 'form', labels: 'label' };
-  const CSS_MORE = 'accent-color align-content all animation-delay animation-direction animation-duration animation-fill-mode animation-iteration-count animation-name animation-timing-function appearance backface-visibility background-attachment background-blend-mode background-clip background-origin background-repeat block-size border-bottom-color border-bottom-left-radius border-bottom-right-radius border-bottom-style border-bottom-width border-collapse border-image border-left-color border-left-style border-left-width border-right-color border-right-style border-right-width border-spacing border-style border-top-color border-top-left-radius border-top-right-radius border-top-style border-top-width border-width caption-side caret-color clear clip-path color-scheme column-count column-gap columns content counter-increment counter-reset direction empty-cells fill flex-basis flex-flow flex-grow flex-shrink float font-feature-settings font-variant font-variant-numeric grid grid-area grid-auto-columns grid-auto-flow grid-auto-rows grid-column grid-column-end grid-column-start grid-gap grid-row grid-row-end grid-row-start grid-template grid-template-areas hyphens image-rendering inline-size inset isolation justify-items justify-self list-style-image list-style-position list-style-type margin-block margin-inline mask max-block-size max-inline-size min-block-size min-inline-size mix-blend-mode object-position order outline-color outline-offset outline-style outline-width overflow-wrap overflow-x overflow-y overscroll-behavior padding-block padding-inline perspective place-content place-items place-self pointer-events quotes resize rotate row-gap scale scroll-behavior scroll-margin scroll-padding scroll-snap-align scroll-snap-type scrollbar-color scrollbar-width stroke stroke-width tab-size table-layout text-align-last text-decoration-color text-decoration-line text-decoration-style text-decoration-thickness text-indent text-overflow text-rendering text-shadow text-underline-offset touch-action transform-origin transition-delay transition-duration transition-property transition-timing-function translate user-select vertical-align will-change word-break word-spacing word-wrap writing-mode'.split(' ');
+  const TAG_WORDS = { buttons: 'button', button: 'button', headings: 'h1, h2, h3', heading: 'h1, h2, h3', 'big headings': 'h1', 'big heading': 'h1', 'small headings': 'h3', 'small heading': 'h3', image: 'img', 'text box': 'input, textarea', list: 'ul, ol', 'list item': 'li', blocks: 'div', block: 'div', boxes: 'div', 'drop-downs': 'select', 'drop-down': 'select', links: 'a', link: 'a', paragraphs: 'p', paragraph: 'p', pictures: 'img', images: 'img', 'text boxes': 'input, textarea', inputs: 'input', lists: 'ul, ol', 'list items': 'li', sections: 'section', 'the page': 'body', page: 'body', everything: '*', header: 'header', footer: 'footer', 'navigation bar': 'nav', forms: 'form', labels: 'label', 'medium headings': 'h2', tables: 'table', 'table rows': 'tr', 'table cells': 'td', 'table headings': 'th', 'numbered lists': 'ol', 'bulleted lists': 'ul', 'main area': 'main', 'side panel': 'aside', videos: 'video', 'dividing lines': 'hr', drawings: 'svg', 'drawn circles': 'circle', 'drawn rectangles': 'rect', 'drawn paths': 'path', 'drawn lines': 'line', 'drawn text': 'text', 'drawn sets': 'g', 'drawn shapes': 'polygon' };
+  const CSS_MORE = 'accent-color align-content all animation-delay animation-direction animation-duration animation-fill-mode animation-iteration-count animation-name animation-timing-function appearance backface-visibility background-attachment background-blend-mode background-clip background-origin background-repeat block-size border-bottom-color border-bottom-left-radius border-bottom-right-radius border-bottom-style border-bottom-width border-collapse border-image border-left-color border-left-style border-left-width border-right-color border-right-style border-right-width border-spacing border-style border-top-color border-top-left-radius border-top-right-radius border-top-style border-top-width border-width caption-side caret-color clear clip-path color-scheme column-count column-gap columns content counter-increment counter-reset direction empty-cells fill flex-basis flex-flow flex-grow flex-shrink float font-feature-settings font-variant font-variant-numeric grid grid-area grid-auto-columns grid-auto-flow grid-auto-rows grid-column grid-column-end grid-column-start grid-gap grid-row grid-row-end grid-row-start grid-template grid-template-areas hyphens image-rendering inline-size inset isolation justify-items justify-self list-style-image list-style-position list-style-type margin-block margin-inline mask max-block-size max-inline-size min-block-size min-inline-size mix-blend-mode object-position order outline-color outline-offset outline-style outline-width overflow-wrap overflow-x overflow-y overscroll-behavior padding-block padding-inline perspective place-content place-items place-self pointer-events quotes resize rotate row-gap scale scroll-behavior scroll-margin scroll-padding scroll-snap-align scroll-snap-type scrollbar-color scrollbar-width stroke stroke-width tab-size table-layout text-align-last text-decoration-color text-decoration-line text-decoration-style text-decoration-thickness text-indent text-overflow text-rendering text-shadow text-underline-offset touch-action transform-origin transition-delay transition-duration transition-property transition-timing-function translate user-select vertical-align will-change word-break word-spacing word-wrap writing-mode src font-display font-stretch font-kerning font-optical-sizing font-synthesis unicode-range text-wrap text-size-adjust container container-type container-name content-visibility contain inset-inline inset-block inset-inline-start inset-inline-end margin-inline-start margin-inline-end margin-block-start margin-block-end padding-inline-start padding-inline-end padding-block-start padding-block-end border-inline border-block border-inline-start border-inline-end border-block-start border-block-end scroll-margin-top scroll-margin-bottom scroll-padding-top scroll-snap-stop scrollbar-gutter animation-play-state animation-composition transition-behavior object-view-box background-position-x background-position-y mask-size mask-position mask-repeat mask-composite clip clip-rule fill-rule fill-opacity stroke-opacity stroke-dasharray stroke-dashoffset stroke-linecap stroke-linejoin text-anchor dominant-baseline transform-box transform-style perspective-origin column-fill column-rule column-width break-inside break-before break-after page-break-inside orphans widows text-decoration-skip-ink line-clamp hanging-punctuation outline-style justify-tracks overflow-anchor overscroll-behavior-x overscroll-behavior-y forced-color-adjust print-color-adjust zoom order size'.split(' ');
   const HTML_TAGS = new Set('a abbr address article aside audio b blockquote body button canvas caption code dd details dialog div dl dt em fieldset figcaption figure footer form h1 h2 h3 h4 h5 h6 header hr html i iframe img input kbd label legend li main mark menu nav ol optgroup option output p picture pre progress q s section select small span strong sub summary sup svg table tbody td textarea tfoot th thead time tr u ul video'.split(' '));
   const CSS_PROPS = new Set([...CSS_MORE, 'align-items', 'align-self', 'animation', 'aspect-ratio', 'background', 'background-color', 'background-image', 'background-position', 'background-size', 'border', 'border-bottom', 'border-color', 'border-left', 'border-radius', 'border-right', 'border-top', 'bottom', 'box-shadow', 'box-sizing', 'color', 'cursor', 'display', 'flex', 'flex-direction', 'flex-wrap', 'font', 'font-family', 'font-size', 'font-style', 'font-weight', 'gap', 'grid-template-columns', 'grid-template-rows', 'height', 'justify-content', 'left', 'letter-spacing', 'line-height', 'list-style', 'margin', 'margin-bottom', 'margin-left', 'margin-right', 'margin-top', 'max-height', 'max-width', 'min-height', 'min-width', 'object-fit', 'opacity', 'outline', 'overflow', 'padding', 'padding-bottom', 'padding-left', 'padding-right', 'padding-top', 'position', 'right', 'text-align', 'text-decoration', 'text-transform', 'top', 'transform', 'transition', 'visibility', 'white-space', 'width', 'z-index', 'filter', 'backdrop-filter']);
   const isCssProp = (p) => CSS_PROPS.has(p) || /^-(?:webkit|moz|ms)-[a-z-]+$/.test(p) || /^--[a-z0-9-]+$/.test(p);
@@ -1084,6 +1084,8 @@
     // a shared colour: "the colour main", "the colour main blue" (--main-blue)
     const mv = v.match(/^(?:the colou?r|shared colou?r)\s+([\w-]+(?:\s+[\w-]+)*)$/i);
     if (mv) return `var(--${toId(mv[1])})`;
+    const thin = v.match(/^(.+?)\s+(\d+(?:\.\d+)?)%\s+(?:see-through|transparent)$/i);
+    if (thin) { const base = color(thin[1], inf), a = withAlpha(base, +thin[2]); if (a) return a; if (!inf.errs.length) inf.errs.push(`Only black, white and colour codes like #1a2b3c can be part see-through here, not ${code(thin[1])}.`); return base; }
     if (/^#/.test(v)) {
       if (!/^#([0-9a-f]{3}|[0-9a-f]{4}|[0-9a-f]{6}|[0-9a-f]{8})$/i.test(v)) {
         inf.errs.push(`${code(v)} isn't a colour code. Hex colours use only 0-9 and a-f, with 3 or 6 of them after the #, like #1a2b3c.`);
@@ -1155,7 +1157,7 @@
   /* Sizes one after another ("space inside 10 20", "10 pixels 20 pixels"): each one a size, a number's unit word
      kept with it. Other words (auto) stay as they are. */
   function sizes(text, inf) {
-    const ws = String(text).trim().split(/\s+/), out = [];
+    const ws = splitOut(text, ' '), out = [];   // (a sum in brackets is one size)
     for (let k = 0; k < ws.length; k++) {
       const n = /^-?(?:\d+(?:\.\d+)?|\.\d+)$/.test(ws[k]);
       if (n && /^per$/i.test(ws[k + 1] || '') && /^cent$/i.test(ws[k + 2] || '')) { out.push(unit(ws.slice(k, k + 3).join(' '), inf)); k += 2; }
@@ -1177,10 +1179,10 @@
     return out;
   }
   function withAlpha(c, pct) {
-    const h = c.match(/^#([0-9a-f]{3}|[0-9a-f]{6})$/i);
+    const h = ({ black: '#000', white: '#fff' }[c] || c).match(/^#([0-9a-f]{3}|[0-9a-f]{6})$/i);
     if (!h) return null;
     let x = h[1]; if (x.length === 3) x = x.split('').map(d => d + d).join('');
-    return `rgba(${parseInt(x.slice(0, 2), 16)}, ${parseInt(x.slice(2, 4), 16)}, ${parseInt(x.slice(4, 6), 16)}, ${+(1 - pct / 100).toFixed(2)})`;
+    return `rgba(${parseInt(x.slice(0, 2), 16)}, ${parseInt(x.slice(2, 4), 16)}, ${parseInt(x.slice(4, 6), 16)}, ${+(1 - pct / 100).toFixed(3)})`;
   }
 
   /* Plain CSS properties that take a single value: a second one is usually another style that lost its
@@ -1231,10 +1233,401 @@
     return `${width || '1px'} ${style || 'solid'} ${rest.length ? color(rest.join(' '), inf) : 'currentColor'}`;
   }
 
+  /* ---------- CSS in plain words: one vocabulary, read both ways ---------- */
+  /* CSS_SAY: a property's keyword values, each with the phrase that says it (others that mean it too, after it).
+     CSS_NAMES: a property's plain name, said before its value: "space above 8" is margin-top: 8px. The kind of value:
+     size (a number is pixels), sizes (several), colour, or as (as written).
+     cssProps reads them; sayStyles (for lang/convert.js) says them, and nothing it says is used unless it reads back
+     as exactly the same property and value. */
+  const CSS_SAY = {
+    display: { flex: 'flexible layout', grid: 'grid layout', block: 'on lines of its own', inline: 'inside the line of text', 'inline-block': 'a box inside the line of text', 'inline-flex': 'flexible layout inside the line of text', 'inline-grid': 'grid layout inside the line of text', contents: 'only its contents count', none: 'hidden' },
+    'flex-direction': { row: 'things go across', column: 'things go down', 'row-reverse': 'things go across backwards', 'column-reverse': 'things go down backwards' },
+    'flex-wrap': { wrap: 'wraps onto new lines', nowrap: 'stays on one line', 'wrap-reverse': 'wraps onto new lines above' },
+    'justify-content': { 'space-between': 'spread out', 'flex-start': 'things packed at the start', center: 'things packed in the middle', 'flex-end': 'things packed at the end', start: 'things packed from the start', end: 'things packed from the end', 'space-around': 'spread out with room around each', 'space-evenly': 'spread out evenly', stretch: 'things stretched to fill' },
+    'align-items': { center: 'lined up in the middle', 'flex-start': 'lined up at the start', 'flex-end': 'lined up at the end', start: 'lined up from the start', end: 'lined up from the end', stretch: 'stretched to match', baseline: 'lined up by their text' },
+    'align-self': { center: 'itself in the middle', 'flex-start': 'itself at the start', 'flex-end': 'itself at the end', start: 'itself from the start', end: 'itself from the end', stretch: 'itself stretched to match', auto: 'itself lined up like the others', baseline: 'itself lined up by its text' },
+    'justify-items': { center: 'each centred in its column', start: 'each at the start of its column', end: 'each at the end of its column', stretch: 'each filling its column' },
+    'justify-self': { center: 'itself centred in its column', start: 'itself at the start of its column', end: 'itself at the end of its column', stretch: 'itself filling its column' },
+    'align-content': { center: 'lines packed in the middle', 'flex-start': 'lines packed at the start', 'flex-end': 'lines packed at the end', start: 'lines packed from the start', end: 'lines packed from the end', stretch: 'lines stretched to fill', 'space-between': 'lines spread out' },
+    'place-items': { center: 'everything inside centred', start: 'everything inside at the start', end: 'everything inside at the end' },
+    'place-content': { center: 'contents packed in the middle' },
+    'place-self': { center: 'itself in the very middle' },
+    flex: { 1: 'takes the spare room', none: 'keeps its own size', auto: 'grows or shrinks from its own size' },
+    'flex-grow': { 1: 'can grow', 0: 'never grows' },
+    'flex-shrink': { 1: 'can shrink', 0: 'never shrinks' },
+    'grid-column': { '1 / -1': 'across every column', '1/-1': 'right across every column' },
+    'grid-row': { '1 / -1': 'down every row' },
+    'grid-auto-flow': { column: 'fills columns first', row: 'fills rows first', dense: 'fills the gaps' },
+    position: { relative: 'can be nudged from its place', absolute: 'placed freely', fixed: 'fixed to the screen', sticky: 'sticks while scrolling', static: 'in its normal place' },
+    overflow: { hidden: 'cuts off what does not fit', auto: 'scrolls when needed', scroll: 'always scrolls', visible: 'lets things spill out', clip: 'clips what does not fit' },
+    'overflow-x': { hidden: 'cuts off what does not fit sideways', auto: 'scrolls sideways when needed', scroll: 'always scrolls sideways', visible: 'lets things spill out sideways' },
+    'overflow-y': { hidden: 'cuts off what does not fit downwards', auto: 'scrolls down when needed', scroll: 'always scrolls down', visible: 'lets things spill out downwards' },
+    'overflow-wrap': { 'break-word': 'breaks long words', anywhere: 'breaks long words anywhere', normal: 'keeps long words whole' },
+    'word-break': { 'break-word': 'breaks words that do not fit', 'break-all': 'breaks words at any letter', 'keep-all': 'never breaks words', normal: 'breaks between words as usual' },
+    'white-space': { nowrap: 'text on one line', normal: 'text wraps as usual', pre: 'keeps spaces as typed', 'pre-wrap': 'keeps spaces as typed but wraps', 'pre-line': 'keeps line breaks as typed' },
+    'text-overflow': { ellipsis: 'cut-off text ends in dots', clip: 'cut-off text just stops' },
+    'text-wrap': { balance: 'evenly balanced lines', pretty: 'no lonely last words' },
+    hyphens: { auto: 'splits words with hyphens', none: 'never splits words with hyphens' },
+    'text-transform': { uppercase: 'capitals', lowercase: 'small letters', capitalize: 'a capital on each word', none: 'capitals as typed' },
+    'text-align': { center: 'centred text' },
+    'text-decoration': { none: 'no underline', underline: 'underlined', 'line-through': 'struck through' },
+    'font-style': { italic: 'italic', normal: 'not italic' },
+    'font-weight': { bold: 'bold' },
+    'font-variant-numeric': { 'tabular-nums': 'numbers all the same width' },
+    'font-variant': { 'small-caps': 'small capitals' },
+    font: { inherit: 'same lettering as around it' },
+    'font-family': { inherit: 'same font as around it' },
+    'font-size': { inherit: 'same text size as around it' },
+    'font-display': { swap: 'a stand-in font shows until it loads' },
+    'line-height': { inherit: 'same line height as around it', normal: 'usual line height' },
+    'letter-spacing': { normal: 'usual letter spacing' },
+    '-webkit-font-smoothing': { antialiased: 'thinner smooth letters' },
+    '-moz-osx-font-smoothing': { grayscale: 'thinner smooth letters in Firefox' },
+    '-webkit-text-size-adjust': { '100%': 'text not enlarged on phones' },
+    '-webkit-tap-highlight-color': { transparent: 'no flash when tapped' },
+    '-webkit-overflow-scrolling': { touch: 'scrolls smoothly on touch' },
+    'text-rendering': { optimizeLegibility: 'letters drawn for easy reading' },
+    'list-style': { none: 'no bullets' },
+    'list-style-type': { none: 'no bullet shape', disc: 'round bullets', circle: 'hollow bullets', square: 'square bullets', decimal: 'numbered bullets' },
+    'list-style-position': { inside: 'bullets inside the text', outside: 'bullets outside the text' },
+    cursor: { pointer: 'hand cursor', default: 'plain arrow cursor', 'not-allowed': 'not-allowed cursor', text: 'text cursor', move: 'move cursor', grab: 'open hand cursor', grabbing: 'closed hand cursor', wait: 'waiting cursor', help: 'question mark cursor', crosshair: 'crosshair cursor', none: 'no cursor', 'zoom-in': 'zoom in cursor', 'ew-resize': 'sideways resize cursor', 'ns-resize': 'up-down resize cursor', 'col-resize': 'column resize cursor', 'row-resize': 'row resize cursor' },
+    'pointer-events': { none: 'ignores the mouse', auto: 'answers the mouse' },
+    'user-select': { none: 'text cannot be selected', all: 'text selected all at once', auto: 'text can be selected' },
+    '-webkit-user-select': { none: 'text cannot be selected in Safari' },
+    'touch-action': { none: 'ignores touch gestures', manipulation: 'taps without a delay' },
+    visibility: { hidden: 'invisible but keeps its space', visible: 'visible' },
+    'object-fit': { cover: 'picture fills its box', contain: 'whole picture fits its box', fill: 'picture stretched to its box' },
+    'object-position': { center: 'picture held in the middle', top: 'picture held at the top' },
+    'background-size': { cover: 'background picture covers it', contain: 'whole background picture fits' },
+    'background-position': { center: 'background picture in the middle' },
+    'background-repeat': { 'no-repeat': 'background picture shown once', repeat: 'background picture repeats' },
+    'background-attachment': { fixed: 'background picture stays still' },
+    'background-clip': { text: 'background shows only through the text', 'padding-box': 'background stops at the border' },
+    '-webkit-background-clip': { text: 'background shows only through the text in Safari' },
+    background: { none: 'no background', transparent: 'see-through background' },
+    'background-color': { transparent: 'see-through fill' },
+    border: { none: 'no border', 0: 'border of nothing' },
+    ...Object.fromEntries(['top', 'bottom', 'left', 'right'].map(x => [`border-${x}`, { none: `no ${x} border`, 0: `${x} border of nothing` }])),
+    outline: { none: 'no outline', 0: 'outline of nothing' },
+    'border-collapse': { collapse: 'borders joined into one', separate: 'borders kept apart' },
+    'border-radius': { '50%': 'round' },
+    'box-shadow': { none: 'no shadow' },
+    'text-shadow': { none: 'no text shadow' },
+    'box-sizing': { 'border-box': 'size includes padding plus border', 'content-box': 'size is only the contents', inherit: 'sized the way its parent is' },
+    margin: { '0 auto': 'centred with no space above or below' },
+    'margin-left': { auto: 'pushed to the right' },
+    'margin-right': { auto: 'pushed to the left' },
+    'margin-top': { auto: 'pushed to the bottom' },
+    'margin-inline': { auto: 'centred across' },
+    width: { '100%': 'full width', auto: 'natural width' },
+    height: { '100%': 'full height', auto: 'natural height' },
+    'max-width': { none: 'no widest limit' },
+    'max-height': { none: 'no tallest limit' },
+    resize: { none: 'cannot be resized', vertical: 'can be resized up or down', horizontal: 'can be resized sideways', both: 'can be resized' },
+    appearance: { none: 'without the browser look' },
+    '-webkit-appearance': { none: 'without the browser look in Safari' },
+    'scroll-behavior': { smooth: 'glides when it scrolls' },
+    float: { left: 'floats on the left', right: 'floats on the right', none: 'does not float' },
+    clear: { both: 'starts below anything floating' },
+    'vertical-align': { middle: 'in the middle of its line', top: 'at the top of its line', bottom: 'at the bottom of its line', baseline: 'level with the text' },
+    fill: { none: 'drawing not filled' },
+    stroke: { none: 'drawing not outlined' },
+    opacity: { 1: 'fully solid', 0: 'fully see-through' },
+    'background-origin': { 'border-box': 'background starts under the border' },
+    'text-decoration-skip-ink': { none: 'underline goes through the letters' },
+    'scrollbar-width': { thin: 'thin scrollbar', none: 'no scrollbar' },
+    'overscroll-behavior': { contain: 'scrolling stays inside it' },
+    '-webkit-text-fill-color': { transparent: 'letters see-through in Safari' },
+    isolation: { isolate: 'layers kept to itself' },
+    transform: { none: 'not moved or turned' },
+    transition: { none: 'changes at once', 'all 0.2s ease': 'smooth changes' },
+    animation: { none: 'no animation' },
+    filter: { none: 'no picture effects' },
+    'color-scheme': { dark: 'dark browser parts', light: 'light browser parts', 'light dark': 'light or dark browser parts' },
+    'table-layout': { fixed: 'columns keep their widths' },
+    'text-decoration-style': { dotted: 'dotted underline', dashed: 'dashed underline', wavy: 'wavy underline' },
+    'writing-mode': { 'vertical-rl': 'text runs downwards' },
+    'container-type': { 'inline-size': 'things inside can go by its width' },
+    'transform-origin': { center: 'turns about its middle', left: 'grows from the left', right: 'grows from the right', top: 'grows from the top', bottom: 'grows from the bottom' },
+    'mix-blend-mode': { multiply: 'darkens what is behind', screen: 'lightens what is behind' },
+    'image-rendering': { pixelated: 'keeps hard pixel edges' },
+  };
+  const CSS_NAMES = [
+    ['margin-top', 'space above', 'size'], ['margin-bottom', 'space below', 'size'], ['margin-left', 'space on the left', 'size'], ['margin-right', 'space on the right', 'size'],
+    ['margin-inline', 'space at the sides', 'sizes'], ['margin-block', 'space at the top or bottom', 'sizes'],
+    ['padding-top', 'space inside at the top', 'size'], ['padding-bottom', 'space inside at the bottom', 'size'], ['padding-left', 'space inside on the left', 'size'], ['padding-right', 'space inside on the right', 'size'],
+    ['padding-inline', 'space inside at the sides', 'sizes'], ['padding-block', 'space inside at the top or bottom', 'sizes'],
+    ['top', 'from the top', 'size'], ['bottom', 'from the bottom', 'size'], ['left', 'from the left', 'size'], ['right', 'from the right', 'size'], ['inset', 'from every edge', 'sizes'],
+    ['z-index', 'layer', 'as'], ['order', 'place in the order', 'as'], ['aspect-ratio', 'shape', 'as'],
+    ['flex', 'share of the room', 'as'], ['flex-grow', 'grows by', 'as'], ['flex-shrink', 'shrinks by', 'as'], ['flex-basis', 'starting size', 'size'], ['flex-flow', 'things flow', 'as'],
+    ['row-gap', 'gap between rows', 'size'], ['column-gap', 'gap between columns', 'size'],
+    ['grid-template-columns', 'columns', 'tracks'], ['grid-template-rows', 'rows', 'tracks'], ['grid-auto-rows', 'every other row', 'tracks'], ['grid-auto-columns', 'every other column', 'tracks'],
+    ['grid-column', 'column place', 'as'], ['grid-row', 'row place', 'as'], ['grid-area', 'grid area', 'as'],
+    ['background-color', 'fill colour', 'colour'], ['background-position', 'background picture at', 'as'], ['background-size', 'background picture size', 'sizes'], ['background-image', 'background picture', 'as'],
+    ['border-color', 'border colour', 'colour'], ['border-width', 'border width', 'sizes'], ['border-style', 'border style', 'as'],
+    ...['top', 'bottom', 'left', 'right'].flatMap(s => [[`border-${s}-color`, `${s} border colour`, 'colour'], [`border-${s}-width`, `${s} border width`, 'size'], [`border-${s}-style`, `${s} border style`, 'as']]),
+    ...['top', 'bottom'].flatMap(a => ['left', 'right'].map(b => [`border-${a}-${b}-radius`, `rounded ${a} ${b} corner`, 'size'])),
+    ['border-spacing', 'space between cells', 'sizes'], ['outline-offset', 'gap before the outline', 'size'], ['outline-color', 'outline colour', 'colour'], ['outline-width', 'outline width', 'size'],
+    ['caret-color', 'typing mark colour', 'colour'], ['accent-color', 'tick colour', 'colour'], ['fill', 'drawing colour', 'colour'], ['stroke', 'drawing outline colour', 'colour'], ['stroke-width', 'drawing outline width', 'as'],
+    ['text-decoration', 'line on the text', 'as'], ['text-decoration-color', 'underline colour', 'colour'], ['text-decoration-thickness', 'underline thickness', 'size'], ['text-underline-offset', 'gap before the underline', 'size'],
+    ['text-indent', 'first line pushed in', 'size'], ['word-spacing', 'word spacing', 'size'], ['tab-size', 'tab width', 'as'], ['vertical-align', 'moved in its line', 'as'],
+    ['max-height', null, 'size', 'at most', 'tall'], ['min-width', null, 'size', 'at least', 'wide'],
+    ['scroll-margin-top', 'space above when scrolled to', 'size'], ['scroll-padding-top', 'scrolling stops short of the top by', 'size'],
+    ['cursor', 'cursor', 'as'], ['will-change', 'gets ready to change', 'as'], ['object-position', 'picture held at', 'as'], ['clip-path', 'cut to the shape', 'as'],
+    ['content', 'showing', 'as'], ['list-style', 'bullets', 'as'], ['list-style-type', 'bullet shape', 'as'], ['color-scheme', 'browser parts', 'as'], ['column-count', 'text columns', 'as'],
+    ['scrollbar-color', 'scrollbar colours', 'as'], ['counter-reset', 'starts the count', 'as'], ['counter-increment', 'adds to the count', 'as'], ['grid-template-areas', 'laid out as', 'as'], ['text-align-last', 'last line aligned', 'as'], ['container-name', 'named for its size rules', 'as'], ['src', 'loaded from', 'as'], ['font-display', 'while the font loads', 'as'], ['font-stretch', 'letter width', 'as'],
+    ['transition-duration', 'changes take', 'as'], ['transition-delay', 'changes wait', 'as'], ['transition-property', 'smoothly changes', 'as'], ['animation-duration', 'animation takes', 'as'], ['animation-delay', 'animation waits', 'as'],
+    ['animation-name', 'animation called', 'as'], ['animation-iteration-count', 'animation plays', 'as'], ['transform-origin', 'turns about', 'as'], ['perspective', 'depth', 'size'],
+  ].map(([prop, name, kind, pre, post]) => ({ prop, name, kind, pre, post }));
+  const CSS_PHRASES = new Map();   // the phrase, in lower case -> [property, value]
+  for (const [prop, vals] of Object.entries(CSS_SAY)) for (const [value, say] of Object.entries(vals)) if (!CSS_PHRASES.has(say.toLowerCase())) CSS_PHRASES.set(say.toLowerCase(), [prop, value]);
+  // longest name first, so "space inside at the top" isn't "space inside" with odd words after it
+  const CSS_NAMED = CSS_NAMES.filter(n => n.name).sort((a, b) => b.name.length - a.name.length).map(n => ({ ...n, re: new RegExp(`^${n.name}\\s+(.+)$`, 'i') }));
+
+  /* Text split at spaces (or another separator) outside brackets and quotes. */
+  function splitOut(s, sep) {
+    const out = []; let depth = 0, q = null, cur = '';
+    for (const c of String(s)) {
+      if (q) { cur += c; if (c === q) q = null; continue; }
+      if (c === '"' || c === "'") q = c;
+      if (c === '(' || c === '[') depth++; else if (c === ')' || c === ']') depth--;
+      if (!depth && !q && (sep === ' ' ? /\s/.test(c) : c === sep)) { if (cur.trim()) out.push(cur.trim()); cur = ''; } else cur += c;
+    }
+    if (cur.trim()) out.push(cur.trim());
+    return out;
+  }
+
+  /* Values in words: "the value gap" (a shared value), "100% minus 20px", "2vw but from 1rem to 2rem", "the smaller of
+     100% or 600px". As CSS: var(--gap), calc(…), clamp(…), min(…). */
+  const OPND = String.raw`(?:-?(?:\d+(?:\.\d+)?|\.\d+)(?:%|[a-z]+)?|var\(--[\w-]+(?:, [^(),]+)?\)|calc\([^()]*(?:\([^()]*\)[^()]*)*\)|env\([\w-]+\))(?![\w%.(])`;
+  const SUM = new RegExp(`${OPND}(?:\\s+(?:plus|minus|times|divided by)\\s+${OPND})+`, 'gi');
+  const CLAMP = new RegExp(`(${OPND})\\s+but\\s+from\\s+(${OPND})\\s+to\\s+(${OPND})`, 'gi');
+  const LEAST = new RegExp(`the\\s+(smaller|larger)\\s+of\\s+(${OPND})\\s+or\\s+(${OPND})`, 'gi');
+  const SIGNS = { plus: '+', minus: '-', times: '*', 'divided by': '/' };
+  const unplain = (text) => outsideQuotes(text, (t) => (!/\b(?:the value|plus|minus|times|divided by|but from|the smaller of|the larger of)\b/i.test(t) ? t : t
+    .replace(/\bthe value ([a-z][\w-]*) or else (-?[\d.]+(?:%|[a-z]+)?)/gi, (m, n, d) => `var(--${n}, ${d})`)
+    .replace(/\bthe value ([a-z][\w-]*)/gi, (m, n) => `var(--${n})`)
+    .replace(SUM, (m) => `calc(${m.replace(/\s+(plus|minus|times|divided by)\s+/gi, (x, w) => ` ${SIGNS[w.toLowerCase()]} `)})`)
+    .replace(CLAMP, (m, mid, lo, hi) => `clamp(${lo}, ${bare(mid)}, ${bare(hi)})`)
+    .replace(LEAST, (m, w, a, b) => `${/smaller/i.test(w) ? 'min' : 'max'}(${bare(a)}, ${bare(b)})`)));
+  const bare = (x) => { const m = String(x).match(/^calc\((.*)\)$/); return m ? m[1] : x; };   // a sum inside clamp( ) needs no calc( )
+  /* The other way: a CSS value in words, where it can be. */
+  function cssPlain(v) {
+    const words = (s) => s.replace(/\s+([-+*/])\s+/g, (m, o) => ` ${Object.keys(SIGNS).find(k => SIGNS[k] === o)} `);
+    return outsideQuotes(String(v), (t) => t
+      .replace(/\bclamp\(([^(),]+(?:\([^()]*\))?), ([^(),]+(?:\([^()]*\))?), ([^(),]+(?:\([^()]*\))?)\)/g, (m, lo, mid, hi) => `${words(mid)} but from ${lo} to ${words(hi)}`)
+      .replace(/\b(min|max)\(([^(),]+(?:\([^()]*\))?), ([^(),]+(?:\([^()]*\))?)\)/g, (m, w, a, b) => `the ${w === 'min' ? 'smaller' : 'larger'} of ${words(a)} or ${words(b)}`)
+      .replace(/\bcalc\(([^()]*(?:var\([^()]*\)[^()]*)*)\)/g, (m, x) => words(x))
+      .replace(/\bvar\(--([a-z][a-z0-9-]*), (-?[\d.]+(?:%|[a-z]+)?)\)/g, 'the value $1 or else $2')
+      .replace(/\bvar\(--([a-z][a-z0-9-]*)\)/g, 'the value $1'));
+  }
+  /* Sizes in words, each on its own: 16px is 16; a sum or a shared value keeps its units ("100% minus 20px"). */
+  const pxOff = (v) => splitOut(v, ' ').map(x => { const p = cssPlain(x); return p === x ? x.replace(/^(-?\d+(?:\.\d+)?)px$/, '$1') : p; }).join(' ');
+  /* A CSS colour in words: "the colour main", "black 90% see-through"; as written when there's nothing plainer. */
+  function plainColour(v) {
+    let m = v.match(/^var\(--([a-z][a-z0-9-]*)\)$/);
+    if (m) return `the colour ${m[1]}`;
+    if ((m = v.match(/^rgba\((\d+), (\d+), (\d+), (0?\.\d+)\)$/))) {
+      const [r, g, b] = m.slice(1, 4).map(Number), name = r + g + b === 0 ? 'black' : r + g + b === 765 ? 'white' : '#' + [r, g, b].map(x => x.toString(16).padStart(2, '0')).join('');
+      return `${name} ${+((1 - m[4]) * 100).toFixed(1)}% see-through`;
+    }
+    if (v === 'currentColor') return 'the text colour';
+    return v;
+  }
+
+  /* Grid columns and rows: "3 equal", "200px then 1 share", "as many as fit at 240px or more". */
+  const trackSay = (v) => {
+    let m;
+    if ((m = v.match(/^repeat\((\d+), 1fr\)$/))) return `${m[1]} equal columns`;
+    if ((m = v.match(/^repeat\(auto-(fit|fill), minmax\((.+), 1fr\)\)$/))) return `as many columns as fit at ${cssPlain(m[2])} or more${m[1] === 'fill' ? ' keeping empty ones' : ''}`;
+    return splitOut(v, ' ').map(t => ((m = t.match(/^(\d+(?:\.\d+)?)fr$/)) ? `${m[1]} ${m[1] === '1' ? 'share' : 'shares'}` : (m = t.match(/^minmax\((.+), (.+)\)$/)) ? `from ${trackSay(m[1])} up to ${trackSay(m[2])}` : t === 'auto' ? 'natural' : t === 'min-content' ? 'as narrow as fits' : t === 'max-content' ? 'as wide as its contents' : cssPlain(t))).join(' then ');
+  };
+  const trackCss = (s) => {
+    let m;
+    if ((m = s.match(/^(\d+) equal columns?$/i))) return `repeat(${m[1]}, 1fr)`;
+    if ((m = s.match(/^as many columns as fit at (.+?) or more( keeping empty ones)?$/i))) return `repeat(auto-${m[2] ? 'fill' : 'fit'}, minmax(${m[1]}, 1fr))`;
+    return s.split(/\s+then\s+/i).map(t => (m = t.match(/^from (.+) up to (.+)$/i)) ? `minmax(${trackCss(m[1])}, ${trackCss(m[2])})` : t.replace(/^as narrow as fits$/i, 'min-content').replace(/^as wide as its contents$/i, 'max-content').replace(/^(\d+(?:\.\d+)?) shares?$/i, '$1fr').replace(/^natural$/i, 'auto')).join(' ');
+  };
+
+  /* Shadows: "shadow 0 across 4 down blurred 12 in black 90% see-through", "inner …", "text …"; more joined with plus. */
+  const shadowSay = (prop, v) => {
+    const all = splitOut(v, ',').map(one => {
+      const kept = one.match(/^var\(--([a-z][a-z0-9-]*)\)$/);
+      if (kept) return `${prop === 'text-shadow' ? 'text ' : ''}shadow the value ${kept[1]}`;
+      const ws = splitOut(one, ' '), inner = ws[0] === 'inset'; if (inner) ws.shift();
+      const nums = []; while (ws.length && /^(?:-?[\d.]|var\(--(?!.*colou?r)|calc\()/.test(ws[0]) && nums.length < 4) nums.push(pxOff(ws.shift()));
+      if (nums.length < 2 || ws.length > 1 || (prop === 'text-shadow' && (inner || nums.length > 3))) return null;
+      return `${inner ? 'inner ' : ''}${prop === 'text-shadow' ? 'text ' : ''}shadow ${nums[0]} across ${nums[1]} down${nums[2] != null ? ` blurred ${nums[2]}` : ''}${nums[3] != null ? ` spread ${nums[3]}` : ''}${ws.length ? ` in ${plainColour(ws[0])}` : ''}`;
+    });
+    return all.every(Boolean) ? all.join(' along with ') : null;
+  };
+  const SHADOW = /^(inner )?(text )?shadow\s+(\S+|var\(.+?\)|calc\(.+?\))\s+across\s+(\S+|calc\(.+?\))\s+down(?:\s+blurred\s+(\S+|calc\(.+?\)))?(?:\s+spread\s+(\S+|calc\(.+?\)))?(?:\s+in\s+(.+))?$/i;
+  function shadowCss(part, inf) {
+    const all = part.split(/\s+along with\s+/i).map(s => s.match(SHADOW) || s.match(/^()(text )?shadow (var\(--[\w-]+\))$/i));
+    if (!all.every(Boolean)) return null;
+    const text = !!all[0][2];
+    return [text ? 'text-shadow' : 'box-shadow', all.map(m => [m[1] ? 'inset' : null, ...m.slice(3, 7).filter(x => x != null).map(x => unit(x, inf)), m[7] ? color(m[7], inf) : null].filter(Boolean).join(' ')).join(', ')];
+  }
+
+  /* Movement: "moved up 2 then turned 45deg then 1.05 times the size". */
+  const MOVES = [
+    [/^translateY\(-([\d.][^(),]*)\)$/, (m) => `moved up ${pxOff(m[1])}`, /^moved up (.+)$/i, (m, u) => `translateY(-${u(m[1])})`],
+    [/^translateY\(([^(),]+)\)$/, (m) => `moved down ${pxOff(m[1])}`, /^moved down (.+)$/i, (m, u) => `translateY(${u(m[1])})`],
+    [/^translateX\(-([\d.][^(),]*)\)$/, (m) => `moved left ${pxOff(m[1])}`, /^moved left (.+)$/i, (m, u) => `translateX(-${u(m[1])})`],
+    [/^translateX\(([^(),]+)\)$/, (m) => `moved right ${pxOff(m[1])}`, /^moved right (.+)$/i, (m, u) => `translateX(${u(m[1])})`],
+    [/^translate\(([^(),]+), ([^(),]+)\)$/, (m) => `moved ${pxOff(m[1])} across by ${pxOff(m[2])} down`, /^moved (\S+) across by (\S+) down$/i, (m, u) => `translate(${u(m[1])}, ${u(m[2])})`],
+    [/^rotate\(([^(),]+)\)$/, (m) => `turned ${m[1]}`, /^turned (\S+)$/i, (m) => `rotate(${m[1]})`],
+    [/^scale\(([\d.]+)\)$/, (m) => `${m[1]} times the size`, /^([\d.]+) times the size$/i, (m) => `scale(${m[1]})`],
+    [/^scaleX\((-?[\d.]+)\)$/, (m) => `${m[1]} times the width`, /^(-?[\d.]+) times the width$/i, (m) => `scaleX(${m[1]})`],
+    [/^scaleY\((-?[\d.]+)\)$/, (m) => `${m[1]} times the height`, /^(-?[\d.]+) times the height$/i, (m) => `scaleY(${m[1]})`],
+    [/^skewX\(([^(),]+)\)$/, (m) => `slanted ${m[1]}`, /^slanted (\S+)$/i, (m) => `skewX(${m[1]})`],
+  ];
+  const moveSay = (v) => { const all = splitOut(v, ' ').map(f => { for (const [re, say] of MOVES) { const m = f.match(re); if (m) return say(m); } return null; }); return all.length && all.every(Boolean) ? all.join(' then ') : null; };
+  const moveCss = (part, inf) => { const all = part.split(/\s+then\s+/i).map(f => { for (const [, , re, css] of MOVES) { const m = f.match(re); if (m) return css(m, (x) => unit(x, inf)); } return null; }); return all.every(Boolean) ? all.join(' ') : null; };
+
+  /* Effects on a picture, or on what's behind: "blurred 8", "brightness 1.1 then blurred 2", "behind it blurred 8". */
+  const effectSay = (v) => { const all = splitOut(v, ' ').map(f => { const d = f.match(/^drop-shadow\((.+)\)$/), sh = d && shadowSay('box-shadow', d[1]); if (d) return sh ? 'cast ' + sh : null; const m = f.match(/^(blur|brightness|contrast|saturate|grayscale|sepia|invert|hue-rotate|opacity)\(([^(),]+)\)$/); return m ? (m[1] === 'blur' ? `blurred ${pxOff(m[2])}` : `${EFFECTS[m[1]]} ${m[2]}`) : null; }); return all.length && all.every(Boolean) ? all.join(' then ') : null; };
+  const EFFECTS = { brightness: 'brightness', contrast: 'contrast', saturate: 'colour strength', grayscale: 'greyness', sepia: 'old photo look', invert: 'colours swapped', 'hue-rotate': 'colours turned', opacity: 'solidness' };
+  const EFFECT_WORDS = Object.entries(EFFECTS).map(([fn, w]) => [fn, new RegExp(`^${w} (\\S+)$`, 'i')]);
+  const effectCss = (part, inf) => { const all = part.split(/\s+then\s+/i).map(f => { if (/^cast shadow /i.test(f)) { const d = shadowCss(f.replace(/^cast /i, ''), inf); return d && `drop-shadow(${d[1]})`; } let m = f.match(/^blurred (\S+)$/i); if (m) return `blur(${unit(m[1], inf)})`; for (const [fn, re] of EFFECT_WORDS) if ((m = f.match(re))) return `${fn}(${m[1]})`; return null; }); return all.every(Boolean) ? all.join(' ') : null; };
+
+  /* Changes over time: "animates background over 0.2s gently along with text colour over 0.2s"; "plays spin over 1s steadily forever". */
+  const PACE = { ease: 'gently', linear: 'steadily', 'ease-in': 'starting slowly', 'ease-out': 'ending slowly', 'ease-in-out': 'slow at both ends' };
+  const CHANGES = { all: 'everything', color: 'text colour', transform: 'movement', 'box-shadow': 'shadow', 'background-color': 'fill colour', 'border-color': 'border colour', opacity: 'see-through amount' };
+  const paceOf = (w) => PACE[w] || (/^(?:cubic-bezier|steps)\(/.test(w) ? `paced by ${w}` : null);
+  const PACES = `${Object.values(PACE).join('|')}|paced by \\S+\\(.+?\\)`;
+  const paceCss = (s) => (/^paced by /i.test(s) ? s.replace(/^paced by /i, '') : Object.keys(PACE).find(k => PACE[k] === s.toLowerCase()));
+  const TIME = String.raw`(?:[\d.]+m?s|var\(--[\w-]+\))`, isTime = (w) => new RegExp(`^${TIME}$`).test(w);
+  const transitionSay = (v) => {
+    const all = splitOut(v, ',').map(one => {
+      const ws = splitOut(one, ' ');
+      if (!/^[a-z-]+$/.test(ws[0] || '') || !isTime(ws[1] || '')) return null;
+      let s = `${CHANGES[ws[0]] || ws[0]} over ${cssPlain(ws[1])}`, k = 2;
+      if (ws[k] && paceOf(ws[k])) s += ' ' + paceOf(ws[k++]);
+      if (ws[k] && isTime(ws[k])) s += ` after ${cssPlain(ws[k++])}`;
+      return k === ws.length ? s : null;
+    });
+    return all.every(Boolean) ? 'animates ' + all.join(' along with ') : null;
+  };
+  const ONE_CHANGE = new RegExp(`^(.+?) over (${TIME})(?: (${PACES}))?(?: after (${TIME}))?$`, 'i');
+  function transitionCss(part) {
+    const all = part.replace(/^animates\s+/i, '').split(/\s+along with\s+/i).map(s => s.match(ONE_CHANGE));
+    if (!all.every(Boolean)) return null;
+    return all.map(m => [Object.keys(CHANGES).find(k => CHANGES[k] === m[1].toLowerCase()) || m[1], m[2], m[3] && paceCss(m[3]), m[4]].filter(Boolean).join(' ')).join(', ');
+  }
+  const PLAY_WAYS = { infinite: 'forever', alternate: 'there then back', reverse: 'backwards', forwards: 'keeping its end look', backwards: 'taking its start look early', both: 'keeping both its start or end look' };
+  const animationSay = (v) => {
+    const all = splitOut(v, ',').map(one => {
+      const ws = splitOut(one, ' ');
+      if (!/^[a-z][\w-]*$/i.test(ws[0] || '') || !isTime(ws[1] || '')) return null;
+      let s = `${ws[0]} over ${cssPlain(ws[1])}`, k = 2;
+      if (ws[k] && paceOf(ws[k])) s += ' ' + paceOf(ws[k++]);
+      if (ws[k] && isTime(ws[k])) s += ` after ${cssPlain(ws[k++])}`;
+      for (; k < ws.length; k++) { if (PLAY_WAYS[ws[k]]) s += ' ' + PLAY_WAYS[ws[k]]; else if (/^\d+$/.test(ws[k])) s += ` for ${ws[k]} rounds`; else return null; }
+      return s;
+    });
+    return all.every(Boolean) ? 'plays ' + all.join(' along with ') : null;
+  };
+  const ONE_PLAY = new RegExp(`^(\\S+) over (${TIME})(?: (${PACES}))?(?: after (${TIME}))?((?: (?:${Object.values(PLAY_WAYS).join('|')}|for \\d+ rounds?))*)$`, 'i');
+  function animationCss(part) {
+    const all = part.replace(/^plays\s+/i, '').split(/\s+along with\s+/i).map(s => s.match(ONE_PLAY));
+    if (!all.every(Boolean)) return null;
+    const ways = (s) => [...String(s || '').matchAll(new RegExp(`${Object.values(PLAY_WAYS).join('|')}|for (\\d+) rounds?`, 'gi'))].map(x => x[1] || Object.keys(PLAY_WAYS).find(k => PLAY_WAYS[k] === x[0].toLowerCase()));
+    return all.map(m => [m[1], m[2], m[3] && paceCss(m[3]), m[4], ...ways(m[5])].filter(Boolean).join(' ')).join(', ');
+  }
+
+  /* One phrase of the vocabulary -> [[property, value]], or null when it isn't one. */
+  const NOT_PLAIN = new Set();   // phrases already known not to be in it: a page is compiled again at every pause in typing
+  function plainStyle(part, inf) {
+    if (NOT_PLAIN.has(part)) return null;
+    const got = readStyle(part, inf);
+    if (!got) { if (NOT_PLAIN.size > 5000) NOT_PLAIN.clear(); NOT_PLAIN.add(part); }
+    return got;
+  }
+  function readStyle(part, inf) {
+    const must = part.match(/^(.+?)\s+no matter what$/i);
+    if (must) { note(inf, '`!important` makes this win over other rules for the same thing.'); return cssProps(must[1], inf).map(([p, v]) => [p, v + ' !important']); }
+    const known = CSS_PHRASES.get(part.toLowerCase().replace(/\s+/g, ' '));
+    if (known) return [known.slice()];
+    let m, v;
+    if ((m = part.match(/^shared colou?r\s+([a-z][\w-]*)\s+(?:is\s+)?(.+)$/i))) return [[`--${m[1]}`, color(m[2], inf)]];
+    if ((m = part.match(/^shared value\s+([a-z][\w-]*)\s+(?:is\s+)?(.+)$/i))) return [[`--${m[1]}`, m[2]]];
+    if ((m = part.match(/^lettering (.+?) high(?: on lines (.+?))?(?: weight (\d{3}|bold))?( in italics)? using (.+)$/i))) return [['font', `${m[4] ? 'italic ' : ''}${m[3] ? m[3] + ' ' : ''}${unit(m[1], inf)}${m[2] ? '/' + m[2] : ''} ${splitOr(m[5]).join(', ')}`]];
+    if ((m = part.match(/^fonts\s+(.+)$/i))) return [['font-family', splitOr(m[1]).join(', ')]];
+    if ((m = part.match(/^background (picture of a )?gradient(?: at (-?[\d.]+(?:deg|turn))| going (to (?:top|bottom|left|right)(?: (?:left|right))?))? from (.+)$/i))) {   // each colour with where it is: "navy at 20%"
+      const ends = m[4].match(/^(.+) to (.+)$/i);
+      if (ends) {
+        const cs = [...ends[1].split(/\s+through\s+/i), ends[2]].map(x => { const at = x.match(/^(.+) at (-?[\d.]+(?:%|px))$/i); return at ? `${color(at[1], inf)} ${at[2]}` : color(x, inf); });
+        return [[m[1] ? 'background-image' : 'background', `linear-gradient(${m[2] || m[3] ? (m[2] || m[3]) + ', ' : ''}${cs.join(', ')})`]];
+      }
+    }
+    if ((m = part.match(/^at most\s+(.+?)\s+tall$/i))) return [['max-height', sizeOf(m[1], inf)]];
+    if ((m = part.match(/^at least\s+(.+?)\s+wide$/i))) return [['min-width', sizeOf(m[1], inf)]];
+    if (/^(?:\d+ equal columns?|as many columns as fit at .+ or more(?: keeping empty ones)?)$/i.test(part)) return [['grid-template-columns', trackCss(part)]];
+    if ((m = part.match(/^across (\d+) columns?$/i))) return [['grid-column', `span ${m[1]}`]];
+    if ((m = part.match(/^down (\d+) rows?$/i))) return [['grid-row', `span ${m[1]}`]];
+    if (/^(?:inner )?(?:text )?shadow\s+(?:\S.*\sdown\b|var\()/i.test(part) && (v = shadowCss(part, inf))) return [v];
+    if (/^animates\s/i.test(part) && (v = transitionCss(part))) return [['transition', v]];
+    if (/^plays\s/i.test(part) && (v = animationCss(part))) return [['animation', v]];
+    if (/^behind it\s/i.test(part) && (v = effectCss(part.replace(/^behind it\s+/i, ''), inf))) return [['backdrop-filter', v]];
+    if ((v = moveCss(part, inf))) return [['transform', v]];
+    if ((v = effectCss(part, inf))) return [['filter', v]];
+    for (const n of CSS_NAMED) {
+      if (!(m = part.match(n.re))) continue;
+      const x = m[1].trim();
+      if (n.prop === 'cursor' && !/^[a-z-]+$/i.test(x)) continue;
+      if (n.prop === 'background-image' && !/\(/.test(x)) continue;   // a picture's file: cssProps has that
+      return [[n.prop, n.kind === 'colour' ? color(x, inf) : n.kind === 'size' ? sizeOf(x, inf) : n.kind === 'sizes' ? sizes(x, inf) : n.kind === 'tracks' ? trackCss(x) : x]];
+    }
+    return null;
+  }
+  const splitOr = (s) => { const hidden = []; return s.replace(/"[^"]*"|'[^']*'/g, (q) => `\u0001${hidden.push(q) - 1}\u0001`).split(/\s+or\s+/i).map(x => x.trim().replace(/\u0001(\d+)\u0001/g, (m, i) => hidden[+i])); };
+
+  // the phrases cssProps has always had, for a value that has words of its own ("rounded corners the value radius")
+  const OLDER = { 'font-size': 'text size …', 'border-radius': 'rounded corners …', padding: 'space inside …', margin: 'space around …', width: 'width …', height: 'height …', gap: 'gap …', 'letter-spacing': 'letter spacing …', 'line-height': 'line height …', 'max-width': 'at most … wide', 'min-height': 'at least … tall' };
+  /* The ways to say one CSS property and value, plainest first (none are checked here: see stylePhrase in lang/convert.js). */
+  function sayStyles(prop, value) {
+    const out = [], v = cssPlain(value), c = plainColour(value), own = (CSS_SAY[prop] || {})[value];
+    if (own) out.push(own);
+    const custom = prop.match(/^--([a-z][a-z0-9-]*)$/);
+    if (custom) { if (/^#[0-9a-f]{3,8}$|^rgba?\(|^hsla?\(/i.test(value) || NAMED.has(value.toLowerCase())) out.push(`shared colour ${custom[1]} ${c}`); out.push(`shared value ${custom[1]} ${v}`); }
+    if (prop === 'color') out.push(`text colour ${c}`);
+    if (prop === 'background') out.push(`background ${c}`);
+    const grad = /^background(?:-image)?$/.test(prop) && value.match(/^linear-gradient\((.+)\)$/);
+    if (grad) {
+      const xs = splitOut(grad[1], ','), way = /^(?:-?[\d.]+(?:deg|turn)|to [a-z ]+)$/.test(xs[0]) ? xs.shift() : null;
+      const cs = xs.map(x => { const w = splitOut(x, ' '); return w.length === 1 ? plainColour(w[0]) : w.length === 2 && /^-?[\d.]+(?:%|px)$/.test(w[1]) ? `${plainColour(w[0])} at ${w[1]}` : null; });
+      if (cs.length > 1 && cs.every(Boolean)) out.push(`background ${prop === 'background' ? '' : 'picture of a '}gradient${way ? (/^to /.test(way) ? ' going ' + way : ' at ' + way) : ''} from ${cs[0]}${cs.slice(1, -1).map(x => ' through ' + x).join('')} to ${cs[cs.length - 1]}`);
+    }
+    if (prop === 'box-shadow' || prop === 'text-shadow') { const s = shadowSay(prop, value); if (s) out.push(s); }
+    if (prop === 'transition') { const s = transitionSay(value); if (s) out.push(s); }
+    if (prop === 'animation') { const s = animationSay(value); if (s) out.push(s); }
+    if (prop === 'transform') { const s = moveSay(value); if (s) out.push(s); }
+    if (prop === 'filter' || prop === 'backdrop-filter') { const s = effectSay(value); if (s) out.push((prop === 'filter' ? '' : 'behind it ') + s); }
+    if (prop === 'font') { const m = value.match(/^(italic )?(?:(\d{3}|bold) )?([\d.]+[a-z%]+|var\(--[^()]+\))(?:\/([\d.]+[a-z%]*|var\(--[^()]+\)))? (.+)$/); if (m) out.push(`lettering ${pxOff(m[3])} high${m[4] ? ` on lines ${cssPlain(m[4])}` : ''}${m[2] ? ` weight ${m[2]}` : ''}${m[1] ? ' in italics' : ''} using ${splitOut(m[5], ',').map(cssPlain).join(' or ')}`); }
+    if (prop === 'font-family') { const fs = splitOut(value, ','); if (!(fs.length === 2 && /^"[^"]+"$/.test(fs[0]) && /^(?:serif|sans-serif|monospace)$/.test(fs[1]))) out.push(`fonts ${fs.map(cssPlain).join(' or ')}`); }
+    const span = value.match(/^span (\d+)$/);
+    if (span && prop === 'grid-column') out.push(`across ${span[1]} column${span[1] === '1' ? '' : 's'}`);
+    if (span && prop === 'grid-row') out.push(`down ${span[1]} row${span[1] === '1' ? '' : 's'}`);
+    const line = prop.match(/^(border|outline)(?:-(top|bottom|left|right))?$/);
+    if (line) { const ws = splitOut(value, ' '); if (ws.length === 3) out.push(`${line[2] ? line[2] + ' ' : ''}${line[1]} ${pxOff(ws[0])} ${ws[1]} ${plainColour(ws[2])}`); }
+    if (prop === 'grid-template-columns' && /^repeat\(/.test(value)) { const s = trackSay(value); if (/columns/.test(s)) out.push(s); }
+    if (OLDER[prop] && v !== value) out.push(OLDER[prop].replace('…', pxOff(value)));
+    for (const n of CSS_NAMES) {
+      if (n.prop !== prop) continue;
+      const x = n.kind === 'colour' ? c : n.kind === 'size' || n.kind === 'sizes' ? pxOff(value) : n.kind === 'tracks' ? trackSay(value) : v;
+      out.push(n.name ? `${n.name} ${x}` : `${n.pre} ${x} ${n.post}`);
+    }
+    return out;
+  }
+
   /* "background navy, rounded corners 8, shadow" -> [[prop, value], ...] */
   function cssProps(text, inf) {
     const out = [], parts = [];
-    for (const part of splitItems(outsideQuotes(text, (t) => t.replace(/\s+and\s+(?=[a-z])/gi, ', ')))) {
+    text = unplain(text);
+    // a shared value takes the rest of the line, commas and all
+    const rest = text.trim().match(/^(--[a-z][\w-]*\s*:|shared value\s)/i);
+    for (const part of rest ? [text.trim()] : splitItems(outsideQuotes(text, (t) => t.replace(/\s+and\s+(?=[a-z])/gi, ', ')))) {
       const prev = parts[parts.length - 1], pm = prev && prev.match(/^(-{0,2}[a-z][a-z0-9-]*)\s*:\s/i);
       if (pm && COMMA_LISTS.has(pm[1].toLowerCase()) && carriesOn(part.trim())) {
         parts[parts.length - 1] = prev.replace(/\.$/, '') + ', ' + part.trim();
@@ -1246,6 +1639,7 @@
     for (let part of parts) {
       part = part.trim().replace(/\.$/, '');
       let m;
+      if (/^shared value\s/i.test(part) || !/^-{0,2}[a-z][a-z0-9-]*\s*:\s/i.test(part)) { const said = plainStyle(part, inf); if (said) { out.push(...said); continue; } }
       if ((m = part.match(/^(-{0,2}[a-z][a-z0-9-]*)\s*:\s+(.+)$/i)) && isCssProp(m[1].toLowerCase())) { out.push([m[1].toLowerCase(), m[2].trim()]); checkRaw(m[1].toLowerCase(), m[2], inf); note(inf, `${code(m[1])} is written as plain CSS.`); continue; }
       if ((m = part.match(/^background (?:a )?gradient(?:\s+at\s+(-?\d+(?:\.\d+)?deg))?\s+from\s+(.+?)((?:\s+through\s+.+?)*)\s+to\s+(.+)$/i))) {   // "background gradient from #fff3e0 to #ffe0b2"
         const cs = [m[2], ...m[3].split(/\s+through\s+/i).filter(s => s.trim()), m[4]].map(c => color(c.trim(), inf));
@@ -1369,8 +1763,147 @@
   // a name as a CSS selector: #name, or [id="…"] for one a # can't take (a space in it)
   const idSel = (id) => (/^-?[A-Za-z_][\w-]*$/.test(id) ? '#' + id : `[id="${String(id).replace(/["\\]/g, '\\$&')}"]`);
 
+  /* ---------- What to style, in words: "links inside group nav", both ways ---------- */
+  /* "A inside B" is B A in CSS, "directly inside" B > A, "right after" B + A, "somewhere after" B ~ A. Words after a
+     thing narrow it: "in group open", "that is first", "while hovered", "with type "text"". */
+  const NEST = { ' ': 'inside', '>': 'directly inside', '+': 'right after', '~': 'somewhere after' };
+  const THAT = { ':first-child': 'first', ':last-child': 'last', ':only-child': 'on its own', ':nth-child(even)': 'even', ':nth-child(odd)': 'odd', ':first-of-type': 'the first of its kind', ':last-of-type': 'the last of its kind', ':empty': 'empty', ':root': 'the whole document' };
+  const WHILE = { ':hover': 'hovered', ':active': 'clicked', ':focus': 'focused', ':focus-visible': 'focused with the keyboard', ':focus-within': 'focus is inside', ':checked': 'selected', ':disabled': 'disabled', ':enabled': 'usable', ':visited': 'visited', ':invalid': 'filled in wrongly', ':valid': 'filled in right', ':required': 'required', ':placeholder-shown': 'still unfilled', ':target': 'jumped to', '[open]': 'open' };
+  const PIECES = { '::before': 'the piece before', '::after': 'the piece after', '::placeholder': 'the hint of', '::selection': 'the selected text of', '::marker': 'the bullet of', '::first-letter': 'the first letter of', '::first-line': 'the first line of', '::backdrop': 'the backdrop of', '::-webkit-scrollbar': 'the scrollbar of', '::-webkit-scrollbar-thumb': 'the scrollbar handle of', '::-webkit-scrollbar-track': 'the scrollbar track of' };
+  const ATTR_FLAGS = 'disabled|checked|hidden|required|readonly|selected|multiple|controls|href|title|alt|(?:aria|data)-[a-z-]+';
+  const ATTR_OPS = { '=': '', '^=': 'starting ', '$=': 'ending ', '*=': 'containing ' };
+  const invert = (o) => Object.fromEntries(Object.entries(o).map(([a, b]) => [b, a]));
+  const THAT_CSS = invert(THAT), WHILE_CSS = invert(WHILE), PIECE_CSS = invert(PIECES), NEST_CSS = invert(NEST);
+  // the words that narrow a thing, at the end of what's said about it
+  const NARROW = [
+    [/^(.+?) (not )?in group ([a-z][\w-]*)$/i, (m) => (m[2] ? `:not(.${m[3]})` : `.${m[3]}`)],
+    [new RegExp(`^(.+) that (?:is|are) (not )?(${Object.values(THAT).join('|')})$`, 'i'), (m) => { const c = THAT_CSS[m[3].toLowerCase()]; return m[2] ? `:not(${c})` : c; }],
+    [/^(.+) that (?:is|are) number (\d+)$/i, (m) => `:nth-child(${m[2]})`],
+    [/^(.+) that (?:is|are) every (\d+)(?:st|nd|rd|th)$/i, (m) => `:nth-child(${m[2]}n)`],
+    [/^(.+) at places (-?\d*n(?:\s*[+-]\s*\d+)?)$/i, (m) => `:nth-child(${m[2]})`],
+    [new RegExp(`^(.+) while (not )?(${Object.values(WHILE).sort((a, b) => b.length - a.length).join('|')})$`, 'i'), (m) => { const c = WHILE_CSS[m[3].toLowerCase()]; return m[2] ? `:not(${c})` : c; }],
+    [/^(.+) with ([a-z][a-z-]*) (starting |ending |containing )?("[^"]*")$/i, (m) => `[${m[2]}${Object.keys(ATTR_OPS).find(k => ATTR_OPS[k] === (m[3] || '').toLowerCase())}${m[4]}]`],
+    [new RegExp(`^(.+) with (${ATTR_FLAGS})$`, 'i'), (m) => `[${m[2]}]`],
+  ];
+  const SAYS_WHICH = /\s(?:inside|right after|somewhere after|in group|that (?:is|are)|at places|while|with [a-z-]+(?:\s+(?:starting|ending|containing))?\s*(?:"|$)|with [a-z-]+ (?:inside|while|that|in group)|and)\s?|^the (?:piece|hint|selected text|bullet|first l|backdrop|scrollbar)|^the whole document$|^what matches /i;
+  /* The CSS selector for words like that, or null when they aren't any. atom(name): the selector of a plain name. */
+  function wordsToSelector(n, atom) {
+    const quoted = [];
+    const hide = (s) => s.replace(/"[^"]*"/g, (q) => `"\u0002${quoted.push(q) - 1}\u0002"`), show = (s) => s.replace(/"\u0002(\d+)\u0002"/g, (m, i) => quoted[+i]);
+    const one = (s) => {
+      s = s.trim();
+      let m;
+      if (/^the whole document$/i.test(s)) return ':root';
+      const alone = Object.keys(PIECES).find(k => PIECES[k].replace(/ of$/, '') === s.toLowerCase());
+      if (alone) return alone;
+      if ((m = s.match(/^(.+?) (inside|directly inside|right after|somewhere after) (.+)$/i))) {
+        let a = m[1], how = m[2].toLowerCase();
+        if (/ directly$/i.test(a)) { a = a.replace(/ directly$/i, ''); how = 'directly inside'; }
+        if (!/ while focus is$/i.test(a)) {
+          const x = one(a), y = one(m[3]);
+          if (x == null || y == null) return null;
+          return NEST_CSS[how] === ' ' ? `${y} ${x}` : `${y} ${NEST_CSS[how]} ${x}`;
+        }
+      }
+      if ((m = s.match(new RegExp(`^(${Object.values(PIECES).join('|')}) (.+)$`, 'i')))) { const x = one(m[2]); return x == null ? null : x + PIECE_CSS[m[1].toLowerCase()]; }
+      for (const [re, css] of NARROW) if ((m = s.match(re))) { const x = one(m[1]); return x == null ? null : (x === '*' ? '' : x) + css(m); }
+      return atom(show(s));
+    };
+    if (/^what matches /i.test(n)) return n.replace(/^what matches\s+/i, '');
+    const parts = hide(n).split(/\s*,\s*(?:and\s+)?|\s+and\s+/i).map(one);
+    return parts.some(p => p == null) ? null : show(parts.join(', '));
+  }
+  /* A CSS selector in those words, or null. name(kind, x): how a tag, group or id is said ('tag' | 'group' | 'id'). */
+  function selectorWords(sel, name) {
+    const compound = (c) => {
+      const bits = c.match(/::?[a-z-]+(?:\((?:[^()]|\([^()]*\))*\))?|\[[^\]]*\]|[.#][\w-]+|^\*|^[a-z][\w-]*/gi);
+      if (!bits || bits.join('') !== c) return null;
+      let piece = '', said, m;
+      if (PIECES[bits[bits.length - 1]]) piece = PIECES[bits.pop()];
+      if (!bits.length) return / of$/.test(piece) ? piece.replace(/ of$/, '') : null;
+      const b = bits[0];
+      if (b === ':root' && bits.length === 1) said = 'the whole document';
+      else {
+        if (/^[a-z*]/i.test(b)) said = name('tag', bits.shift()); else if (b[0] === '#') said = name('id', bits.shift().slice(1)); else if (b[0] === '.') said = name('group', bits.shift().slice(1)); else said = 'everything';
+        if (!said) return null;
+        const is = isMany(said) ? 'are' : 'is';
+        for (const x of bits) {
+          const not = x.match(/^:not\((.+)\)$/), y = not ? not[1] : x, no = not ? 'not ' : '';
+          if ((m = y.match(/^\.([a-z][\w-]*)$/))) said += ` ${no}in group ${m[1]}`;
+          else if (THAT[y] && y !== ':root') said += ` that ${is} ${no}${THAT[y]}`;
+          else if (WHILE[y] && !(no && y === ':focus-within')) said += ` while ${no}${WHILE[y]}`;
+          else if (no) return null;
+          else if ((m = y.match(/^:nth-child\((\d+)\)$/))) said += ` that ${is} number ${m[1]}`;
+          else if ((m = y.match(/^:nth-child\((\d+)n\)$/))) said += ` that ${is} every ${m[1]}${/1[123]$/.test(m[1]) ? 'th' : ({ 1: 'st', 2: 'nd', 3: 'rd' })[m[1].slice(-1)] || 'th'}`;
+          else if ((m = y.match(/^:nth-child\((-?\d*n(?:\s*[+-]\s*\d+)?)\)$/))) said += ` at places ${m[1]}`;
+          else if ((m = y.match(/^\[([a-z][a-z-]*)([\^$*]?=)("[^"]*")\]$/i))) said += ` with ${m[1]} ${ATTR_OPS[m[2]]}${m[3]}`;
+          else if ((m = y.match(new RegExp(`^\\[(${ATTR_FLAGS})\\]$`)))) said += ` with ${m[1]}`;
+          else return null;
+        }
+      }
+      return piece ? `${piece} ${said}` : said;
+    };
+    const list = splitItems(sel).map(s => {
+      const toks = []; let depth = 0, cur = '', how = null;
+      const end = () => { if (cur) { toks.push({ how, c: cur }); cur = ''; how = null; } };
+      for (const ch of s.trim()) {
+        if ('(['.includes(ch)) depth++; else if (')]'.includes(ch)) depth--;
+        if (!depth && /[\s>+~]/.test(ch)) { end(); if (/\S/.test(ch)) how = ch; else how = how || ' '; } else cur += ch;
+      }
+      end();
+      if (!toks.length || (toks[0].how && toks[0].how !== ' ')) return null;
+      let out = compound(toks[0].c);
+      for (const t of toks.slice(1)) { const c = compound(t.c); if (c == null || out == null) return null; out = `${c} ${NEST[t.how]} ${out}`; }
+      return out;
+    });
+    return list.every(Boolean) ? list.join(' and ') : null;
+  }
+  // more than one of them ("links are", "group card is")
+  const isMany = (said) => /^(?:every )?(?:[a-z-]+ )?(?:buttons|headings|links|paragraphs|pictures|boxes|lists|items|sections|forms|labels|inputs|rows|cells|drop-downs|blocks|tables)$/i.test(String(said).split(/ (?:inside|directly|right after|somewhere|in group|not in|that|while|with|at places) ?/)[0]);
+
+  /* Which screens and settings a block of styles is for, in words <-> the @ line. */
+  const MEDIA = [
+    ['in dark mode', '@media (prefers-color-scheme: dark)', 'when the device is set to dark mode'], ['in light mode', '@media (prefers-color-scheme: light)', 'when the device is set to light mode'],
+    ['when less movement is wanted', '@media (prefers-reduced-motion: reduce)', 'when someone has asked their device for less movement'], ['when movement is fine', '@media (prefers-reduced-motion: no-preference)', 'unless someone has asked for less movement'],
+    ['when printed', '@media print', 'on paper'], ['on devices with a mouse', '@media (hover: hover)', 'where things can be pointed at without touching'], ['on touch screens', '@media (hover: none)', 'where there is no mouse to point with'],
+    ['on screens held sideways', '@media (orientation: landscape)', 'while the screen is wider than it is tall'], ['on screens held upright', '@media (orientation: portrait)', 'while the screen is taller than it is wide'],
+  ];
+  function atRuleCss(s, inf) {
+    const t = s.replace(/\s*:$/, ''), w = MEDIA.find(m => m[0] === t.toLowerCase());
+    let m;
+    if (w) { note(inf, `Styles indented under this apply ${w[2]}.`); return w[1]; }
+    if ((m = t.match(/^on screens between\s+(\S+)\s+(?:and|to)\s+(\S+)(?:\s+wide)?$/i))) { note(inf, 'Styles indented under this only apply on screens of those widths (a media query).'); return `@media (min-width: ${unit(m[1], inf)}) and (max-width: ${unit(m[2], inf)})`; }
+    if ((m = t.match(/^on a screen (narrower|wider) than\s+(\S+)$/i))) { note(inf, 'Only on a screen of that width, not on paper (a media query).'); return `@media screen and (${/narrower/i.test(m[1]) ? 'max' : 'min'}-width: ${unit(m[2], inf)})`; }
+    if ((m = t.match(/^when its container is (narrower|wider) than\s+(\S+)$/i))) { note(inf, 'Goes by the size of the box it is in, not the screen (a container query).'); return `@container (${/narrower/i.test(m[1]) ? 'max' : 'min'}-width: ${unit(m[2], inf)})`; }
+    if ((m = t.match(/^if the browser can use\s+(.+)$/i))) { note(inf, 'Styles indented under this apply only in browsers that know it.'); return `@supports ${m[1]}`; }
+    if ((m = t.match(/^when the screen matches\s+(.+)$/i))) { note(inf, 'A media query, as CSS writes it.'); return `@media ${m[1]}`; }
+    if ((m = t.match(/^define animation\s+([a-z][\w-]*)$/i))) { note(inf, `The steps of an animation. Use it with "plays ${m[1]} over 1s".`); return `@keyframes ${m[1]}`; }
+    return null;
+  }
+  function atRuleWords(at) {
+    const w = MEDIA.find(m => m[1] === at);
+    let m;
+    if (w) return w[0];
+    if ((m = at.match(/^@media \((max|min)-width: (\d+(?:\.\d+)?(?:px|em|rem))\)$/))) return `on screens ${m[1] === 'max' ? 'narrower' : 'wider'} than ${m[2]}`;
+    if ((m = at.match(/^@media \(min-width: (\d+(?:\.\d+)?(?:px|em|rem))\) and \(max-width: (\d+(?:\.\d+)?(?:px|em|rem))\)$/))) return `on screens between ${m[1]} to ${m[2]} wide`.replace(' to ', ' and ');
+    if ((m = at.match(/^@media (?:only )?screen and \((max|min)-width: (\d+(?:\.\d+)?(?:px|em|rem))\)$/)) && !/only/.test(at)) return `on a screen ${m[1] === 'max' ? 'narrower' : 'wider'} than ${m[2]}`;
+    if ((m = at.match(/^@container \((max|min)-width: (\S+)\)$/))) return `when its container is ${m[1] === 'max' ? 'narrower' : 'wider'} than ${m[2]}`;
+    if ((m = at.match(/^@supports (\(.+)$/))) return `if the browser can use ${m[1]}`;
+    if ((m = at.match(/^@keyframes ([a-z][\w-]*)$/i))) return `define animation ${m[1]}`;
+    if ((m = at.match(/^@media (.+)$/))) return `when the screen matches ${m[1]}`;
+    return null;
+  }
+  /* The steps inside "define animation …": "at the start", "at 50%", "at 0% and 100%", "at the end". */
+  const STEP_LINE = /^at (the start|the end|\d+(?:\.\d+)?%(?:(?:\s*,\s*|\s+and\s+)\d+(?:\.\d+)?%)*)\s*:(?:\s+(.*))?$/i;
+  const stepCss = (w) => (/start/i.test(w) ? 'from' : /end/i.test(w) ? 'to' : w.split(/\s*,\s*|\s+and\s+/i).join(', '));
+  const stepWords = (s) => (s === 'from' ? 'at the start' : s === 'to' ? 'at the end' : /^\d[\d.]*%(?:, \d[\d.]*%)*$/.test(s) ? 'at ' + s.split(', ').join(' and ') : null);
+
   function selectorFor(name, shared, inf) {
     let n = name.trim(), m;
+    if (SAYS_WHICH.test(n) && !/^[.#:*\[]/.test(n) && !findId(shared, n)) {
+      const sel = wordsToSelector(n, (x) => selectorFor(x, shared, inf));
+      if (sel) { note(inf, `${code(n)} is ${code(sel)} in CSS.`); return sel; }
+    }
     const said = idsByText(n, shared);
     if (said) {
       const text = strOf(n.match(/("(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*')$/)[1]);
@@ -1445,6 +1978,7 @@
     const rules = [];   // {sel, props, media, src}
     const vars = [];
     let media = null, mediaInd = -1;
+    let open = null;   // the rule whose styles can be indented under it, one or more a line: { rule, ind }
     // first pass: groups defined here
     for (const raw of lines) { const g = raw.trim().match(/^(?:create|make|add) (?:a )?(?:new )?(?:colou?r |style )?group\s+(?:called\s+|named\s+)?(.+?)\s*(?::|$)/i); if (g) shared.cssGroups[toId(g[1])] = true; }
     const EXACT = /^([ \t]*)(?:css|raw)\s*:\s?(.*?)\r?$/i;
@@ -1461,6 +1995,17 @@
       if (lead && lead[0].length < s.length && !(named && shared.ids[toId(named[1])])) { note(inf, `Left out filler: "${lead[0].trim()}".`); s = s.slice(lead[0].length); }
       if (media && ind <= mediaInd) media = null;
       let m;
+      const rule = (r) => { rules.push(r); open = { rule: r, ind }; };
+      const under = (() => { for (let k = i + 1; k < lines.length; k++) if (lines[k].trim()) return lines[k].match(/^ */)[0].length > ind; return false; })();
+      if (open && ind <= open.ind) open = null;
+      // a style (or a few) of the rule above, indented under it
+      if (open && !/^(?:style|when|on (?:screens|phones|devices)|in (?:dark|light) mode|set|give|make|create|add)\b/i.test(s)) {
+        const to = open.rule.props;
+        if ((m = s.match(/^(?:note|comment)\s*:\s*(.*)$/i))) to.push([null, `/* ${m[1]} */`, i]);
+        else if ((m = raw.match(EXACT))) to.push([null, m[2], i]);
+        else to.push(...cssProps(s, inf).map(([p, v]) => [p, v, i]));
+        return;
+      }
       if ((m = s.match(/^(?:note|comment)\s*:\s*(.*)$/i))) { rules.push({ comment: m[1], src: i, media }); return; }
       // exact CSS, to the end of the line; it keeps its own indentation, unless it's under "on screens …"
       if ((m = s.match(/^(?:css|raw)\s*:\s?(.*)$/i))) {
@@ -1470,18 +2015,22 @@
       }
       if ((m = s.match(/^on (?:screens|phones|devices) (narrower|smaller|wider|bigger) than\s+(\S+?|-?[\d.]+\s+[a-z]+)\s*:?$/i))) {
         const w = unit(m[2], inf);
-        media = /narrower|smaller/i.test(m[1]) ? `(max-width: ${w})` : `(min-width: ${w})`;
+        media = { at: `@media (${/narrower|smaller/i.test(m[1]) ? 'max' : 'min'}-width: ${w})` };
         mediaInd = ind;
         note(inf, `Styles indented under this only apply ${/narrower|smaller/i.test(m[1]) ? 'on screens up to' : 'on screens at least'} ${w} wide (a media query).`);
         inf.media = true;
         return;
       }
-      if (/^in dark mode\s*:?$/i.test(s)) { media = '(prefers-color-scheme: dark)'; mediaInd = ind; inf.media = true; note(inf, 'Styles indented under this apply when the device is set to dark mode.'); return; }
+      { const at = atRuleCss(s, inf); if (at) { media = { at }; mediaInd = ind; inf.media = true; return; } }
+      if (/^@keyframes/.test(media ? media.at : '') && (m = s.match(STEP_LINE))) { rule({ sel: stepCss(m[1]), props: cssProps(m[2] || '', inf), media, src: i }); return; }
+      if ((m = s.match(/^bring in styles from\s+("[^"]+"|'[^']+')$/i))) { rules.push({ raw: `@import url(${quoteText(strOf(m[1]))});`, ind: '', first: true, src: i, media }); note(inf, 'Loads another style sheet before this one.'); return; }
+      if (/^load a font\s*:?$/i.test(s)) { rule({ sel: '@font-face', props: [], media, src: i }); note(inf, 'A font file the page brings with it: its name, and where it is loaded from, indented under this.'); return; }
       const sharedColour = (name, value) => {
         vars.push([`--${toId(name)}`, color(value, inf), i]);
         note(inf, `A shared colour (a CSS variable, ${code('--' + toId(name))}). Use it anywhere as "the colour ${/\s/.test(name.trim()) ? name.trim().replace(/\s+/g, ' ') : toId(name)}"; change it here to change it everywhere.`);
       };
       if ((m = s.match(/^(?:shared|main) colou?r\s+([\w-]+(?:\s+[\w-]+)*?)\s+is\s+(.+)$/i))) return sharedColour(m[1], m[2]);
+      if ((m = s.match(/^shared value\s+([a-z][\w-]*)\s+is\s+(.+)$/i))) { vars.push([`--${m[1]}`, unplain(m[2]), i]); note(inf, `A shared value (a CSS variable, ${code('--' + m[1])}). Use it anywhere as "the value ${m[1]}"; change it here to change it everywhere.`); return; }
       if ((m = s.match(/^([\w\s-]+?)\s+(?:belongs to|is in|joins)\s+group\s+(.+)$/i))) {
         const id = toId(m[1]), g = toId(m[2]);
         (shared.addGroups[id] = shared.addGroups[id] || []).push(g);
@@ -1494,27 +2043,27 @@
       if ((m = s.match(/^(?:create|make|add)\s+(?:a\s+)?(?:new\s+)?(?:colou?r\s+|style\s+)?group\s+(?:called\s+|named\s+)?(.+?)\s*(?::\s*(.*))?$/i))) {
         const sel = '.' + toId(m[1]);
         note(inf, `A group is a CSS class: ${code(sel)}. Put things in it with "${toId(m[1])} belongs to group …" or "in group …" in Structure.`);
-        if (!(m[2] || '').trim()) note(inf, 'Nothing in it yet: add styles after a colon, like "add group card: rounded corners, shadow".');
-        rules.push({ sel, props: (m[2] || '').trim() ? cssProps(m[2], inf) : [], media, src: i });
+        if (!(m[2] || '').trim() && !under) note(inf, 'Nothing in it yet: add styles after a colon, like "add group card: rounded corners, shadow".');
+        rule({ sel, props: (m[2] || '').trim() ? cssProps(m[2], inf) : [], media, src: i });
         return;
       }
-      if ((m = s.match(/^when\s+(.+?)\s+is\s+(hovered|pointed at|clicked|focused with the keyboard|focused|selected|disabled|visited|empty)\s*:\s*(.+)$/i)) ||
-          (m = s.match(/^when\s+(.+?)\s+(has focus inside)\s*:\s*(.+)$/i))) {
+      if ((m = s.match(/^when\s+(.+?)\s+(?:is|are)\s+(hovered|pointed at|clicked|focused with the keyboard|focused|selected|disabled|visited|empty)\s*:(?:\s+(.*)|(\S.*))?$/i)) ||
+          (m = s.match(/^when\s+(.+?)\s+(has focus inside)\s*:\s*(.*)$/i))) {
         const pseudo = { hovered: ':hover', 'pointed at': ':hover', clicked: ':active', focused: ':focus', 'focused with the keyboard': ':focus-visible', selected: ':checked', disabled: ':disabled', visited: ':visited', empty: ':empty', 'has focus inside': ':focus-within' }[m[2].toLowerCase()];
-        rules.push({ sel: withPseudo(selectorFor(m[1], shared, inf), pseudo), props: cssProps(m[3], inf), media, src: i });
+        rule({ sel: withPseudo(selectorFor(m[1], shared, inf), pseudo), props: cssProps(m[3] || m[4] || '', inf), media, src: i });
         note(inf, `${code(pseudo)} applies these styles only ${m[2].toLowerCase() === 'hovered' || m[2].toLowerCase() === 'pointed at' ? 'while the mouse is over it' : m[2].toLowerCase() === 'has focus inside' ? 'while something inside it is focused' : 'while it is ' + m[2].toLowerCase()}.`);
         return;
       }
       // "set "Welcome" colour to navy", "set the border of save to 2 dashed red"
       if ((m = s.match(SET_PROP_OF)) || (m = s.match(SET_PROP))) {
         const [prop, target, value] = SET_PROP_OF.test(s) ? [m[1], m[2], m[3]] : [m[2], m[1], m[3]];
-        rules.push({ sel: selectorFor(target, shared, inf), props: cssProps(propPhrase(prop, value), inf), media, src: i });
+        rule({ sel: selectorFor(target, shared, inf), props: cssProps(propPhrase(prop, value), inf), media, src: i });
         return;
       }
       // "give save a red border", "give the big heading rounded corners"
       if (!/:/.test(s) && (m = s.match(GIVE))) {
         const phrase = (m[2] || m[3]).replace(/^(.+?)\s+(border|outline|shadow)$/i, '$2 $1').replace(/^(soft|big|strong)\s+shadow\s*$/i, '$1 shadow');
-        rules.push({ sel: selectorFor(m[1], shared, inf), props: cssProps(phrase, inf), media, src: i });
+        rule({ sel: selectorFor(m[1], shared, inf), props: cssProps(phrase, inf), media, src: i });
         return;
       }
       // "make the big heading bold", "make save navy"
@@ -1530,7 +2079,7 @@
           }
         }
         if (word || /^#/.test(w) || /\s/.test(w) || NAMED.has(w.toLowerCase())) {
-          rules.push({ sel: selectorFor(target, shared, inf), props: cssProps(word ? w : `text colour ${w}`, inf), media, src: i });
+          rule({ sel: selectorFor(target, shared, inf), props: cssProps(word ? w : `text colour ${w}`, inf), media, src: i });
           return;
         }
       }
@@ -1561,30 +2110,34 @@
       // "add a border to card", "add rounded corners to group card": the same as "style card: border"
       if ((m = s.match(/^add\s+(?:a\s+|an\s+|some\s+)?(.+?)\s+to\s+(.+?)$/i)) && !/^(?:css|raw)\s*:/i.test(s)) {
         const phrase = m[1].replace(/^(.+?)\s+(border|outline)$/i, '$2 $1');
-        rules.push({ sel: selectorFor(m[2], shared, inf), props: cssProps(phrase, inf), media, src: i });
+        rule({ sel: selectorFor(m[2], shared, inf), props: cssProps(phrase, inf), media, src: i });
         return;
       }
-      if ((m = s.match(/^(before|after|at the (?:start|end) of)\s+(.+?)\s*:(?!:)\s*(.+)$/i))) {
+      if ((m = s.match(/^(before|after|at the (?:start|end) of)\s+(.+?)\s*:(?!:)\s*(.*)$/i))) {
         const pseudo = /^(?:before|at the start)/i.test(m[1]) ? '::before' : '::after';
         const props = cssProps(m[3], inf);
-        rules.push({ sel: withPseudo(selectorFor(m[2], shared, inf), pseudo), props, media, src: i });
+        rule({ sel: withPseudo(selectorFor(m[2], shared, inf), pseudo), props, media, src: i });
         note(inf, `${code(pseudo)} adds a piece ${pseudo === '::before' ? 'at the start' : 'at the end'} of the element, inside it, made only by CSS. \`content\` is what it shows: text in quotes, or \`attr(data-…)\` for a value Mechanics stored on the element.`);
-        if (!props.some(([p]) => p === 'content')) inf.warns.push('Nothing appears without content: add content: "…" (or content: "" for an empty piece to style).');
+        if (!under && !props.some(([p]) => p === 'content')) inf.warns.push('Nothing appears without content: add content: "…" (or content: "" for an empty piece to style).');
         return;
       }
       // the name ends at the first colon with a space after it, so "li::before" and "a:hover" stay whole
       if ((m = s.match(/^(?:style|make|give)\s+(.+?)\s*:(?=\s|$)\s*(.+)$/i)) || (m = s.match(/^(?:style|make|give)\s+(.+?)\s*:\s*(.+)$/i))) {
-        rules.push({ sel: selectorFor(m[1], shared, inf), props: cssProps(m[2], inf), media, src: i });
+        rule({ sel: selectorFor(m[1], shared, inf), props: cssProps(m[2], inf), media, src: i });
         return;
       }
       // "style save:" with nothing after it yet: a place for its styles
       if ((m = s.match(/^style\s+(.+?)\s*:?\s*$/i))) {
-        rules.push({ sel: selectorFor(m[1], shared, inf), props: [], media, src: i });
-        note(inf, `Nothing styled yet: add styles after the colon, like "style ${m[1]}: text colour navy".`);
+        rule({ sel: selectorFor(m[1], shared, inf), props: [], media, src: i });
+        if (!under) note(inf, `Nothing styled yet: add styles after the colon, like "style ${m[1]}: text colour navy".`);
         return;
       }
       inf.errs.push('I don\'t recognise this sentence. Styling sentences start like "set save colour to navy", "style save: …", "give save a border", "add group card: …" or "on screens narrower than 600: …".');
     });
+    // another style sheet is loaded before anything else
+    for (const r of rules.filter(x => x.first)) push(r.raw, r.src);
+    if (rules.some(x => x.first)) push('', -1);
+    for (let k = rules.length - 1; k >= 0; k--) if (rules[k].first) rules.splice(k, 1);
     if (vars.length) {
       push(':root {', vars[0][2]);
       for (const [k, v, src] of vars) push(`  ${k}: ${v};`, src);
@@ -1597,12 +2150,12 @@
     const close = () => { if (curMedia) { push('}', -1); push('', -1); curMedia = null; } };
     for (const r of rules) {
       if (r.blank) { push('', r.src); continue; }
-      if (r.media !== curMedia) { close(); if (r.media) { push(`@media ${r.media} {`, r.src); curMedia = r.media; } }
+      if (r.media !== curMedia) { close(); if (r.media) { push(`${r.media.at} {`, r.src); curMedia = r.media; } }
       const pad = curMedia ? '  ' : '';
       if (r.comment != null) { push(`${pad}/* ${r.comment} */`, r.src); continue; }
       if (r.raw != null) { push((curMedia ? pad : r.ind) + r.raw, r.src); continue; }
       push(`${pad}${r.sel} {`, r.src);
-      for (const [p, v] of r.props) push(`${pad}  ${p}: ${v};`, r.src);
+      for (const [p, v, src] of r.props) push(p == null ? `${pad}  ${v}` : `${pad}  ${p}: ${v};`, src ?? r.src);
       push(`${pad}}`, r.src);
       if (!curMedia) push('', -1);
     }
@@ -3479,7 +4032,7 @@
   const api = { compileWebsite, compileHtml, compileCss, compileJs, previewDocument, TEMPLATES, GUIDES, WORDS, JS_WORDS, CONTAINERS, OPENS_BLOCK, toId, TAG_WORDS,
     readAttr, sayAttr, elementWord, wordTag: (w, svg) => (svg ? SVG_WORD_TAG : HTML_WORD_TAG).get(String(w).toLowerCase()) || null, splitAnd, splitItems, strOf, quoteText,
     addressFor: (t, kind) => address(t, kind).value,
-    cssPropsFor: (text, inf) => cssProps(text, inf), colorFor: (v, inf) => color(v, inf), COLOURS: [...NAMED],
+    cssPropsFor: (text, inf) => cssProps(text, inf), sayStyles, selectorWords, isMany, atRuleWords, stepWords, STEP_LINE, stylesOf: (sentence) => compileCss({ text: sentence }, { ids: {}, groups: {}, cssGroups: {}, addGroups: {} }), selectorFrom: (words, shared, inf) => selectorFor(words, shared, inf), CSS_SAY, CSS_NAMES, colorFor: (v, inf) => color(v, inf), COLOURS: [...NAMED],
     /* Mechanics' rules, for the tests: the value words (VALUES, then WORDS), the statements (STATEMENTS: each one's
        words, noted once a line has gone past it), the words of the rules used while fn runs (trace), and, until it's
        set back to null, one rule writing another's code (swap: { from, to } for a value word, { from, statement } for

@@ -2787,11 +2787,47 @@
   /* ------------------------------------------------------------------ */
 
   const VALUES = window.IntuiValues;
-  const ddLayer = $('ddLayer'), ddMenu = $('ddMenu');
+  const ddMenu = $('ddMenu');
   let ddVals = [], ddHold = null, ddOpen = null;
   const ddInfo = new Map();   // "lang|line|start" -> what the value is (cleared when it grows)
-  const ddOn = () => !!(layout.dd && VALUES && mode === 'write' && isSentences(activeSec()));
+  /* The pane the boxes are in: Split Mode's sentences, or Unity, where the green parts are sentences and the rest is
+     code. `read(line)` gives a line as VALUES reads it: a line of code goes in as the exact line it is in the
+     file ("css: …"), `shift` characters longer than what's on the screen. */
   const lineStartOf = (line) => { const ls = ta.value.split('\n'); let p = 0; for (let i = 0; i < line && i < ls.length; i++) p += ls[i].length + 1; return p; };
+  const DD_RAW = { python: 'python: ', html: 'html: ', css: 'css: ', js: 'js: ', ts: 'js: ', tsx: 'js: ', cpp: 'c++: ', arduino: 'c++: ' };
+  const DD_SPLIT = {
+    ta, hl, wrap: codewrap, layer: $('ddLayer'), line0: () => PAD_T, lineH: () => LH,
+    on: () => isSentences(activeSec()), lang: () => glossLang(activeSec()),
+    read: (line, lines) => ({ text: lines[line], shift: 0 }),
+    masked: () => { const m = $('bandMask'); return m.hidden ? -1 : +m.dataset.line; },   // never give away a tutor exercise
+    rects: () => { const at = hlRanges(hl), starts = []; let p = 0; for (const l of ta.value.split('\n')) { starts.push(p); p += l.length + 1; } return (line, a, b) => at(starts[line] + a, starts[line] + b); },
+    put: (text, from, to) => { if (ta.readOnly) return; insertText(text, from, to); typingLine = -1; afterCaretMove(true); },   // (not mid-typing: say straight away if the new value is a problem)
+  };
+  const DD_UNITY = {
+    ta: $('uTa'), hl: $('uHl'), wrap: $('uWrap'), layer: $('uDdLayer'),
+    line0: () => parseFloat(getComputedStyle($('uTa')).paddingTop) || 12, lineH: () => parseFloat(getComputedStyle($('uTa')).lineHeight) || 22,
+    on: () => { const sec = uSec(); return !!sec && !isIntent(sec) && !!ddCodeAs(sec); },
+    lang: () => { const sec = uSec(); return unity.lang ? glossLang(sec) : ddCodeAs(sec).lang; },
+    read: (line, lines) => {
+      const text = lines[line];
+      if (text == null || (unity.lang && uRegionAt(line) >= 0)) return { text, shift: 0 };
+      const as = ddCodeAs(uSec());
+      return as.comment && text.trim().startsWith(as.comment) ? { text: '', shift: 0 } : { text: as.raw + text, shift: as.raw.length };
+    },
+    masked: () => -1,
+    rects: () => { const rows = $('uHl').querySelectorAll('.ul'); return (line, a, b) => (rows[line] ? hlRanges(rows[line])(a, b) : null); },
+    put: (text, from, to) => uPut(text, from, to),
+  };
+  /* How a file's lines of code are read for their values: as its own language, or (one with no sentences) as the
+     one whose comments look the same. Words, tables of text and notes have no values to choose. */
+  function ddCodeAs(sec) {
+    if (DD_RAW[sec.lang]) return { raw: DD_RAW[sec.lang], lang: glossLang(sec) };
+    const l = LANGS.byId(sec.lang);
+    if (!l || (l.write !== 'code' && !/^(?:json|yaml|toml)$/.test(sec.lang))) return null;
+    return l.comment === '#' ? { raw: DD_RAW.python, lang: 'python', comment: '#' } : { raw: DD_RAW.js, lang: 'js', comment: l.comment };
+  }
+  const ddPane = () => (mode === 'unity' ? DD_UNITY : DD_SPLIT);
+  const ddOn = (p = ddPane()) => !!(layout.dd && VALUES && p.on());
   function infoOf(lang, text, v) {
     const k = `${lang}|${text}|${v.start}`;
     if (!ddInfo.has(k)) { if (ddInfo.size > 3000) ddInfo.clear(); try { ddInfo.set(k, VALUES.explain(text, v, lang)); } catch (e) { console.error(e); ddInfo.set(k, null); } }
@@ -2801,17 +2837,18 @@
 
   function applyDropDown() {
     const on = !!layout.dd;
-    $('btnDropDown').setAttribute('aria-pressed', String(on));
-    $('editor').classList.toggle('dd', on);
+    for (const id of ['btnDropDown', 'uDropDown']) $(id).setAttribute('aria-pressed', String(on));
+    for (const id of ['editor', 'uEditor']) $(id).classList.toggle('dd', on);
     closeDdMenu();
     measure(); syncScroll();
+    if (mode === 'unity' && UNITY) uSync();
   }
-  function setDropDown(on) { layout.dd = on; store.set(LAYOUT_KEY, layout); applyDropDown(); ta.focus({ preventScroll: true }); }
-  $('btnDropDown').addEventListener('click', () => setDropDown(!layout.dd));
+  function setDropDown(on) { layout.dd = on; store.set(LAYOUT_KEY, layout); applyDropDown(); ddPane().ta.focus({ preventScroll: true }); }
+  for (const id of ['btnDropDown', 'uDropDown']) $(id).addEventListener('click', () => setDropDown(!layout.dd));
 
   /* Text offsets in the highlighted copy of the sentences (its text is the same), for exact positions. */
-  function hlRanges() {
-    const nodes = [], walk = document.createTreeWalker(hl, NodeFilter.SHOW_TEXT);
+  function hlRanges(el) {
+    const nodes = [], walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
     let pos = 0;
     for (let n; (n = walk.nextNode());) { nodes.push({ pos, n }); pos += n.data.length; }
     const find = (off, atEnd) => {
@@ -2829,20 +2866,19 @@
 
   /* The boxes, for the lines in view. */
   function renderValues() {
-    if (!ddOn()) { if (ddLayer.firstChild) ddLayer.textContent = ''; ddVals = []; return; }
-    const sec = activeSec(), lang = glossLang(sec), lines = ta.value.split('\n'), base = codewrap.getBoundingClientRect();
-    const first = Math.max(0, Math.floor((ta.scrollTop - PAD_T) / LH) - 1), last = Math.min(lines.length - 1, Math.ceil((ta.scrollTop + ta.clientHeight) / LH) + 1);
-    const mask = $('bandMask'), masked = mask.hidden ? -1 : +mask.dataset.line;   // never give away a tutor exercise
-    const rectOf = hlRanges();
+    const p = ddPane(), ddLayer = p.layer;
+    if (!ddOn(p)) { if (ddLayer.firstChild) ddLayer.textContent = ''; ddVals = []; return; }
+    const lang = p.lang(), lines = p.ta.value.split('\n'), base = p.wrap.getBoundingClientRect(), lh = p.lineH();
+    const first = Math.max(0, Math.floor((p.ta.scrollTop - p.line0()) / lh) - 1), last = Math.min(lines.length - 1, Math.ceil((p.ta.scrollTop + p.ta.clientHeight) / lh) + 1);
+    const masked = p.masked(), rectOf = p.rects();
     const html = [];
     ddVals = [];
-    let off = lineStartOf(first);
     for (let li = first; li <= last; li++) {
-      const text = lines[li];
+      const { text, shift } = p.read(li, lines);
       if (li !== masked && /\d|#|[a-z]/i.test(text)) {
         let right = -Infinity;
         VALUES.scan(text, lang).forEach((v, idx) => {
-          const r = rectOf(off + v.start, off + v.end);
+          const r = v.start < shift ? null : rectOf(li, v.start - shift, v.end - shift);
           if (!r || !r.width) return;
           const info = infoOf(lang, text, v), k = ddVals.push({ line: li, idx }) - 1;
           const x = r.left - base.left, y = r.top - base.top;
@@ -2858,7 +2894,6 @@
             + `<button type="button" tabindex="-1" class="dd-more" ${can ? '' : 'disabled '}title="${escHtml(more + ': ' + title)}" aria-label="${escHtml(more)}">+</button></div>`);
         });
       }
-      off += text.length + 1;
     }
     ddLayer.innerHTML = html.join('');
     if (ddOpen) ddLayer.querySelectorAll('.dd-ctl').forEach(c => { const d = ddVals[+c.dataset.k]; c.classList.toggle('open', d.line === ddOpen.line && d.idx === ddOpen.idx); });
@@ -2866,26 +2901,24 @@
 
   /* The value now at (line, idx), and the sentence it's in. */
   function valueAt(line, idx) {
-    const text = ta.value.split('\n')[line];
-    if (text == null) return null;
-    const lang = glossLang(activeSec()), v = VALUES.scan(text, lang)[idx];
-    return v ? { text, lang, v, info: infoOf(lang, text, v), at: lineStartOf(line) + v.start } : null;
+    const p = ddPane(), lines = p.ta.value.split('\n');
+    if (lines[line] == null || !ddOn(p)) return null;
+    const { text, shift } = p.read(line, lines), lang = p.lang(), v = VALUES.scan(text, lang)[idx];
+    return v ? { text, lang, v, info: infoOf(lang, text, v), at: lines.slice(0, line).reduce((n, l) => n + l.length + 1, 0) + v.start - shift, box: p.rects()(line, v.start - shift, v.end - shift) } : null;
   }
   /* Put a new value in, as typing would (Ctrl+Z takes it back). */
   function putValue(line, idx, next) {
     const cur = valueAt(line, idx);
     if (!cur || next == null || next === cur.v.text) return;
-    insertText(String(next), cur.at, cur.at + cur.v.text.length);
-    typingLine = -1;   // not mid-typing: say straight away if the new value is a problem
-    afterCaretMove(true);
+    ddPane().put(String(next), cur.at, cur.at + cur.v.text.length);
   }
   function nudge(line, idx, dir) {
     const cur = valueAt(line, idx);
     if (cur && cur.info && cur.info.step != null) putValue(line, idx, VALUES.step(cur.text, cur.v, dir, cur.info));
   }
   function holdStop() { clearTimeout(ddHold); ddHold = null; }
-  ddLayer.addEventListener('mousedown', (e) => e.preventDefault());   // the sentences keep the keyboard
-  ddLayer.addEventListener('pointerdown', (e) => {
+  for (const el of [DD_SPLIT.layer, DD_UNITY.layer]) el.addEventListener('mousedown', (e) => e.preventDefault());   // the text keeps the keyboard
+  for (const el of [DD_SPLIT.layer, DD_UNITY.layer]) el.addEventListener('pointerdown', (e) => {
     const b = e.target.closest('button'), c = b && b.closest('.dd-ctl');
     if (!b || b.disabled || !c) return;
     e.preventDefault();
@@ -2904,7 +2937,7 @@
   /* ▾: the usual values for this spot. */
   function openDdMenu(line, idx) {
     const cur = valueAt(line, idx);
-    if (!cur || !cur.info) return closeDdMenu();
+    if (!cur || !cur.info || !cur.box) return closeDdMenu();
     const { v, info } = cur, opts = info.options || [];
     ddOpen = { line, idx, sel: info.current >= 0 ? info.current : 0, colour: !!info.colour, opts };
     const row = (o, i) => `<li role="option" id="ddo${i}" data-o="${i}" aria-selected="${i === ddOpen.sel}"${i === info.current ? ' class="now"' : ''}><span class="dd-v">${escHtml(o.text)}</span><span class="dd-l">${escHtml(o.label || '')}</span></li>`;
@@ -2919,7 +2952,7 @@
     ddMenu.hidden = false;
     markDd();
     // under the value (or above it, if there's no room below), kept on screen
-    const r = hlRanges()(cur.at, cur.at + v.text.length), m = ddMenu.getBoundingClientRect();
+    const r = cur.box, m = ddMenu.getBoundingClientRect();
     let top = r.bottom + 18;
     if (top + m.height > innerHeight - 8) top = Math.max(8, r.top - m.height - 6);
     ddMenu.style.left = Math.max(8, Math.min(r.left - 12, innerWidth - m.width - 8)) + 'px';
@@ -2937,8 +2970,8 @@
   function closeDdMenu(back) {
     if (ddMenu.hidden && !ddOpen) return;
     ddMenu.hidden = true; ddOpen = null;
-    ddLayer.querySelectorAll('.dd-ctl.open').forEach(c => c.classList.remove('open'));
-    if (back) ta.focus({ preventScroll: true });
+    ddPane().layer.querySelectorAll('.dd-ctl.open').forEach(c => c.classList.remove('open'));
+    if (back) ddPane().ta.focus({ preventScroll: true });
   }
   function chooseDd(i) {
     const o = ddOpen && ddOpen.opts[i];
@@ -2965,10 +2998,11 @@
     if (e.key === 'Tab') closeDdMenu(true);
   });
   document.addEventListener('pointerdown', (e) => { if (!ddMenu.hidden && !ddMenu.contains(e.target) && !e.target.closest('.dd-ctl')) closeDdMenu(); });
-  /* Alt+↓ in the sentences: the list for the value at the cursor (or the nearest on its line). */
+  /* Alt+↓: the list for the value at the cursor (or the nearest on its line). */
   function openDdAtCaret() {
-    const line = caretLine(), text = ta.value.split('\n')[line] || '', col = ta.selectionStart - lineStartOf(line);
-    const vals = VALUES.scan(text, glossLang(activeSec()));
+    const p = ddPane(), lines = p.ta.value.split('\n'), before = p.ta.value.slice(0, p.ta.selectionStart).split('\n'), line = before.length - 1;
+    const { text, shift } = p.read(line, lines), col = before[line].length + shift;
+    const vals = VALUES.scan(text, p.lang());
     if (!vals.length) return false;
     let idx = vals.findIndex(v => col >= v.start && col <= v.end);
     if (idx < 0) idx = vals.findIndex(v => v.start > col);
@@ -5261,6 +5295,7 @@ ${key}</div>${wins}${notes}</body></html>`;
   let uBack = null;   // { id, which: 'uRe' | 'uReAll', text, regions, predict, caret, scroll, after }
   const U_RE = { uRe: ['Original Code', $('uRe').title], uReAll: ['Original Code (all)', $('uReAll').title] };
   const uTa = $('uTa');
+  const uPlaced = [];   // green parts Insert Section put in: { text, regions }, so Redo brings them back green
   let uBefore = [''], uCaret = -1, uProblems = [], uStripTimer = 0, uFrame = 0, uViewsTimer = 0;   // (uStripTimer: the help, a moment after the cursor stops)
   const uCan = (sec) => !!UNITY && !!sec && UNITY.LANGS.includes(sec.lang);
   const uSec = () => project.sections.find(s => s.id === unity.id);
@@ -5522,6 +5557,7 @@ ${key}</div>${wins}${notes}</body></html>`;
     $('uHl').scrollTop = uTa.scrollTop; $('uHl').scrollLeft = uTa.scrollLeft;
     $('uGutter').style.transform = `translateY(${-uTa.scrollTop}px)`;
     uFloatPos();
+    if (mode === 'unity') renderValues();
   }
   function uSelLines() {
     const a = uTa.selectionStart, b = uTa.selectionEnd;
@@ -5538,6 +5574,7 @@ ${key}</div>${wins}${notes}</body></html>`;
     return false;
   }
   function uTools() {
+    $('uDropDown').hidden = !DD_UNITY.on();
     const at = uRegionAt(uLineOf(uTa.selectionStart));
     uBackButtons();
     $('uDe').disabled = !uHasCode();
@@ -5676,6 +5713,30 @@ ${key}</div>${wins}${notes}</body></html>`;
     g.hidden = false;
   }
 
+  /* Text put in Unity's pane as typing would (Ctrl+Z takes it back). */
+  function uPut(text, from, to) {
+    uTa.focus({ preventScroll: true });
+    uTa.setSelectionRange(from, to);
+    let ok = false;
+    try { ok = document.execCommand('insertText', false, text); } catch (_) { ok = false; }
+    if (!ok) { uTa.setRangeText(text, from, to, 'end'); uTa.dispatchEvent(new Event('input', { bubbles: true })); }
+    if (uFrame) { clearTimeout(uFrame); uFrame = 0; }
+    renderUnity();
+  }
+
+  /* Sentences put in among code (`lines`, from line `from`) are green parts. */
+  function uGreen(lines, from) {
+    const add = UNITY.fromFile(unity.lang, lines.join('\n')).regions.map(r => ({ ...r, from: r.from + from, to: r.to + from }))
+      .filter(r => !unity.regions.some(x => x.from <= r.to && x.to >= r.from));
+    unity.regions = unity.regions.concat(add).sort((a, b) => a.from - b.from);
+    return add.length > 0;
+  }
+  function uRedoGreen(now) {
+    if (!unity.lang) return;
+    let p = 0; while (p < uBefore.length && p < now.length && uBefore[p] === now[p]) p++;
+    for (const { lines } of uPlaced) for (let at = Math.max(0, p - 1); at <= p; at++) if (lines.every((l, i) => now[at + i] === l)) { uGreen(lines, at); return; }
+  }
+
   /* A close match, used in Unity: the line becomes that sentence (keeping its indentation), its first ‹blank› selected. */
   function uUseSentence(pattern, li) {
     const start = uPosOf(li), line = uLines()[li] || '', indent = line.match(/^\s*/)[0];
@@ -5800,6 +5861,7 @@ ${key}</div>${wins}${notes}</body></html>`;
     uTa.addEventListener('input', (e) => {
       const now = uTa.value.split('\n');
       unity.regions = UNITY.adjust(unity.regions, uBefore, now, uCaret);
+      if (e.inputType === 'historyRedo') uRedoGreen(now);
       uBefore = now;
       uProblems = [];
       uCommit();
@@ -5819,6 +5881,7 @@ ${key}</div>${wins}${notes}</body></html>`;
         return;
       }
       if (uGhostRest && e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); uGhostRest = ''; $('uGhost').hidden = true; return; }
+      if (e.altKey && e.key === 'ArrowDown' && ddOn() && openDdAtCaret()) { e.preventDefault(); return; }
       if (e.key === 'Enter' && PRED && unity.lang && uRegionAt(uLineOf(uTa.selectionStart)) >= 0) {
         // a sentence entered is remembered, as a terminal keeps its history
         const line = (uLines()[uLineOf(uTa.selectionStart)] || '').trim(), lang = unity.lang;
@@ -5856,6 +5919,107 @@ ${key}</div>${wins}${notes}</body></html>`;
   /* they make on the right). Both work on the same project's files.     */
   /* ------------------------------------------------------------------ */
 
+  /* ------------------------------------------------------------------ */
+  /* Insert Section: small ready-made things for the open file's         */
+  /* language (lang/sections.js), put in where the cursor is, in both    */
+  /* modes. Sentences where the language has them, with the first blank  */
+  /* selected to type over; the language's own code where it hasn't.     */
+  /* ------------------------------------------------------------------ */
+
+  const SECTIONS = window.IntuiSections, insMenu = $('insMenu');
+  const insBtn = () => $(mode === 'unity' ? 'uInsert' : 'btnInsert');
+  const insSec = () => (mode === 'unity' && uSec()) || activeSec();
+  let insItems = new Map();
+  function renderInsert(q) {
+    const words = q.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    insItems = new Map();
+    const chip = (i) => { const k = String(insItems.size); insItems.set(k, i); return `<button type="button" class="ins-item" data-ins="${k}" title="${escHtml(i.about)}">${escHtml(i.title)}</button>`; };
+    const groups = SECTIONS.list(insSec().lang).map(g => ({ ...g, items: g.items.filter(i => { const hay = `${g.title} ${i.title} ${i.about}`.toLowerCase(); return words.every(w => hay.includes(w)); }) })).filter(g => g.items.length);
+    let said = false;
+    $('insList').innerHTML = groups.map(g => {
+      const items = `<div class="ins-items">${g.items.map(chip).join('')}</div>`;
+      if (!g.project) return `<div class="ins-g"><h4>${escHtml(g.title)}</h4>${items}</div>`;
+      const lead = said ? '' : '<p class="ins-kinds">By the kind of project you\'re making</p>'; said = true;
+      return `${lead}<details class="ins-g"${words.length ? ' open' : ''}><summary>${escHtml(g.title)}</summary>${items}</details>`;
+    }).join('') || '<p class="bp-none">Nothing here has those words.</p>';
+    $('insFoot').textContent = 'Goes in where the cursor is. Undo takes it out.';
+  }
+  function openInsert() {
+    const sec = insSec(), b = insBtn();
+    closeDdMenu();
+    insMenu.innerHTML = `<div class="dd-h"><b>Insert Section</b><span class="dim">${escHtml(langName(sec.lang))}</span></div>
+      <input type="search" class="ins-find" id="insFind" placeholder="Find: ${escHtml(((SECTIONS.list(sec.lang)[0] || { items: [] }).items.slice(0, 2).map(i => i.title.toLowerCase()).join(', ')) || 'a word')}…" aria-label="Find a section" autocomplete="off" spellcheck="false">
+      <div id="insList"></div><p class="ins-foot" id="insFoot" aria-live="polite"></p>`;
+    renderInsert('');
+    insMenu.hidden = false;
+    b.setAttribute('aria-expanded', 'true');
+    const r = b.getBoundingClientRect(), m = insMenu.getBoundingClientRect();
+    insMenu.style.left = Math.max(8, Math.min(r.left, innerWidth - m.width - 8)) + 'px';
+    insMenu.style.top = Math.max(8, Math.min(r.bottom + 5, innerHeight - m.height - 8)) + 'px';
+    insMenu.scrollTop = 0;
+    $('insFind').focus({ preventScroll: true });
+  }
+  function closeInsert(back) {
+    if (insMenu.hidden) return;
+    insMenu.hidden = true;
+    for (const id of ['btnInsert', 'uInsert']) $(id).setAttribute('aria-expanded', 'false');
+    if (back) (mode === 'unity' ? uTa : ta).focus({ preventScroll: true });
+  }
+  function insertSection(item) {
+    closeInsert();
+    const el = mode === 'unity' ? uTa : ta, was = mode;
+    if (el.readOnly) { setTimeout(() => { if (mode === was) insertSection(item); }, 100); return; }   // Split Mode is still saying the file's code in sentences
+    for (const p of SECTIONS.pieces(item, insSec().lang, el.value.split('\n').map(l => l.replace(EXACT_LINE, '$1$3')))) insertPiece(p);
+  }
+  function insertPiece(item) {
+    const inUnity = mode === 'unity', sec = insSec(), el = inUnity ? uTa : ta, raw = UNITY && UNITY.RAW[sec.lang];
+    const shown = el.value.split('\n'), line = el.value.slice(0, el.selectionStart).split('\n').length - 1;
+    // each line as the code it is, and whether it's a sentence
+    const exact = shown.map((l, n) => (raw && (!inUnity || uRegionAt(n) >= 0) ? l.match(EXACT_LINE) : null));
+    const say = (n) => !!raw && !exact[n] && (!inUnity || uRegionAt(n) >= 0);
+    const r = SECTIONS.place(item, { lang: sec.lang, lines: shown.map((l, n) => (exact[n] ? exact[n][1] + exact[n][3] : l)), line, sentence: say,
+      cssOf: (s) => WEB.cssPropsFor(s, { notes: [], warns: [], errs: [] }) });
+    const marked = r.code && raw && (!inUnity || uRegionAt(Math.max(0, r.from - 1)) >= 0);   // code among sentences: exact lines
+    const lines = marked ? r.lines.map(l => (l.trim() ? l.match(/^\s*/)[0] + raw + l.trimStart() : l)) : r.lines;
+    // from the end of the line before, so a green part the cursor is in takes it in
+    const at = (n) => shown.slice(0, n).reduce((k, l) => k + l.length + 1, 0), swap = r.to > r.from;
+    const from = swap ? at(r.from) : at(r.from) - 1, to = swap ? from + shown[r.from].length : from;
+    const text = (swap ? '' : '\n') + lines.join('\n');
+    if (inUnity) {
+      uCaret = swap ? -1 : uRegionAt(r.from - 1);
+      uPut(text, from, to);
+      if (!r.code && unity.lang && uGreen(lines, r.from)) { uPlaced.push({ lines }); if (uPlaced.length > 50) uPlaced.shift(); uCommit(); renderUnity(); }
+    } else insertText(text, from, to);
+    const now = el.value.split('\n'), pos = (n) => now.slice(0, n).reduce((k, l) => k + l.length + 1, 0), s = r.select;
+    const pad = marked ? raw.length : 0, last = r.from + lines.length - 1;
+    if (s) el.setSelectionRange(pos(s.line) + s.start + pad, pos(s.line) + s.end + pad);
+    else el.setSelectionRange(pos(last) + now[last].length, pos(last) + now[last].length);
+    // in view, the whole of it if it fits
+    const lh = parseFloat(getComputedStyle(el).lineHeight) || 22, top = r.from * lh, end = (last + 2) * lh;
+    if (end > el.scrollTop + el.clientHeight) el.scrollTop = Math.min(top, end - el.clientHeight);
+    if (top < el.scrollTop) el.scrollTop = top;
+    if (inUnity) { uSync(); uTools(); } else afterCaretMove(true);
+  }
+  for (const id of ['btnInsert', 'uInsert']) {
+    $(id).hidden = !SECTIONS;
+    $(id).addEventListener('click', () => (insMenu.hidden ? openInsert() : closeInsert(true)));
+  }
+  insMenu.addEventListener('input', (e) => { if (e.target.id === 'insFind') renderInsert(e.target.value); });
+  insMenu.addEventListener('click', (e) => { const b = e.target.closest('[data-ins]'); if (b) insertSection(insItems.get(b.dataset.ins)); });
+  const insSay = (e) => { const b = e.target.closest && e.target.closest('[data-ins]'); if (b) $('insFoot').textContent = `${b.textContent}: ${insItems.get(b.dataset.ins).about}`; };
+  insMenu.addEventListener('mouseover', insSay);
+  insMenu.addEventListener('focusin', insSay);
+  insMenu.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); closeInsert(true); return; }
+    const all = [...insMenu.querySelectorAll('[data-ins], summary')].filter(b => b.offsetParent), i = all.indexOf(document.activeElement);
+    if (e.key === 'Enter' && e.target.id === 'insFind') { e.preventDefault(); const b = all.find(x => x.dataset.ins); if (b) b.click(); return; }
+    const go = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
+    if (!go || (e.target.id === 'insFind' && e.key !== 'ArrowDown')) return;
+    e.preventDefault();
+    if (i + go < 0) $('insFind').focus(); else if (all[i + go]) all[i + go].focus();
+  });
+  document.addEventListener('pointerdown', (e) => { if (!insMenu.hidden && !insMenu.contains(e.target) && !e.target.closest('.ins-btn')) closeInsert(); });
+
   const MODE_KEY = 'intuicode.mode.v1';
   const SKIP_DIRS = new Set(['venv', '.venv', 'env', '.env', 'node_modules', '__pycache__', '.git', 'site-packages', 'build', 'dist', '.tox', '.mypy_cache', '.pytest_cache', '.idea', '.vscode']);
   const EXTRA_FILE = /(^|\/)(readme(\.\w+)?|requirements[\w.-]*\.txt|pyproject\.toml|pipfile|package\.json)$/i;
@@ -5872,6 +6036,7 @@ ${key}</div>${wins}${notes}</body></html>`;
     if (isolated()) pvWhole = true;   // Unity or Split Mode picked while only parts were shown: back to the editor
     if (maxed && next !== mode) setMax(maxed);   // full screen belongs to the mode it was opened in
     if (mode === 'write' && next === 'unity') activeSec().text = ta.value;
+    closeDdMenu(); closeInsert();
     mode = next;
     store.set(MODE_KEY, next);
     hideTip();

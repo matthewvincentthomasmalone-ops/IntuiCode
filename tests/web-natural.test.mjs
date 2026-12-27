@@ -293,7 +293,7 @@ test('styling: a unit said as a word is its CSS unit, wherever a size goes', () 
   assert.match(decl('text size big').errs.join(' '), /`big` isn't a text size CSS knows\. Write a number \(20 is 20px\), or small, medium, large or x-large\./);
   assert.match(decl('width full').errs.join(' '), /`full` isn't a size CSS knows\. Write a number \(200 is 200px\), a share like 100% \(of what it's in\), or auto\./);
   // and sizes CSS has read back as they are
-  reads('css', '.a {\n  width: 50%;\n  font-size: 1.5rem;\n  padding: 10px 2em;\n  height: 100vh;\n}\n', 'style group a: width 50%, text size 1.5rem, space inside 10 2em, height 100vh', { groups: ['a'] });
+  reads('css', '.a {\n  width: 50%;\n  font-size: 1.5rem;\n  padding: 10px 2em;\n  height: 100vh;\n}\n', 'style group a:\n    width 50%\n    text size 1.5rem\n    space inside 10 2em\n    height 100vh', { groups: ['a'] });
   reads('css', '.a {\n  font-size: big;\n}\n', 'style group a: font-size: big', { groups: ['a'] });
 });
 

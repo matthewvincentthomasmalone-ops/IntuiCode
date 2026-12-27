@@ -3011,6 +3011,381 @@ Styling → `style.css`. Writer: `lang/web_write.js`.
 | `text size 2 em` | `font-size: 2em` |
 | `background rgb 255 0 0` | `background: rgb(255, 0, 0)` |
 
+#### CSS: styles in plain words
+
+| Say | CSS |
+|---|---|
+| `flexible layout` | `display: flex` |
+| `grid layout` | `display: grid` |
+| `on lines of its own` | `display: block` |
+| `inside the line of text` | `display: inline` |
+| `a box inside the line of text` | `display: inline-block` |
+| `flexible layout inside the line of text` | `display: inline-flex` |
+| `grid layout inside the line of text` | `display: inline-grid` |
+| `only its contents count` | `display: contents` |
+| `hidden` | `display: none` |
+| `things go across` | `flex-direction: row` |
+| `things go down` | `flex-direction: column` |
+| `things go across backwards` | `flex-direction: row-reverse` |
+| `things go down backwards` | `flex-direction: column-reverse` |
+| `wraps onto new lines` | `flex-wrap: wrap` |
+| `stays on one line` | `flex-wrap: nowrap` |
+| `wraps onto new lines above` | `flex-wrap: wrap-reverse` |
+| `spread out` | `justify-content: space-between` |
+| `things packed at the start` | `justify-content: flex-start` |
+| `things packed in the middle` | `justify-content: center` |
+| `things packed at the end` | `justify-content: flex-end` |
+| `things packed from the start` | `justify-content: start` |
+| `things packed from the end` | `justify-content: end` |
+| `spread out with room around each` | `justify-content: space-around` |
+| `spread out evenly` | `justify-content: space-evenly` |
+| `things stretched to fill` | `justify-content: stretch` |
+| `lined up in the middle` | `align-items: center` |
+| `lined up at the start` | `align-items: flex-start` |
+| `lined up at the end` | `align-items: flex-end` |
+| `lined up from the start` | `align-items: start` |
+| `lined up from the end` | `align-items: end` |
+| `stretched to match` | `align-items: stretch` |
+| `lined up by their text` | `align-items: baseline` |
+| `itself in the middle` | `align-self: center` |
+| `itself at the start` | `align-self: flex-start` |
+| `itself at the end` | `align-self: flex-end` |
+| `itself from the start` | `align-self: start` |
+| `itself from the end` | `align-self: end` |
+| `itself stretched to match` | `align-self: stretch` |
+| `itself lined up like the others` | `align-self: auto` |
+| `itself lined up by its text` | `align-self: baseline` |
+| `each centred in its column` | `justify-items: center` |
+| `each at the start of its column` | `justify-items: start` |
+| `each at the end of its column` | `justify-items: end` |
+| `each filling its column` | `justify-items: stretch` |
+| `itself centred in its column` | `justify-self: center` |
+| `itself at the start of its column` | `justify-self: start` |
+| `itself at the end of its column` | `justify-self: end` |
+| `itself filling its column` | `justify-self: stretch` |
+| `lines packed in the middle` | `align-content: center` |
+| `lines packed at the start` | `align-content: flex-start` |
+| `lines packed at the end` | `align-content: flex-end` |
+| `lines packed from the start` | `align-content: start` |
+| `lines packed from the end` | `align-content: end` |
+| `lines stretched to fill` | `align-content: stretch` |
+| `lines spread out` | `align-content: space-between` |
+| `everything inside centred` | `place-items: center` |
+| `everything inside at the start` | `place-items: start` |
+| `everything inside at the end` | `place-items: end` |
+| `contents packed in the middle` | `place-content: center` |
+| `itself in the very middle` | `place-self: center` |
+| `takes the spare room` | `flex: 1` |
+| `keeps its own size` | `flex: none` |
+| `grows or shrinks from its own size` | `flex: auto` |
+| `never grows` | `flex-grow: 0` |
+| `can grow` | `flex-grow: 1` |
+| `never shrinks` | `flex-shrink: 0` |
+| `can shrink` | `flex-shrink: 1` |
+| `across every column` | `grid-column: 1 / -1` |
+| `right across every column` | `grid-column: 1/-1` |
+| `down every row` | `grid-row: 1 / -1` |
+| `fills columns first` | `grid-auto-flow: column` |
+| `fills rows first` | `grid-auto-flow: row` |
+| `fills the gaps` | `grid-auto-flow: dense` |
+| `can be nudged from its place` | `position: relative` |
+| `placed freely` | `position: absolute` |
+| `fixed to the screen` | `position: fixed` |
+| `sticks while scrolling` | `position: sticky` |
+| `in its normal place` | `position: static` |
+| `cuts off what does not fit` | `overflow: hidden` |
+| `scrolls when needed` | `overflow: auto` |
+| `always scrolls` | `overflow: scroll` |
+| `lets things spill out` | `overflow: visible` |
+| `clips what does not fit` | `overflow: clip` |
+| `cuts off what does not fit sideways` | `overflow-x: hidden` |
+| `scrolls sideways when needed` | `overflow-x: auto` |
+| `always scrolls sideways` | `overflow-x: scroll` |
+| `lets things spill out sideways` | `overflow-x: visible` |
+| `cuts off what does not fit downwards` | `overflow-y: hidden` |
+| `scrolls down when needed` | `overflow-y: auto` |
+| `always scrolls down` | `overflow-y: scroll` |
+| `lets things spill out downwards` | `overflow-y: visible` |
+| `breaks long words` | `overflow-wrap: break-word` |
+| `breaks long words anywhere` | `overflow-wrap: anywhere` |
+| `keeps long words whole` | `overflow-wrap: normal` |
+| `breaks words that do not fit` | `word-break: break-word` |
+| `breaks words at any letter` | `word-break: break-all` |
+| `never breaks words` | `word-break: keep-all` |
+| `breaks between words as usual` | `word-break: normal` |
+| `text on one line` | `white-space: nowrap` |
+| `text wraps as usual` | `white-space: normal` |
+| `keeps spaces as typed` | `white-space: pre` |
+| `keeps spaces as typed but wraps` | `white-space: pre-wrap` |
+| `keeps line breaks as typed` | `white-space: pre-line` |
+| `cut-off text ends in dots` | `text-overflow: ellipsis` |
+| `cut-off text just stops` | `text-overflow: clip` |
+| `evenly balanced lines` | `text-wrap: balance` |
+| `no lonely last words` | `text-wrap: pretty` |
+| `splits words with hyphens` | `hyphens: auto` |
+| `never splits words with hyphens` | `hyphens: none` |
+| `capitals` | `text-transform: uppercase` |
+| `small letters` | `text-transform: lowercase` |
+| `a capital on each word` | `text-transform: capitalize` |
+| `capitals as typed` | `text-transform: none` |
+| `centred text` | `text-align: center` |
+| `no underline` | `text-decoration: none` |
+| `underlined` | `text-decoration: underline` |
+| `struck through` | `text-decoration: line-through` |
+| `italic` | `font-style: italic` |
+| `not italic` | `font-style: normal` |
+| `bold` | `font-weight: bold` |
+| `numbers all the same width` | `font-variant-numeric: tabular-nums` |
+| `small capitals` | `font-variant: small-caps` |
+| `same lettering as around it` | `font: inherit` |
+| `same font as around it` | `font-family: inherit` |
+| `same text size as around it` | `font-size: inherit` |
+| `a stand-in font shows until it loads` | `font-display: swap` |
+| `same line height as around it` | `line-height: inherit` |
+| `usual line height` | `line-height: normal` |
+| `usual letter spacing` | `letter-spacing: normal` |
+| `thinner smooth letters` | `-webkit-font-smoothing: antialiased` |
+| `thinner smooth letters in Firefox` | `-moz-osx-font-smoothing: grayscale` |
+| `text not enlarged on phones` | `-webkit-text-size-adjust: 100%` |
+| `no flash when tapped` | `-webkit-tap-highlight-color: transparent` |
+| `scrolls smoothly on touch` | `-webkit-overflow-scrolling: touch` |
+| `letters drawn for easy reading` | `text-rendering: optimizeLegibility` |
+| `no bullets` | `list-style: none` |
+| `no bullet shape` | `list-style-type: none` |
+| `round bullets` | `list-style-type: disc` |
+| `hollow bullets` | `list-style-type: circle` |
+| `square bullets` | `list-style-type: square` |
+| `numbered bullets` | `list-style-type: decimal` |
+| `bullets inside the text` | `list-style-position: inside` |
+| `bullets outside the text` | `list-style-position: outside` |
+| `hand cursor` | `cursor: pointer` |
+| `plain arrow cursor` | `cursor: default` |
+| `not-allowed cursor` | `cursor: not-allowed` |
+| `text cursor` | `cursor: text` |
+| `move cursor` | `cursor: move` |
+| `open hand cursor` | `cursor: grab` |
+| `closed hand cursor` | `cursor: grabbing` |
+| `waiting cursor` | `cursor: wait` |
+| `question mark cursor` | `cursor: help` |
+| `crosshair cursor` | `cursor: crosshair` |
+| `no cursor` | `cursor: none` |
+| `zoom in cursor` | `cursor: zoom-in` |
+| `sideways resize cursor` | `cursor: ew-resize` |
+| `up-down resize cursor` | `cursor: ns-resize` |
+| `column resize cursor` | `cursor: col-resize` |
+| `row resize cursor` | `cursor: row-resize` |
+| `ignores the mouse` | `pointer-events: none` |
+| `answers the mouse` | `pointer-events: auto` |
+| `text cannot be selected` | `user-select: none` |
+| `text selected all at once` | `user-select: all` |
+| `text can be selected` | `user-select: auto` |
+| `text cannot be selected in Safari` | `-webkit-user-select: none` |
+| `ignores touch gestures` | `touch-action: none` |
+| `taps without a delay` | `touch-action: manipulation` |
+| `invisible but keeps its space` | `visibility: hidden` |
+| `visible` | `visibility: visible` |
+| `picture fills its box` | `object-fit: cover` |
+| `whole picture fits its box` | `object-fit: contain` |
+| `picture stretched to its box` | `object-fit: fill` |
+| `picture held in the middle` | `object-position: center` |
+| `picture held at the top` | `object-position: top` |
+| `background picture covers it` | `background-size: cover` |
+| `whole background picture fits` | `background-size: contain` |
+| `background picture in the middle` | `background-position: center` |
+| `background picture shown once` | `background-repeat: no-repeat` |
+| `background picture repeats` | `background-repeat: repeat` |
+| `background picture stays still` | `background-attachment: fixed` |
+| `background shows only through the text` | `background-clip: text` |
+| `background stops at the border` | `background-clip: padding-box` |
+| `background shows only through the text in Safari` | `-webkit-background-clip: text` |
+| `no background` | `background: none` |
+| `see-through background` | `background: transparent` |
+| `see-through fill` | `background-color: transparent` |
+| `border of nothing` | `border: 0` |
+| `no border` | `border: none` |
+| `top border of nothing` | `border-top: 0` |
+| `no top border` | `border-top: none` |
+| `bottom border of nothing` | `border-bottom: 0` |
+| `no bottom border` | `border-bottom: none` |
+| `left border of nothing` | `border-left: 0` |
+| `no left border` | `border-left: none` |
+| `right border of nothing` | `border-right: 0` |
+| `no right border` | `border-right: none` |
+| `outline of nothing` | `outline: 0` |
+| `no outline` | `outline: none` |
+| `borders joined into one` | `border-collapse: collapse` |
+| `borders kept apart` | `border-collapse: separate` |
+| `round` | `border-radius: 50%` |
+| `no shadow` | `box-shadow: none` |
+| `no text shadow` | `text-shadow: none` |
+| `size includes padding plus border` | `box-sizing: border-box` |
+| `size is only the contents` | `box-sizing: content-box` |
+| `sized the way its parent is` | `box-sizing: inherit` |
+| `centred with no space above or below` | `margin: 0 auto` |
+| `pushed to the right` | `margin-left: auto` |
+| `pushed to the left` | `margin-right: auto` |
+| `pushed to the bottom` | `margin-top: auto` |
+| `centred across` | `margin-inline: auto` |
+| `full width` | `width: 100%` |
+| `natural width` | `width: auto` |
+| `full height` | `height: 100%` |
+| `natural height` | `height: auto` |
+| `no widest limit` | `max-width: none` |
+| `no tallest limit` | `max-height: none` |
+| `cannot be resized` | `resize: none` |
+| `can be resized up or down` | `resize: vertical` |
+| `can be resized sideways` | `resize: horizontal` |
+| `can be resized` | `resize: both` |
+| `without the browser look` | `appearance: none` |
+| `without the browser look in Safari` | `-webkit-appearance: none` |
+| `glides when it scrolls` | `scroll-behavior: smooth` |
+| `floats on the left` | `float: left` |
+| `floats on the right` | `float: right` |
+| `does not float` | `float: none` |
+| `starts below anything floating` | `clear: both` |
+| `in the middle of its line` | `vertical-align: middle` |
+| `at the top of its line` | `vertical-align: top` |
+| `at the bottom of its line` | `vertical-align: bottom` |
+| `level with the text` | `vertical-align: baseline` |
+| `drawing not filled` | `fill: none` |
+| `drawing not outlined` | `stroke: none` |
+| `fully see-through` | `opacity: 0` |
+| `fully solid` | `opacity: 1` |
+| `background starts under the border` | `background-origin: border-box` |
+| `underline goes through the letters` | `text-decoration-skip-ink: none` |
+| `thin scrollbar` | `scrollbar-width: thin` |
+| `no scrollbar` | `scrollbar-width: none` |
+| `scrolling stays inside it` | `overscroll-behavior: contain` |
+| `letters see-through in Safari` | `-webkit-text-fill-color: transparent` |
+| `layers kept to itself` | `isolation: isolate` |
+| `not moved or turned` | `transform: none` |
+| `changes at once` | `transition: none` |
+| `smooth changes` | `transition: all 0.2s ease` |
+| `no animation` | `animation: none` |
+| `no picture effects` | `filter: none` |
+| `dark browser parts` | `color-scheme: dark` |
+| `light browser parts` | `color-scheme: light` |
+| `light or dark browser parts` | `color-scheme: light dark` |
+| `columns keep their widths` | `table-layout: fixed` |
+| `dotted underline` | `text-decoration-style: dotted` |
+| `dashed underline` | `text-decoration-style: dashed` |
+| `wavy underline` | `text-decoration-style: wavy` |
+| `text runs downwards` | `writing-mode: vertical-rl` |
+| `things inside can go by its width` | `container-type: inline-size` |
+| `turns about its middle` | `transform-origin: center` |
+| `grows from the left` | `transform-origin: left` |
+| `grows from the right` | `transform-origin: right` |
+| `grows from the top` | `transform-origin: top` |
+| `grows from the bottom` | `transform-origin: bottom` |
+| `darkens what is behind` | `mix-blend-mode: multiply` |
+| `lightens what is behind` | `mix-blend-mode: screen` |
+| `keeps hard pixel edges` | `image-rendering: pixelated` |
+| `space above ‹value›` | `margin-top: …` |
+| `space below ‹value›` | `margin-bottom: …` |
+| `space on the left ‹value›` | `margin-left: …` |
+| `space on the right ‹value›` | `margin-right: …` |
+| `space at the sides ‹value›` | `margin-inline: …` |
+| `space at the top or bottom ‹value›` | `margin-block: …` |
+| `space inside at the top ‹value›` | `padding-top: …` |
+| `space inside at the bottom ‹value›` | `padding-bottom: …` |
+| `space inside on the left ‹value›` | `padding-left: …` |
+| `space inside on the right ‹value›` | `padding-right: …` |
+| `space inside at the sides ‹value›` | `padding-inline: …` |
+| `space inside at the top or bottom ‹value›` | `padding-block: …` |
+| `from the top ‹value›` | `top: …` |
+| `from the bottom ‹value›` | `bottom: …` |
+| `from the left ‹value›` | `left: …` |
+| `from the right ‹value›` | `right: …` |
+| `from every edge ‹value›` | `inset: …` |
+| `layer ‹value›` | `z-index: …` |
+| `place in the order ‹value›` | `order: …` |
+| `shape ‹value›` | `aspect-ratio: …` |
+| `share of the room ‹value›` | `flex: …` |
+| `grows by ‹value›` | `flex-grow: …` |
+| `shrinks by ‹value›` | `flex-shrink: …` |
+| `starting size ‹value›` | `flex-basis: …` |
+| `things flow ‹value›` | `flex-flow: …` |
+| `gap between rows ‹value›` | `row-gap: …` |
+| `gap between columns ‹value›` | `column-gap: …` |
+| `columns ‹value›` | `grid-template-columns: …` |
+| `rows ‹value›` | `grid-template-rows: …` |
+| `every other row ‹value›` | `grid-auto-rows: …` |
+| `every other column ‹value›` | `grid-auto-columns: …` |
+| `column place ‹value›` | `grid-column: …` |
+| `row place ‹value›` | `grid-row: …` |
+| `grid area ‹value›` | `grid-area: …` |
+| `fill colour ‹value›` | `background-color: …` |
+| `background picture at ‹value›` | `background-position: …` |
+| `background picture size ‹value›` | `background-size: …` |
+| `background picture ‹value›` | `background-image: …` |
+| `border colour ‹value›` | `border-color: …` |
+| `border width ‹value›` | `border-width: …` |
+| `border style ‹value›` | `border-style: …` |
+| `top border colour ‹value›` | `border-top-color: …` |
+| `top border width ‹value›` | `border-top-width: …` |
+| `top border style ‹value›` | `border-top-style: …` |
+| `bottom border colour ‹value›` | `border-bottom-color: …` |
+| `bottom border width ‹value›` | `border-bottom-width: …` |
+| `bottom border style ‹value›` | `border-bottom-style: …` |
+| `left border colour ‹value›` | `border-left-color: …` |
+| `left border width ‹value›` | `border-left-width: …` |
+| `left border style ‹value›` | `border-left-style: …` |
+| `right border colour ‹value›` | `border-right-color: …` |
+| `right border width ‹value›` | `border-right-width: …` |
+| `right border style ‹value›` | `border-right-style: …` |
+| `rounded top left corner ‹value›` | `border-top-left-radius: …` |
+| `rounded top right corner ‹value›` | `border-top-right-radius: …` |
+| `rounded bottom left corner ‹value›` | `border-bottom-left-radius: …` |
+| `rounded bottom right corner ‹value›` | `border-bottom-right-radius: …` |
+| `space between cells ‹value›` | `border-spacing: …` |
+| `gap before the outline ‹value›` | `outline-offset: …` |
+| `outline colour ‹value›` | `outline-color: …` |
+| `outline width ‹value›` | `outline-width: …` |
+| `typing mark colour ‹value›` | `caret-color: …` |
+| `tick colour ‹value›` | `accent-color: …` |
+| `drawing colour ‹value›` | `fill: …` |
+| `drawing outline colour ‹value›` | `stroke: …` |
+| `drawing outline width ‹value›` | `stroke-width: …` |
+| `line on the text ‹value›` | `text-decoration: …` |
+| `underline colour ‹value›` | `text-decoration-color: …` |
+| `underline thickness ‹value›` | `text-decoration-thickness: …` |
+| `gap before the underline ‹value›` | `text-underline-offset: …` |
+| `first line pushed in ‹value›` | `text-indent: …` |
+| `word spacing ‹value›` | `word-spacing: …` |
+| `tab width ‹value›` | `tab-size: …` |
+| `moved in its line ‹value›` | `vertical-align: …` |
+| `undefined ‹value›` | `max-height: …` |
+| `undefined ‹value›` | `min-width: …` |
+| `space above when scrolled to ‹value›` | `scroll-margin-top: …` |
+| `scrolling stops short of the top by ‹value›` | `scroll-padding-top: …` |
+| `cursor ‹value›` | `cursor: …` |
+| `gets ready to change ‹value›` | `will-change: …` |
+| `picture held at ‹value›` | `object-position: …` |
+| `cut to the shape ‹value›` | `clip-path: …` |
+| `showing ‹value›` | `content: …` |
+| `bullets ‹value›` | `list-style: …` |
+| `bullet shape ‹value›` | `list-style-type: …` |
+| `browser parts ‹value›` | `color-scheme: …` |
+| `text columns ‹value›` | `column-count: …` |
+| `scrollbar colours ‹value›` | `scrollbar-color: …` |
+| `starts the count ‹value›` | `counter-reset: …` |
+| `adds to the count ‹value›` | `counter-increment: …` |
+| `laid out as ‹value›` | `grid-template-areas: …` |
+| `last line aligned ‹value›` | `text-align-last: …` |
+| `named for its size rules ‹value›` | `container-name: …` |
+| `loaded from ‹value›` | `src: …` |
+| `while the font loads ‹value›` | `font-display: …` |
+| `letter width ‹value›` | `font-stretch: …` |
+| `changes take ‹value›` | `transition-duration: …` |
+| `changes wait ‹value›` | `transition-delay: …` |
+| `smoothly changes ‹value›` | `transition-property: …` |
+| `animation takes ‹value›` | `animation-duration: …` |
+| `animation waits ‹value›` | `animation-delay: …` |
+| `animation called ‹value›` | `animation-name: …` |
+| `animation plays ‹value›` | `animation-iteration-count: …` |
+| `turns about ‹value›` | `transform-origin: …` |
+| `depth ‹value›` | `perspective: …` |
+
 #### CSS: words for what to style
 
 | Say | Selector |
@@ -3051,6 +3426,25 @@ Styling → `style.css`. Writer: `lang/web_write.js`.
 | `navigation bar` | `nav` |
 | `forms` | `form` |
 | `labels` | `label` |
+| `medium headings` | `h2` |
+| `tables` | `table` |
+| `table rows` | `tr` |
+| `table cells` | `td` |
+| `table headings` | `th` |
+| `numbered lists` | `ol` |
+| `bulleted lists` | `ul` |
+| `main area` | `main` |
+| `side panel` | `aside` |
+| `videos` | `video` |
+| `dividing lines` | `hr` |
+| `drawings` | `svg` |
+| `drawn circles` | `circle` |
+| `drawn rectangles` | `rect` |
+| `drawn paths` | `path` |
+| `drawn lines` | `line` |
+| `drawn text` | `text` |
+| `drawn sets` | `g` |
+| `drawn shapes` | `polygon` |
 
 ### JavaScript
 

@@ -91,7 +91,8 @@ jobs:
           Invoke-WebRequest "https://msedgedriver.microsoft.com/$version/edgedriver_win64.zip" -OutFile "$dir\edgedriver.zip"
           Expand-Archive "$dir\edgedriver.zip" -DestinationPath $dir -Force
           Write-Host "WebView2 $version; $(& "$dir\msedgedriver.exe" --version)"
-          $dir >> $env:GITHUB_PATH
+          # by its full path: the runner has a driver of its own on the PATH, which can be for another version
+          "EDGE_DRIVER=$dir\msedgedriver.exe" >> $env:GITHUB_ENV
 
       - name: Drive the app (Linux)
         if: runner.os == 'Linux'
