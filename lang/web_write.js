@@ -2141,11 +2141,13 @@
     }
     // a blank line between exact lines stays when both are in the same place (under the same "on screens …", or neither)
     for (let k = rules.length - 1, next; k >= 0; k--) { if (!rules[k].blank) next = rules[k].media; else if (rules[k].media !== next) rules.splice(k, 1); }
-    let curMedia = null;
-    const close = () => { if (curMedia) { push('}', -1); push('', -1); curMedia = null; } };
+    let curMedia = null, mediaSrc = -1;
+    // (its } belongs to the last sentence in it, so Unity, which keeps the lines a part's sentences wrote, keeps it)
+    const close = () => { if (curMedia) { push('}', mediaSrc); push('', -1); curMedia = null; } };
     for (const r of rules) {
       if (r.blank) { push('', r.src); continue; }
       if (r.media !== curMedia) { close(); if (r.media) { push(`${r.media.at} {`, r.src); curMedia = r.media; } }
+      mediaSrc = r.src;
       const pad = curMedia ? '  ' : '';
       if (r.comment != null) { push(`${pad}/* ${r.comment} */`, r.src); continue; }
       if (r.raw != null) { push((curMedia ? pad : r.ind) + r.raw, r.src); continue; }

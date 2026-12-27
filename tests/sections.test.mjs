@@ -128,3 +128,35 @@ test('sections: code never goes in the middle of a call; a function goes outside
   assert.match(put('java', 'Method', 'class A {\n    void b() {\n        c();▮\n    }\n}', code), /c\(\);\n {4}\}\n\n {4}static int \[add\]\(int a, int b\) \{\n {8}return a \+ b;\n {4}\}\n\n\}$/);
   assert.equal(put('rust', 'If, otherwise', 'fn main() {▮\n    x();\n}', code).split('\n')[1], '    if [score] > 10 {');
 });
+
+/* The brackets in code still open at its end, or closed without being open: text in quotes and comments left out. */
+function unbalanced(code) {
+  const open = [], pair = { ')': '(', ']': '[', '}': '{' };
+  const bare = code.replace(/\/\*[\s\S]*?\*\/|"(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)*'|\/\/[^\n]*|`(?:[^`\\]|\\.)*`/g, '');
+  for (const c of bare) { if ('([{'.includes(c)) open.push(c); else if (pair[c]) { if (open.pop() !== pair[c]) return `a ${c} too many`; } }
+  return open.length ? `${open.join(' ')} never closed` : null;
+}
+
+test('Unity: a part turned back into code brings every bracket its sentences open and close, whatever follows it, in every language', () => {
+  vm.runInContext(readFileSync(path.join(ROOT, 'lang/unity.js'), 'utf8'), w, { filename: 'lang/unity.js' });
+  const U = w.IntuiUnity, W = { compile: (lang, text) => (compile[lang] ? compile[lang](text) : null) };
+  const templates = { css: [E.WEB, 'styling'], js: [E.WEB, 'mechanics'], ts: [E.TS, 'typescript'], tsx: [E.TS, 'typescript'], cpp: [E.CPP, 'program'], arduino: [E.CPP, 'sketch'], python: [E.L, 'main'] };
+  // CSS blocks around other styles, in full (their sentences are headings on their own)
+  const more = { css: ['on screens narrower than 600px:\n    style group a: bold', 'on screens wider than 900px:\n    style group a: bold\n    style group b:\n        text colour red\n        background navy', 'define animation spin:\n    from: see-through\n    to: solid', 'on screens narrower than 600px:\n    css: .a {\n    css:   color: red;\n    css: }'] };
+  const wrong = [], tried = {};
+  for (const [lang, [writer, folder]] of Object.entries(templates)) {
+    const texts = own(lang).map(i => filled(i.text)).concat(more[lang] || [], plain(writer.TEMPLATES).filter(t => t.sections.includes(folder) && !/^otherwise\b/.test(t.pattern)).map(t => filled(t.pattern)));
+    const after = own(lang).map(i => filled(i.text)).find(t => !/\n/.test(t)) || filled(own(lang)[0].text);
+    for (const text of texts) for (const next of ['', after]) {
+      const lines = (next ? text + '\n' + next : text).split('\n');
+      const regions = [{ from: 0, to: lines.length - 1, original: null, words: lines.slice(), base: '' }];
+      const r = U.reRegex(lang, lines, regions, 0, W);
+      if (!r.ok) continue;
+      tried[lang] = (tried[lang] || 0) + 1;
+      const bad = unbalanced(plain(r.lines).join('\n'));
+      if (bad && !unbalanced(compile[lang](lines.join('\n')).text)) wrong.push(`${lang}: ${bad}\n${lines.join('\n')}\n→\n${r.lines.join('\n')}`);
+    }
+  }
+  assert.deepEqual(wrong.slice(0, 5), [], `${wrong.length} parts lose or gain a bracket`);
+  for (const lang of Object.keys(templates)) assert.ok(tried[lang] >= 15, `${lang}: only ${tried[lang] || 0} parts tried`);
+});
